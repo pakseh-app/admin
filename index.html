@@ -813,12 +813,14 @@
         });
       }
       function invUrl(inv, guest){
-        var u = normalizeBaseUrl(baseUrl).replace(/\/?$/, "/") + "?slug=" + encodeURIComponent(inv.slug);
-        if (guest) u += "&to=" + encodeURIComponent(guest).replace(/%20/g, "+");
+        var b = normalizeBaseUrl(baseUrl).replace(/\/?$/, "/");
+        var u = b + encodeURIComponent(inv.slug);
+        if (guest) u += "?to=" + encodeURIComponent(guest).replace(/%20/g, "+");
         return u;
       }
       function mempelaiUrl(inv){
-        return "https://pakseh.my.id/?slug=" + encodeURIComponent(inv.slug) + "&share=1";
+        var b = normalizeBaseUrl(baseUrl).replace(/\/?$/, "/");
+        return b + encodeURIComponent(inv.slug) + "/bagikan";
       }
       function copyMempelaiLink(inv){
         copyText(mempelaiUrl(inv), "Link Mempelai tersalin — kirim ke mempelai ya.");
@@ -961,7 +963,7 @@
           var guest = nameI.value.trim();
           if (!guest) return "";
           var b = normalizeBaseUrl(baseI.value.trim() || DEFAULT_BASE);
-          return b.replace(/\/?$/, "/") + "?slug=" + encodeURIComponent(inv.slug) + "&to=" + encodeURIComponent(guest).replace(/%20/g, "+");
+          return b.replace(/\/?$/, "/") + encodeURIComponent(inv.slug) + "?to=" + encodeURIComponent(guest).replace(/%20/g, "+");
         }
         function refresh(){
           baseUrl = normalizeBaseUrl(baseI.value.trim() || DEFAULT_BASE);

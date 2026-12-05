@@ -1,0 +1,2102 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Pakseh Invitation — Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@500;600&family=Great+Vibes&family=Jost:wght@400;500;600&family=Marcellus&family=Montserrat:wght@400;500;600&family=Nunito+Sans:wght@400;600;700&family=Parisienne&family=Pinyon+Script&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&family=Quicksand:wght@400;500;600&family=Sacramento&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <style>
+      :root{
+        color-scheme: light dark;
+        --bg:#f4f2ef; --bg2:#ece7e0; --surface:#fffdfa; --surface2:#f8f4ee;
+        --taupe:#a89a8a; --taupe-d:#97887a; --brown:#5f574e; --gold:#a08c6f;
+        --ink:#3d362e; --muted:#8a7f72; --line:#ddd3c7; --line2:#e9e2d8;
+        --danger:#b3543f; --danger-bg:#f9ece8; --ok:#4d7a52; --ok-bg:#ebf3ec;
+        --shadow:0 6px 24px rgba(95,87,78,.10); --shadow-sm:0 2px 10px rgba(95,87,78,.08);
+        --radius:14px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#221d19; --bg2:#1b1714; --surface:#2e2823; --surface2:#362f29;
+          --taupe:#a89a8a; --taupe-d:#8a7a68; --brown:#cbbfab; --gold:#bfa77f;
+          --ink:#ece5da; --muted:#a89a8a; --line:#4a4139; --line2:#3e362f;
+          --danger:#e08a76; --danger-bg:#3d2a24; --ok:#93c79b; --ok-bg:#26332a;
+          --shadow:0 6px 24px rgba(0,0,0,.35); --shadow-sm:0 2px 10px rgba(0,0,0,.3);
+        }
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:"Jost",system-ui,sans-serif;font-size:15px;line-height:1.5}
+      h1,h2,h3,.serif{font-family:"Cormorant Garamond",serif}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+      input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;width:100%}
+      textarea{resize:vertical;min-height:5.5rem;line-height:1.55}
+      input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+      input[type="range"]{padding:0;border:none;background:transparent;accent-color:var(--gold);min-height:2rem}
+      input[type="file"]{padding:.45rem .6rem;background:var(--surface2)}
+      label.flabel{display:block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 .35rem}
+      .field{margin-bottom:1rem}
+      .hidden{display:none!important}
+
+      /* ---------- Buttons ---------- */
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.5rem 1.05rem;font-weight:500;cursor:pointer;text-decoration:none;font-size:.92rem;min-height:2.5rem;transition:background .15s,border-color .15s}
+      .btn:hover{border-color:var(--taupe)}
+      .btn svg{width:16px;height:16px;flex:none}
+      .btn.primary{background:var(--brown);border-color:var(--brown);color:#f7f2ea}
+      .btn.primary:hover{background:var(--taupe-d);border-color:var(--taupe-d)}
+      .btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+      .btn.danger{background:var(--danger-bg);border-color:transparent;color:var(--danger)}
+      .btn.ghost{border-color:transparent;background:transparent;color:var(--brown)}
+      .btn.small{min-height:2.25rem;padding:.35rem .8rem;font-size:.85rem}
+      .btn.block{width:100%}
+      .btn:disabled{opacity:.55;cursor:wait}
+
+      /* ---------- Login ---------- */
+      .login-wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:1.25rem;background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 100%)}
+      .login-card{background:var(--surface);border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);padding:2rem 1.6rem;width:100%;max-width:400px}
+      .login-mark{width:64px;height:64px;border-radius:50%;background:var(--brown);color:#f4efe6;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:2rem;font-weight:700;margin:0 auto 1rem}
+      .login-card h1{text-align:center;font-size:1.9rem;margin:.1rem 0 .2rem;font-weight:600}
+      .login-card .sub{text-align:center;color:var(--muted);margin:0 0 1.6rem;font-size:.92rem}
+      .form-error{background:var(--danger-bg);color:var(--danger);border-radius:10px;padding:.6rem .8rem;font-size:.9rem;margin-bottom:1rem}
+      .form-ok{background:var(--ok-bg);color:var(--ok);border-radius:10px;padding:.6rem .8rem;font-size:.9rem;margin-bottom:1rem}
+      .pw-wrap{position:relative}
+      .pw-wrap input{padding-right:2.9rem}
+      .pw-toggle{position:absolute;right:.3rem;top:50%;transform:translateY(-50%);width:38px;height:38px;min-height:38px;border:none;background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%;padding:0}
+      .pw-toggle:hover{background:var(--surface2);color:var(--ink)}
+      .pw-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+      .pw-toggle svg{width:20px;height:20px;flex:none}
+      .pw-hint{font-size:.84rem;color:var(--muted);margin:.35rem 0 0;line-height:1.45}
+      .pw-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.15rem}
+      .pw-actions .btn{flex:1;min-width:130px}
+      @media(max-width:560px){.topbar-in{flex-wrap:wrap}.user-email{max-width:130px}.pw-actions .btn{flex:1 1 100%}}
+
+      /* ---------- App shell ---------- */
+      .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+      .topbar-in{max-width:1120px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;gap:.7rem}
+      .brand-mark{width:38px;height:38px;border-radius:50%;background:var(--brown);color:#f4efe6;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:1.25rem;font-weight:700;flex:none}
+      .brand-name{font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-weight:700;line-height:1.05}
+      .brand-sub{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+      .topbar .spacer{flex:1}
+      .user-email{font-size:.85rem;color:var(--muted);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .wrap{max-width:1120px;margin:0 auto;padding:1.2rem 1rem 4rem}
+      .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.1rem}
+      .page-head h1{font-size:2rem;margin:0;font-weight:600}
+      .page-head p{margin:.15rem 0 0;color:var(--muted)}
+
+      /* ---------- Invitation cards ---------- */
+      .inv-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+      @media(min-width:760px){.inv-grid{grid-template-columns:1fr 1fr}}
+      .inv-card{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1.1rem 1.15rem}
+      .inv-top{display:flex;gap:.9rem;align-items:flex-start}
+      .inv-thumb{width:64px;height:80px;border-radius:8px;object-fit:cover;background:var(--surface2);border:1px solid var(--line2);flex:none}
+      .inv-thumb-empty{width:64px;height:80px;border-radius:8px;background:var(--surface2);border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--taupe);flex:none}
+      .inv-thumb-empty svg{width:24px;height:24px}
+      .inv-title{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:700;line-height:1.1;margin:0}
+      .inv-slug{display:inline-block;background:var(--surface2);border:1px solid var(--line2);border-radius:999px;padding:.05rem .6rem;font-size:.78rem;color:var(--brown);margin-top:.3rem}
+      .inv-meta{font-size:.82rem;color:var(--muted);margin-top:.35rem;line-height:1.6}
+      .badge{display:inline-block;border-radius:999px;padding:.08rem .55rem;font-size:.72rem;font-weight:600;letter-spacing:.03em}
+      .badge.on{background:var(--ok-bg);color:var(--ok)}
+      .badge.off{background:var(--surface2);color:var(--muted)}
+      .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:1rem 0}
+      .stat{border:1px dashed var(--line);border-radius:10px;padding:.55rem .4rem;text-align:center}
+      .stat b{display:block;font-size:1.25rem;font-family:"Cormorant Garamond",serif;line-height:1}
+      .stat span{font-size:.74rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+      .inv-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+      .switch-row{display:flex;align-items:center;gap:.5rem;margin-left:auto;font-size:.85rem;color:var(--muted)}
+      .switch{position:relative;display:inline-block;width:46px;height:26px;flex:none}
+      .switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+      .switch .track{position:absolute;inset:0;background:var(--line);border-radius:999px;transition:background .2s;pointer-events:none}
+      .switch .track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .2s}
+      .switch input:checked + .track{background:var(--gold)}
+      .switch input:checked + .track::after{left:23px}
+      .switch input:focus-visible + .track{outline:2px solid var(--gold);outline-offset:2px}
+
+      /* ---------- Editor ---------- */
+      .editor-head{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1rem 1.15rem;margin-bottom:1rem}
+      .editor-head h1{font-size:1.8rem;margin:0;font-weight:700;line-height:1.1}
+      .savebar{position:sticky;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line2);padding:.6rem 0;margin-top:1.2rem}
+      .savebar-in{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+      .save-status{font-size:.88rem;color:var(--muted)}
+      .save-status.ok{color:var(--ok)} .save-status.err{color:var(--danger)}
+      .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+      @media(min-width:760px){.menu-grid{grid-template-columns:repeat(4,1fr)}}
+      .tile{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1.15rem .7rem 1rem;text-align:center;cursor:pointer;width:100%;font:inherit;color:var(--ink);min-height:7.2rem}
+      .tile:hover{border-color:var(--taupe)}
+      .tile .ic{width:52px;height:52px;margin:0 auto .55rem;border-radius:12px;background:var(--brown);color:#f4efe6;display:flex;align-items:center;justify-content:center}
+      .tile .ic svg{width:26px;height:26px}
+      .tile .lb{font-weight:500;font-size:.95rem;line-height:1.25}
+      .tile .cnt{display:block;font-size:.75rem;color:var(--muted);margin-top:.15rem}
+      .panel{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1.2rem 1.15rem}
+      .panel h2{font-size:1.55rem;margin:.1rem 0 .3rem;font-weight:600}
+      .panel .hint{color:var(--muted);font-size:.9rem;margin:0 0 1.2rem}
+      .cols2{display:grid;grid-template-columns:1fr;gap:0 1.2rem}
+      @media(min-width:700px){.cols2{grid-template-columns:1fr 1fr}}
+      hr.sep{border:none;border-top:1px solid var(--line2);margin:1.2rem 0}
+      .person-title{font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:700;margin:0 0 .8rem;color:var(--brown)}
+
+      /* ---------- Photo slots ---------- */
+      .slot{border:1px solid var(--line2);border-radius:12px;padding:.8rem;background:var(--surface2);margin-bottom:1rem}
+      .slot-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.6rem}
+      .slot-head .flabel{margin:0}
+      .slot-preview{border-radius:8px;overflow:hidden;background:#e7e0d5;border:1px solid var(--line2);margin-bottom:.6rem}
+      .slot-preview img{width:100%;height:100%;object-fit:cover;display:block}
+      .slot-preview.r43{aspect-ratio:4/3}.slot-preview.r34{aspect-ratio:3/4}.slot-preview.r11{aspect-ratio:1/1}.slot-preview.r169{aspect-ratio:16/9}
+      .slot-empty{padding:1.4rem .6rem;text-align:center;color:var(--muted);font-size:.88rem}
+      .slot-btns{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+      .slot-btns label.btn{cursor:pointer}
+      .pos-row{display:grid;grid-template-columns:auto 1fr 3rem;align-items:center;gap:.6rem;margin-top:.45rem;font-size:.82rem;color:var(--muted)}
+      .pos-row output{text-align:right;font-variant-numeric:tabular-nums}
+      .thumb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:.8rem}
+      @media(min-width:700px){.thumb-grid{grid-template-columns:repeat(5,1fr)}}
+      .thumb{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:3/4;background:#e7e0d5;border:1px solid var(--line2)}
+      .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+      .thumb button{position:absolute;top:4px;right:4px;width:30px;height:30px;min-height:30px;border-radius:50%;border:none;background:rgba(40,32,25,.75);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+      .thumb button svg{width:15px;height:15px}
+      .upload-note{font-size:.82rem;color:var(--muted);margin-top:.4rem}
+
+      /* ---------- Repeatable items ---------- */
+      .item-card{border:1px solid var(--line2);border-radius:12px;padding:1rem;margin-bottom:1rem;background:var(--surface)}
+      .item-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.8rem}
+      .item-head b{font-family:"Cormorant Garamond",serif;font-size:1.2rem;color:var(--brown)}
+
+      /* ---------- Wishes ---------- */
+      .wish{border:1px solid var(--line2);border-radius:12px;padding:.85rem 1rem;margin-bottom:.7rem;background:var(--surface)}
+      .wish-head{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+      .wish-head b{font-size:1rem}
+      .wish p{margin:.4rem 0 0;color:var(--ink)}
+      .wish time{font-size:.78rem;color:var(--muted)}
+      .att-hadir{background:var(--ok-bg);color:var(--ok)} .att-ragu{background:#f6ecd4;color:#8a6d1f} .att-tidak{background:var(--danger-bg);color:var(--danger)}
+      @media (prefers-color-scheme: dark){.att-ragu{background:#3d3524;color:#d9bc6a}}
+
+      /* ---------- Sliders (tema) ---------- */
+      .slider-row{display:grid;grid-template-columns:1fr;gap:.15rem;margin-bottom:1.05rem}
+      .slider-top{display:flex;justify-content:space-between;align-items:baseline}
+      .slider-top output{font-weight:600;color:var(--brown);font-variant-numeric:tabular-nums}
+
+      /* ---------- Modal ---------- */
+      .modal-back{position:fixed;inset:0;background:rgba(38,31,25,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:0}
+      @media(min-width:700px){.modal-back{align-items:center;padding:1rem}}
+      .modal{background:var(--surface);border-radius:18px 18px 0 0;width:100%;max-width:520px;max-height:92dvh;overflow:auto;padding:1.4rem 1.25rem 1.6rem;box-shadow:var(--shadow)}
+      @media(min-width:700px){.modal{border-radius:18px}}
+      .modal h2{font-size:1.6rem;margin:0 0 .4rem;font-weight:600}
+      .modal .hint{color:var(--muted);font-size:.9rem;margin:0 0 1.1rem}
+      .modal-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.1rem}
+      .outbox{background:var(--surface2);border:1px solid var(--line2);border-radius:10px;padding:.65rem .8rem;font-size:.88rem;word-break:break-all;white-space:pre-wrap;line-height:1.55}
+      .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:1.1rem;z-index:80;background:var(--brown);color:#f7f2ea;border-radius:999px;padding:.6rem 1.2rem;font-size:.92rem;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+      .upload-banner{position:fixed;top:0;left:0;right:0;z-index:75;background:var(--brown);color:#f7f2ea;padding:.7rem 1rem;display:flex;align-items:center;gap:.6rem;justify-content:center;font-size:.92rem;box-shadow:var(--shadow);text-align:center}
+      .upload-banner .spin{width:18px;height:18px;border:3px solid rgba(247,242,234,.35);border-top-color:#f7f2ea;border-radius:50%;animation:ubspin .8s linear infinite;flex:none}
+      @keyframes ubspin{to{transform:rotate(360deg)}}
+      @media (prefers-reduced-motion: reduce){.upload-banner .spin{animation:none}}
+      button:disabled,.btn:disabled{opacity:.55;cursor:not-allowed}
+      .empty-note{border:1px dashed var(--line);border-radius:12px;padding:1.6rem 1rem;text-align:center;color:var(--muted)}
+      .spin{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:sp 0.8s linear infinite;display:inline-block;vertical-align:-3px}
+      @keyframes sp{to{transform:rotate(360deg)}}
+      .loading-screen{min-height:100dvh;display:flex;flex-direction:column;gap:1rem;align-items:center;justify-content:center;color:var(--muted)}
+      audio{width:100%}
+      .check-row{display:flex;align-items:center;gap:.7rem;padding:.4rem 0}
+      .check-row .switch{margin:0}
+      .up-error{background:var(--danger-bg);color:var(--danger);border-radius:10px;padding:.6rem .8rem;font-size:.88rem;margin-top:.6rem;word-break:break-word}
+      .up-oknote{background:var(--ok-bg);color:var(--ok);border-radius:10px;padding:.6rem .8rem;font-size:.88rem;margin-top:.6rem}
+
+      /* ---------- Pilihan font + pratinjau ---------- */
+      .font-opts{display:grid;grid-template-columns:1fr;gap:.55rem;margin-bottom:1.1rem}
+      @media(min-width:700px){.font-opts{grid-template-columns:1fr 1fr}}
+      .font-opt{display:flex;align-items:center;gap:.8rem;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:.55rem .85rem;cursor:pointer;font:inherit;color:var(--ink);width:100%;min-height:3.6rem}
+      .font-opt:hover{border-color:var(--taupe)}
+      .font-opt.sel{border-color:var(--gold);background:var(--surface2);box-shadow:0 0 0 1px var(--gold)}
+      .font-opt .fsample{flex:1;min-width:0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .font-opt .fname{font-size:.72rem;color:var(--muted);letter-spacing:.04em;flex:none;font-family:"Jost",system-ui,sans-serif}
+      .font-opt .fcheck{width:20px;height:20px;flex:none;color:var(--gold);visibility:hidden}
+      .font-opt.sel .fcheck{visibility:visible}
+      .font-opt .fcheck svg{width:20px;height:20px}
+      .fs-script{font-size:1.75rem}
+      .fs-serif{font-size:1.3rem}
+      .fs-sans{font-size:1.05rem}
+      .theme-preview{border:1px solid var(--line2);border-radius:14px;background:linear-gradient(165deg,var(--surface2),var(--bg2));padding:1.5rem 1.1rem 1.3rem;text-align:center;margin-bottom:1.2rem}
+      .theme-preview .tp-script{font-size:2.6rem;line-height:1.15;color:var(--brown)}
+      .theme-preview .tp-serif{font-size:1.45rem;margin-top:.7rem;color:var(--ink)}
+      .theme-preview .tp-sans{margin-top:.35rem;letter-spacing:.06em;color:var(--muted)}
+      .theme-preview .tp-cap{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.7rem}
+
+      /* ---------- Pilihan warna tema & dress code ---------- */
+      .preset-opts{display:grid;grid-template-columns:1fr;gap:.55rem}
+      @media(min-width:700px){.preset-opts{grid-template-columns:1fr 1fr}}
+      .preset-opt{display:flex;flex-direction:column;gap:.45rem;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:.6rem .8rem;cursor:pointer;font:inherit;color:var(--ink);width:100%}
+      .preset-opt:hover{border-color:var(--taupe)}
+      .preset-opt.sel{border-color:var(--gold);background:var(--surface2);box-shadow:0 0 0 1px var(--gold)}
+      .preset-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+      .preset-name{font-weight:600;font-size:.92rem}
+      .preset-opt .fcheck{width:20px;height:20px;color:var(--gold);visibility:hidden;flex:none}
+      .preset-opt.sel .fcheck{visibility:visible}
+      .preset-opt .fcheck svg{width:20px;height:20px}
+      .preset-strip{display:flex;height:20px;border-radius:6px;overflow:hidden;border:1px solid var(--line2)}
+      .preset-strip span{flex:1}
+      .dc-palette{display:flex;flex-wrap:wrap;gap:.55rem}
+      .dc-swatch{width:42px;height:42px;min-height:42px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;flex:none}
+      .dc-swatch:hover{border-color:var(--taupe)}
+      .dc-swatch.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--surface),0 0 0 4.5px var(--gold)}
+      .dc-chosen{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+      .dc-chip{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .35rem .28rem .6rem;font-size:.85rem;background:var(--surface2)}
+      .dc-dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none}
+      .dc-chip button{width:26px;height:26px;min-height:26px;border-radius:50%;border:none;background:var(--line2);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+      .dc-chip button svg{width:13px;height:13px}
+      .dc-custom{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+      .dc-custom input[type="color"]{width:64px;height:46px;padding:.25rem;flex:none}
+
+      /* ---------- Editor crop ---------- */
+      .crop-stage{position:relative;width:100%;max-width:430px;margin:0 auto;overflow:hidden;border-radius:12px;background:#241e18;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+      .crop-stage:active{cursor:grabbing}
+      .crop-stage img{position:absolute;left:0;top:0;max-width:none;pointer-events:none}
+      .crop-frame-line{position:absolute;inset:0;border:2px solid rgba(255,255,255,.85);border-radius:12px;pointer-events:none;box-shadow:0 0 0 999px rgba(20,15,10,.35) inset}
+      .crop-zoom{display:grid;grid-template-columns:auto 1fr 3rem;align-items:center;gap:.6rem;max-width:430px;margin:.8rem auto 0;font-size:.85rem;color:var(--muted)}
+      .crop-zoom output{text-align:right;font-variant-numeric:tabular-nums}
+      .crop-actions{display:flex;gap:.55rem;flex-wrap:wrap;justify-content:center;margin-top:1.1rem}
+    </style>
+  </head>
+  <body>
+    <!-- Loading -->
+    <div id="bootScreen" class="loading-screen">
+      <div class="brand-mark" style="width:56px;height:56px;font-size:1.7rem">P</div>
+      <div><span class="spin"></span>&nbsp; Memuat dashboard…</div>
+    </div>
+
+    <!-- Login -->
+    <div id="loginView" class="login-wrap hidden">
+      <form class="login-card" id="loginForm">
+        <div class="login-mark">P</div>
+        <h1>Pakseh Invitation</h1>
+        <p class="sub">Dashboard Admin Undangan Digital</p>
+        <div id="loginError" class="form-error hidden"></div>
+        <div class="field">
+          <label class="flabel" for="loginEmail">Email Admin</label>
+          <input id="loginEmail" type="email" autocomplete="username" required placeholder="nama@email.com" />
+        </div>
+        <div class="field">
+          <label class="flabel" for="loginPassword">Kata Sandi</label>
+          <div class="pw-wrap">
+            <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="••••••••" />
+            <button class="pw-toggle" type="button" id="loginPwToggle" aria-label="Tampilkan password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <button class="btn primary block" type="submit" id="loginBtn">Masuk Dashboard</button>
+      </form>
+    </div>
+
+    <!-- App -->
+    <div id="appView" class="hidden">
+      <header class="topbar">
+        <div class="topbar-in">
+          <div class="brand-mark">P</div>
+          <div>
+            <div class="brand-name">Pakseh Invitation</div>
+            <div class="brand-sub">Admin Undangan</div>
+          </div>
+          <div class="spacer"></div>
+          <span class="user-email" id="userEmail"></span>
+          <button class="btn small" id="changePwBtn" type="button">Ubah Password</button>
+          <button class="btn small" id="logoutBtn" type="button">Keluar</button>
+        </div>
+      </header>
+
+      <!-- List view -->
+      <main class="wrap" id="listView">
+        <div class="page-head">
+          <div>
+            <h1>Daftar Undangan</h1>
+            <p>Pilih undangan untuk diedit — perubahan langsung tersinkron ke halaman undangan.</p>
+          </div>
+          <button class="btn primary" id="newInvBtn" type="button">+ Undangan Baru</button>
+        </div>
+        <div id="listError"></div>
+        <div class="inv-grid" id="invGrid"></div>
+        <div id="listEmpty" class="empty-note hidden">Belum ada undangan. Buat undangan pertama dengan tombol “Undangan Baru”.</div>
+      </main>
+
+      <!-- Editor view -->
+      <main class="wrap hidden" id="editorView">
+        <button class="btn ghost small" id="backToList" type="button" style="padding-left:0">← Kembali ke Daftar</button>
+        <div class="editor-head">
+          <h1 id="edTitle">—</h1>
+          <div class="inv-meta" id="edMeta"></div>
+          <div class="inv-actions" style="margin-top:.8rem">
+            <button class="btn small" id="edOpenBtn" type="button">Buka Undangan</button>
+            <button class="btn small" id="edShareBtn" type="button">Generator Link Tamu</button>
+            <span class="badge on" id="edPubBadge">Terbit</span>
+          </div>
+        </div>
+
+        <div id="menuView">
+          <div class="menu-grid" id="menuGrid"></div>
+        </div>
+
+        <div id="sectionView" class="hidden">
+          <button class="btn ghost small" id="backToMenu" type="button" style="padding-left:0">← Semua Menu</button>
+          <div class="panel" id="sectionPanel"></div>
+        </div>
+
+        <div class="savebar">
+          <div class="savebar-in">
+            <button class="btn primary" id="saveBtn" type="button">Simpan Perubahan</button>
+            <span class="save-status" id="saveStatus">Semua perubahan tersimpan.</span>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal root -->
+    <div id="modalRoot"></div>
+    <div id="toastRoot"></div>
+    <div id="uploadBanner" class="upload-banner hidden" role="status"><span class="spin"></span><span class="ub-text">Mengupload…</span></div>
+
+    <script>
+      "use strict";
+      /* ================= Konfigurasi ================= */
+      var SB_URL = "https://ciwmkffvmnfclwlmpfov.supabase.co";
+      var SB_KEY = "sb_publishable_SCv0mfNoT8ynKowuHCeilA_VMsDbtGN";
+      var sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null;
+      if (!sb){
+        document.getElementById("bootScreen").innerHTML = '<div style="max-width:430px;padding:0 1.2rem;text-align:center"><div class="brand-mark" style="width:56px;height:56px;font-size:1.7rem;margin:0 auto 1rem">P</div><p>Gagal memuat pustaka dashboard. Periksa koneksi internet, lalu muat ulang halaman ini.</p></div>';
+      }
+      var DEFAULT_BASE = "https://pakseh.inveet.my.id/";
+      var baseUrl = DEFAULT_BASE;
+
+      /* ================= Data bawaan (seed) ================= */
+      var SEED = {"audio":{"name":"","url":""},"brand":{"facebook":"","instagram":"","logo":"","name":"Pakseh Invitation","tiktok":"https://www.tiktok.com/@pakseh_10","website":"https://pakseh.inveet.my.id","whatsapp":"6285600327769"},"bride":{"address":"Dukuh Tempel RT 004/010 Trenten, Candimulyo, Magelang","father":"Bapak Aslam","instagram":"niinarw_","mother":"Ibu Marni","name":"Nia Rinawati","nick":"Nina","photo":"","photoPos":"center 6%"},"dressCode":{"colors":["#f4f2ef","#b7a68d","#5f574e","#ffffff"],"enabled":true,"note":"Mohon tidak mengenakan warna putih polos untuk busana wanita agar tidak menyerupai mempelai.","text":"Agar selaras dengan tema acara kami, Bapak/Ibu/Saudara/i disarankan mengenakan pakaian dengan nuansa warna berikut:","title":"Dress Code"},"events":[{"address":"Dukuh Tempel RT 004/010 Trenten, Candimulyo, Magelang","date":"28 November 2027","day":"Minggu","maps":"","name":"Akad Nikah","place":"Rumah Mempelai Wanita","time":"07.00 WIB – Selesai"},{"address":"Dukuh Tempel RT 004/010 Trenten, Candimulyo, Magelang","date":"28 November 2027","day":"Minggu","maps":"","name":"Resepsi","place":"Rumah Mempelai Wanita","time":"09.00 WIB – Selesai"},{"address":"Karen RT 004/003 Surojoyo, Candimulyo, Magelang","date":"28 November 2027","day":"Minggu","maps":"","name":"Ngunduh Mantu","place":"Rumah Mempelai Pria","time":"13.00 WIB – Selesai"}],"gifts":[{"holder":"Nia Rinawati","kind":"DEBIT","number":"1234567890","type":"BCA"},{"holder":"M Febri Bayu Setiawan","kind":"E-WALLET","number":"081234567890","type":"DANA"}],"greeting":{"closingText":"Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai. Atas kehadiran serta doa restunya, kami mengucapkan terima kasih.","openingText":"Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:","openingTitle":"Assalamu’alaikum Warahmatullahi Wabarakatuh","template":"islami-formal"},"groom":{"address":"Karen RT 004/003 Surojoyo, Candimulyo, Magelang","father":"Bapak Trubus","instagram":"febriistwn_","mother":"Ibu Sri Sumiati","name":"M Febri Bayu Setiawan","nick":"Febri","photo":"","photoPos":"center 6%"},"hosts":"","info":{"brideNick":"Nina","countdownAt":"","date":"2027-11-28","dateText":"28 November 2027","dayName":"Minggu","groomNick":"Febri"},"live":{"enabled":false,"text":"","url":""},"meta":{"description":"Undangan pernikahan Nina & Febri, Minggu 28 November 2027","image":"","title":"The Wedding of Nina & Febri"},"photos":{"closing":"","countdown":"","cover":"","fixedBg":"","gallery":[],"hero":[]},"story":[{"photo":"","text":"Tidak ada yang kebetulan dalam hidup. Awalnya kami hanya dua orang asing yang dipertemukan pada sebuah kesempatan sederhana. Sapaan singkat itu ternyata menjadi awal dari cerita panjang yang tak pernah kami bayangkan.","title":"Awal Pertemuan","year":""},{"photo":"","text":"Seiring berjalannya waktu, kami mulai mengenal satu sama lain lebih dalam. Obrolan kecil berubah menjadi tawa panjang, dan pertemuan singkat berubah menjadi kebersamaan yang selalu kami nantikan.","title":"Perjalanan Bersama","year":""},{"photo":"","text":"Dan kini, tibalah kami pada babak baru kehidupan. Dengan penuh syukur kami mengundang keluarga dan sahabat untuk menjadi saksi bersatunya dua hati dalam ikatan suci pernikahan, sebagaimana yang telah dikatakan oleh Sayyidina Ali bin Abi Thalib: “Apa yang menjadi takdirmu akan menemukan jalannya untuk menemukanmu.”","title":"Hari Bahagia","year":"28 November 2027"}],"theme":{"cardAlpha":0.72,"colorPreset":"greige","coverStyle":"kiri-bawah","dateSize":13,"fontSans":"Jost","fontScript":"Great Vibes","fontSerif":"Cormorant Garamond","glassAlpha":0.16,"glassBlur":12,"veil":0.82}};
+
+      var TEMPLATES_OPEN = [
+        {id:"pembuka-islami-formal",nama:"Islami Formal",salam:"Assalamu'alaikum Warahmatullahi Wabarakatuh",isi:"Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:"},
+        {id:"pembuka-islami-lembut",nama:"Islami Lembut",salam:"Assalamu'alaikum Warahmatullahi Wabarakatuh",isi:"Dengan penuh rasa syukur atas karunia Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan putra-putri kami:"},
+        {id:"pembuka-islami-singkat",nama:"Islami Singkat",salam:"Assalamu'alaikum Warahmatullahi Wabarakatuh",isi:"Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:"},
+        {id:"pembuka-umum-formal",nama:"Umum Formal",salam:"Salam Sejahtera untuk Kita Semua",isi:"Dengan penuh sukacita, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan putra-putri kami:"},
+        {id:"pembuka-umum-hangat",nama:"Umum Hangat",salam:"Halo, Bapak/Ibu/Saudara/i",isi:"Kabar bahagia datang dari kami. Dengan tulus kami mengundang Bapak/Ibu/Saudara/i untuk menjadi saksi bersatunya dua hati dalam pernikahan:"},
+        {id:"pembuka-tanpa-salam",nama:"Tanpa Salam (Langsung Isi)",salam:"",isi:"Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dalam pernikahan putra-putri kami:"}
+      ];
+      var TEMPLATES_CLOSE = [
+        {id:"penutup-islami-formal",nama:"Islami Formal",salam:"Wassalamu'alaikum Warahmatullahi Wabarakatuh",penanda:"Kami yang berbahagia,",isi:"Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai. Atas kehadiran serta doa restunya, kami mengucapkan terima kasih."},
+        {id:"penutup-islami-lembut",nama:"Islami Lembut",salam:"Wassalamu'alaikum Warahmatullahi Wabarakatuh",penanda:"Kami yang berbahagia,",isi:"Kehadiran dan doa restu Bapak/Ibu/Saudara/i adalah hadiah terindah bagi kami. Semoga Allah SWT membalas kebaikan Bapak/Ibu/Saudara/i dengan keberkahan yang berlimpah."},
+        {id:"penutup-islami-singkat",nama:"Islami Singkat",salam:"Wassalamu'alaikum Warahmatullahi Wabarakatuh",penanda:"Kami yang berbahagia,",isi:"Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami mengucapkan terima kasih yang sebesar-besarnya."},
+        {id:"penutup-umum-formal",nama:"Umum Formal",salam:"",penanda:"Kami yang berbahagia,",isi:"Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai. Atas kehadiran serta doa restunya, kami mengucapkan terima kasih."},
+        {id:"penutup-umum-hangat",nama:"Umum Hangat",salam:"",penanda:"Dengan penuh cinta,",isi:"Terima kasih sudah menjadi bagian dari hari bahagia kami. Sampai jumpa di hari pernikahan, kami tidak sabar merayakannya bersama Bapak/Ibu/Saudara/i."},
+        {id:"penutup-mohon-maaf",nama:"Dengan Permohonan Maaf (Undangan Digital)",salam:"Wassalamu'alaikum Warahmatullahi Wabarakatuh",penanda:"Kami yang berbahagia,",isi:"Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai. Atas kehadiran serta doa restunya, kami mengucapkan terima kasih. Kami mohon maaf yang sebesar-besarnya apabila undangan ini disampaikan melalui media digital."}
+      ];
+
+      var FONT_SCRIPT = ["Great Vibes","Alex Brush","Allura","Pinyon Script","Sacramento","Parisienne"];
+      var FONT_SERIF = ["Cormorant Garamond","Playfair Display","Cinzel","Marcellus","EB Garamond"];
+      var FONT_SANS = ["Jost","Poppins","Montserrat","Nunito Sans","Quicksand"];
+      var GIFT_TYPES = ["BCA","BNI","BRI","Mandiri","DANA","OVO","GoPay","ShopeePay","Bank Lainnya","E-Wallet Lainnya"];
+
+      /* ================= Preset Warna Tema =================
+         Urutan kunci warna tiap preset selalu: cream, beige, sand, gold,
+         goldSoft, brown, dark, ink, muted, cardA, cardB. Undangan membaca
+         theme.colorPreset lalu memakai palet yang sama. */
+      var PRESET_KEYS = ["cream","beige","sand","gold","goldSoft","brown","dark","ink","muted","cardA","cardB"];
+      function presetColors(arr){
+        var o = {};
+        PRESET_KEYS.forEach(function(k, i){ o[k] = arr[i]; });
+        return o;
+      }
+      var THEME_PRESETS = {
+        greige:   { label: "Cokelat Abu-abu (Bawaan)", colors: presetColors(["#f4f2ef","#ece9e4","#ddd8d0","#a08c6f","#b7a68d","#5f574e","#37322d","#45403a","#8d867c","#a89a8a","#97887a"]) },
+        pink:     { label: "Pink Lembut", colors: presetColors(["#fdf3f5","#fbe7ec","#f3d3dc","#c98a9b","#ddb0bc","#7a5560","#453037","#57414a","#a58a92","#d9a7b4","#c48d9e"]) },
+        sage:     { label: "Sage Hijau", colors: presetColors(["#f3f6f1","#e7eee2","#d4dfca","#8fa37c","#b0bf9e","#55634c","#333b2d","#424d3a","#8b9780","#a9bda0","#93a888"]) },
+        biru:     { label: "Biru Dusty", colors: presetColors(["#f1f5f8","#e3ecf2","#ccdce8","#7d9bb5","#a5bfd3","#4c5f6e","#2e3a44","#3d4c59","#8496a5","#9db8cc","#84a3ba"]) },
+        lavender: { label: "Lavender", colors: presetColors(["#f6f3fa","#ece5f5","#ddd0ec","#9d86bd","#bcaad4","#5f5470","#3a3347","#4c4359","#948aa6","#b3a3cc","#9c89ba"]) },
+        maroon:   { label: "Maroon Elegan", colors: presetColors(["#faf3f1","#f3e4e0","#e8cec7","#a9716a","#c49b93","#6e4440","#402927","#543633","#a08782","#bb8d85","#a5766e"]) },
+        emas:     { label: "Emas Klasik", colors: presetColors(["#faf6ec","#f3ead3","#e9dcba","#b08d57","#c9a86a","#6b5636","#3d3120","#50422c","#9c8a68","#c2a878","#ab925e"]) }
+      };
+      function themePreset(){
+        var key = (draft && draft.theme && draft.theme.colorPreset) || "greige";
+        return THEME_PRESETS[key] || THEME_PRESETS.greige;
+      }
+
+      /* ================= Palet Warna Dress Code ================= */
+      var DRESS_PALETTE = [
+        { name: "Putih", hex: "#ffffff" }, { name: "Hitam", hex: "#191919" },
+        { name: "Krem", hex: "#efe3d0" }, { name: "Peach", hex: "#f2c4a7" },
+        { name: "Cokelat Kopi", hex: "#6f4e37" }, { name: "Cokelat Muda", hex: "#b08968" },
+        { name: "Abu-abu", hex: "#8d8d93" }, { name: "Perak", hex: "#c3c8cf" },
+        { name: "Pink", hex: "#e8a7bf" }, { name: "Dusty Pink", hex: "#c98a9b" },
+        { name: "Marun", hex: "#7b2d3b" }, { name: "Merah", hex: "#b03030" },
+        { name: "Terracotta", hex: "#c96f4a" }, { name: "Kuning Mustard", hex: "#d9a441" },
+        { name: "Emas", hex: "#c9a86a" }, { name: "Hijau Sage", hex: "#a9bda0" },
+        { name: "Hijau Emerald", hex: "#2f6b4f" }, { name: "Biru Dongker", hex: "#2e3a5c" },
+        { name: "Biru Dusty", hex: "#84a3ba" }, { name: "Biru Muda", hex: "#bcd6ea" },
+        { name: "Lavender", hex: "#b3a3cc" }, { name: "Ungu Tua", hex: "#5f5470" }
+      ];
+      function dressPaletteName(hex){
+        var h = String(hex || "").toLowerCase();
+        for (var i = 0; i < DRESS_PALETTE.length; i++){ if (DRESS_PALETTE[i].hex === h) return DRESS_PALETTE[i].name; }
+        return "";
+      }
+
+      function blankData(){
+        var d = JSON.parse(JSON.stringify(SEED));
+        d.bride = {address:"",father:"",instagram:"",mother:"",name:"",nick:"",photo:"",photoPos:"center 6%"};
+        d.groom = {address:"",father:"",instagram:"",mother:"",name:"",nick:"",photo:"",photoPos:"center 6%"};
+        d.events = []; d.gifts = []; d.story = [];
+        d.greeting = {closingText:"",openingText:"",openingTitle:"",template:""};
+        d.info = {brideNick:"",countdownAt:"",date:"",dateText:"",dayName:"",groomNick:""};
+        d.meta = {description:"",image:"",title:""};
+        d.photos = {closing:"",countdown:"",cover:"",fixedBg:"",gallery:[],hero:[]};
+        d.audio = {name:"",url:""}; d.live = {enabled:false,text:"",url:""}; d.hosts = "";
+        d.dressCode = {enabled:false,title:"Dress Code",text:"",colors:[],note:""};
+        return d;
+      }
+      function deepMerge(base, over){
+        var out = Array.isArray(base) ? base.slice() : Object.assign({}, base);
+        if (over && typeof over === "object"){
+          Object.keys(over).forEach(function(k){
+            if (over[k] && typeof over[k] === "object" && !Array.isArray(over[k]) && base && typeof base[k] === "object" && !Array.isArray(base[k])) out[k] = deepMerge(base[k], over[k]);
+            else if (over[k] !== undefined) out[k] = over[k];
+          });
+        }
+        return out;
+      }
+      /* Pengaman data: teks Kisah Kami / penutup yang tersimpan kosong diisi dari
+         seed lengkap bila judulnya cocok, supaya Simpan pertama tidak menimpa
+         teks undangan dengan kosong. Mengembalikan true bila ada yang diisi. */
+      function healSeedGaps(d){
+        var healed = false;
+        if (!d.greeting) d.greeting = {};
+        if (!String(d.greeting.closingText || "").trim() && SEED.greeting.closingText){
+          d.greeting.closingText = SEED.greeting.closingText; healed = true;
+        }
+        if (Array.isArray(d.story)){
+          d.story.forEach(function(item){
+            if (!item || String(item.text || "").trim()) return;
+            for (var i = 0; i < SEED.story.length; i++){
+              if (SEED.story[i].title === item.title && SEED.story[i].text){
+                item.text = SEED.story[i].text; healed = true; break;
+              }
+            }
+          });
+        }
+        return healed;
+      }
+
+      /* ================= Util ================= */
+      function $(id){ return document.getElementById(id); }
+      function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+      function fmtDate(iso){ if(!iso) return "—"; var d = new Date(iso); if(isNaN(d)) return "—"; return d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}); }
+      function fmtNum(n){ return Number(n||0).toLocaleString("id-ID"); }
+      function toast(msg){ var t = document.createElement("div"); t.className = "toast"; t.textContent = msg; $("toastRoot").appendChild(t); setTimeout(function(){ t.remove(); }, 2600); }
+      function getPath(obj, path){ var parts = path.split("."); var cur = obj; for (var i=0;i<parts.length;i++){ if (cur == null) return undefined; cur = cur[parts[i]]; } return cur; }
+      function setPath(obj, path, val){ var parts = path.split("."); var cur = obj; for (var i=0;i<parts.length-1;i++){ if (cur[parts[i]] == null) cur[parts[i]] = {}; cur = cur[parts[i]]; } cur[parts[parts.length-1]] = val; }
+      function copyText(txt, msg){
+        function done(){ toast(msg || "Tersalin."); }
+        if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ fallback(); }); } else fallback();
+        function fallback(){ var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch(e){ toast("Gagal menyalin, salin manual ya."); } ta.remove(); }
+      }
+      function icon(name){
+        var p = {
+          eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+          eyeOff:'<path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 8 10 8a13.16 13.16 0 0 1-1.67 2.68M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><path d="M2 2l20 20"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>',
+          share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+          edit:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+          trash:'<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>',
+          img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/>',
+          x:'<path d="M18 6 6 18M6 6l12 12"/>',
+          check:'<path d="M20 6 9 17l-5-5"/>',
+          ext:'<path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>'
+        }[name] || "";
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg>";
+      }
+      function tileIcon(name){
+        var p = {
+          meta:'<path d="M4 20h16M6 16v-5M10 16V8M14 16v-3M18 16V6"/><rect x="3" y="3" width="18" height="18" rx="3"/>',
+          info:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>',
+          pilih:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+          custom:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+          mempelai:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5 6.5-5s5.9 1.6 6.5 5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 15.3c1.7.7 2.7 2.2 3 4.7"/>',
+          acara:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5Z"/><path d="M8 6h8M8 10h5"/>',
+          foto:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/>',
+          galeri:'<rect x="3" y="3" width="13" height="13" rx="2"/><path d="M8 21h11a2 2 0 0 0 2-2V8"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m16 14-3-3-5 5"/>',
+          kado:'<rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.3C7.5 3.6 11 3.4 12 8Zm0 0s4.5.2 4.5-2.3C16.5 3.6 13 3.4 12 8Z"/>',
+          story:'<path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4Z"/>',
+          live:'<rect x="2" y="5" width="15" height="14" rx="2"/><path d="m22 9-5 3.5 5 3.5Z"/>',
+          hosts:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5 6.5-5s5.9 1.6 6.5 5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 15.3c1.7.7 2.7 2.2 3 4.7"/>',
+          rsvp:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12 16s-3.5-2.1-3.5-4.4C8.5 10 9.6 9 11 9c.4 0 .8.2 1 .5.2-.3.6-.5 1-.5 1.4 0 2.5 1 2.5 2.6 0 2.3-3.5 4.4-3.5 4.4Z"/>',
+          tema:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5S12.5 2 12 2a10 10 0 0 0-10 10c0 4.4 3.6 8 8 8a2.5 2.5 0 0 0 2-5Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/>',
+          audio:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+          brand:'<circle cx="12" cy="12" r="9"/><path d="M9 16.5v-9h3.2a2.7 2.7 0 0 1 0 5.4H9"/>',
+          dress:'<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z"/>'
+        }[name] || "";
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg>";
+      }
+    </script>
+    <script>
+      "use strict";
+      /* ================= State ================= */
+      var session = null;
+      var invitations = [];
+      var wishStats = {}; // invitation_id -> {total, hadir}
+      var current = null;      // baris undangan yang diedit
+      var draft = null;        // salinan data jsonb yang diedit
+      var rowEdits = null;     // {title, published, expires_at}
+      var currentSection = null;
+      var wishesCache = [];
+      var restoringSession = false; // true saat sesi dipulihkan khusus Ubah Password — onAuthStateChange tidak me-reset editor
+
+      /* ================= Auth ================= */
+      function showBoot(){ $("bootScreen").classList.remove("hidden"); $("loginView").classList.add("hidden"); $("appView").classList.add("hidden"); }
+      function showLogin(){ $("bootScreen").classList.add("hidden"); $("loginView").classList.remove("hidden"); $("appView").classList.add("hidden"); }
+      function showApp(){ $("bootScreen").classList.add("hidden"); $("loginView").classList.add("hidden"); $("appView").classList.remove("hidden"); }
+
+      if (sb){
+      var loginPwToggle = $("loginPwToggle");
+      if (loginPwToggle){
+        loginPwToggle.innerHTML = icon("eye");
+        loginPwToggle.addEventListener("click", function(){
+          var inp = $("loginPassword");
+          if (!inp) return;
+          var show = inp.type === "password";
+          inp.type = show ? "text" : "password";
+          loginPwToggle.innerHTML = icon(show ? "eyeOff" : "eye");
+          loginPwToggle.setAttribute("aria-label", show ? "Sembunyikan password" : "Tampilkan password");
+          inp.focus();
+        });
+      }
+      $("loginForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        var btn = $("loginBtn"), err = $("loginError");
+        err.classList.add("hidden");
+        btn.disabled = true; btn.textContent = "Memeriksa…";
+        var loginEmailVal = $("loginEmail").value.trim();
+        $("loginEmail").value = loginEmailVal;
+        sb.auth.signInWithPassword({ email: loginEmailVal, password: $("loginPassword").value }).then(function(res){
+          btn.disabled = false; btn.textContent = "Masuk Dashboard";
+          if (res.error){
+            err.textContent = "Gagal masuk: " + (res.error.message || res.error.name || String(res.error));
+            err.classList.remove("hidden");
+          }
+        }).catch(function(e2){
+          btn.disabled = false; btn.textContent = "Masuk Dashboard";
+          err.textContent = "Gagal masuk: " + (e2 && e2.message ? e2.message : String(e2));
+          err.classList.remove("hidden");
+        });
+      });
+      $("logoutBtn").addEventListener("click", function(){ sb.auth.signOut(); });
+      var changePwBtnEl = $("changePwBtn");
+      if (changePwBtnEl) changePwBtnEl.addEventListener("click", function(){ openChangePassword(); });
+      function pwFieldHTML(id, label, autocomplete, hint){
+        return '<div class="field"><label class="flabel" for="' + id + '">' + label + '</label>' +
+          '<div class="pw-wrap"><input id="' + id + '" type="password" autocomplete="' + autocomplete + '" placeholder="••••••••" />' +
+          '<button class="pw-toggle" type="button" data-pw-toggle="' + id + '" aria-label="Tampilkan password">' + icon("eye") + '</button></div>' +
+          (hint ? '<p class="pw-hint">' + hint + '</p>' : '') + '</div>';
+      }
+      function openChangePassword(){
+        if (typeof openModal !== "function"){ return; }
+        var email = (session && session.user && session.user.email) || ($("userEmail") ? $("userEmail").textContent.trim() : "");
+        openModal(
+          "<h2>Ubah Password Login</h2>" +
+          '<p class="hint">Untuk akun <b>' + esc(email || "admin") + '</b>. Masukkan password lama untuk verifikasi, lalu buat password baru. Kamu tetap login setelah password berhasil diubah.</p>' +
+          '<div id="pwMsg"></div>' +
+          pwFieldHTML("pwOld", "Password Lama", "current-password", "") +
+          pwFieldHTML("pwNew", "Password Baru", "new-password", "Minimal 8 karakter, dan tidak boleh sama dengan password lama.") +
+          pwFieldHTML("pwConfirm", "Ulangi Password Baru", "new-password", "") +
+          '<div class="pw-actions"><button class="btn primary" id="pwSubmit" type="button">Simpan Password Baru</button><button class="btn" data-close type="button">Batal</button></div>' +
+          '<p class="pw-hint" style="margin-top:.9rem">Lupa password lama? Keluar dulu, lalu atur ulang lewat Supabase → Authentication → Users, atau hubungi pengelola project.</p>'
+        );
+        /* Toggle tampil / sembunyi */
+        Array.prototype.forEach.call(document.querySelectorAll("[data-pw-toggle]"), function(btn){
+          btn.addEventListener("click", function(){
+            var inp = document.getElementById(btn.getAttribute("data-pw-toggle"));
+            if (!inp) return;
+            var show = inp.type === "password";
+            inp.type = show ? "text" : "password";
+            btn.innerHTML = icon(show ? "eyeOff" : "eye");
+            btn.setAttribute("aria-label", show ? "Sembunyikan password" : "Tampilkan password");
+            inp.focus();
+          });
+        });
+        function pwShowMsg(type, text){
+          var box = $("pwMsg");
+          if (!box) return;
+          box.innerHTML = '<div class="' + (type === "ok" ? "form-ok" : "form-error") + '" role="' + (type === "ok" ? "status" : "alert") + '">' + esc(text) + '</div>';
+        }
+        var submitBtn = $("pwSubmit");
+        if (submitBtn) submitBtn.addEventListener("click", function(){
+          var oldPw = ($("pwOld") ? $("pwOld").value : "");
+          var newPw = ($("pwNew") ? $("pwNew").value : "");
+          var confPw = ($("pwConfirm") ? $("pwConfirm").value : "");
+          /* Validasi lokal — jelas & spesifik */
+          if (!oldPw){ pwShowMsg("err", "Password lama wajib diisi."); if ($("pwOld")) $("pwOld").focus(); return; }
+          if (!newPw){ pwShowMsg("err", "Password baru wajib diisi."); if ($("pwNew")) $("pwNew").focus(); return; }
+          if (newPw.length < 8){ pwShowMsg("err", "Password baru minimal 8 karakter. Buat yang lebih panjang agar akun lebih aman."); if ($("pwNew")) $("pwNew").focus(); return; }
+          if (newPw === oldPw){ pwShowMsg("err", "Password baru tidak boleh sama dengan password lama. Buat password yang berbeda."); if ($("pwNew")) $("pwNew").focus(); return; }
+          if (!confPw){ pwShowMsg("err", "Ulangi password baru wajib diisi untuk konfirmasi."); if ($("pwConfirm")) $("pwConfirm").focus(); return; }
+          if (newPw !== confPw){ pwShowMsg("err", "Ulangi password baru tidak sama dengan password baru. Periksa lagi ketikannya."); if ($("pwConfirm")) $("pwConfirm").focus(); return; }
+          if (!email){ pwShowMsg("err", "Email sesi tidak ditemukan. Silakan keluar lalu masuk lagi, kemudian coba kembali."); return; }
+          submitBtn.disabled = true;
+          var oldLabel = submitBtn.textContent;
+          submitBtn.textContent = "Memeriksa password lama…";
+          /* Alur REST langsung ke Supabase Auth — TIDAK bergantung pada sesi
+             supabase-js di client utama. Di HP sesi client utama bisa kosong
+             walau user terlihat sedang login, dan updateUser() lalu menjawab
+             "Auth session missing!". Di sini token diambil segar dari
+             verifikasi password lama, lalu dipakai untuk mengubah password. */
+          function pwDone(){
+            submitBtn.disabled = false; submitBtn.textContent = oldLabel;
+          }
+          function restErrMsg(data, fallback){
+            if (!data) return fallback;
+            return data.error_description || data.msg || data.message || fallback;
+          }
+          function readJson(res){
+            return res.json().catch(function(){ return null; }).then(function(data){ return { ok: res.ok, status: res.status, data: data }; });
+          }
+          /* Langkah 1: verifikasi password lama → access_token segar */
+          fetch(SB_URL + "/auth/v1/token?grant_type=password", {
+            method: "POST",
+            headers: { "apikey": SB_KEY, "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email, password: oldPw })
+          }).then(readJson).then(function(tok){
+            if (!tok.ok || !tok.data || !tok.data.access_token){
+              pwDone();
+              pwShowMsg("err", "Password lama salah — perubahan dibatalkan. (" + restErrMsg(tok.data, "Invalid login credentials") + ")");
+              if ($("pwOld")){ $("pwOld").focus(); $("pwOld").select(); }
+              return;
+            }
+            var accessToken = tok.data.access_token;
+            var refreshToken = tok.data.refresh_token || "";
+            submitBtn.textContent = "Menyimpan password baru…";
+            /* Langkah 2: ganti password memakai token segar itu */
+            fetch(SB_URL + "/auth/v1/user", {
+              method: "PUT",
+              headers: { "apikey": SB_KEY, "Authorization": "Bearer " + accessToken, "Content-Type": "application/json" },
+              body: JSON.stringify({ password: newPw })
+            }).then(readJson).then(function(upd){
+              pwDone();
+              if (!upd.ok){
+                pwShowMsg("err", "Gagal mengubah password: " + restErrMsg(upd.data, "Terjadi kesalahan di server.") + " — coba lagi, atau periksa koneksi internet.");
+                return;
+              }
+              /* Langkah 3 (best-effort): segarkan sesi client utama dengan token
+                 hasil langkah 1 supaya halaman ini tetap login. Kegagalan di
+                 sini TIDAK menggagalkan keberhasilan ubah password. */
+              if (refreshToken && sb && sb.auth && sb.auth.setSession){
+                restoringSession = true;
+                try {
+                  sb.auth.setSession({ access_token: accessToken, refresh_token: refreshToken }).then(function(){ restoringSession = false; }, function(){ restoringSession = false; });
+                } catch(e){ restoringSession = false; }
+              }
+              /* Sukses: kosongkan form, sesi tetap login, editor tidak ter-reset */
+              if ($("pwOld")) $("pwOld").value = "";
+              if ($("pwNew")) $("pwNew").value = "";
+              if ($("pwConfirm")) $("pwConfirm").value = "";
+              Array.prototype.forEach.call(document.querySelectorAll("[data-pw-toggle]"), function(b){
+                var inp2 = document.getElementById(b.getAttribute("data-pw-toggle"));
+                if (inp2) inp2.type = "password";
+                b.innerHTML = icon("eye");
+                b.setAttribute("aria-label", "Tampilkan password");
+              });
+              pwShowMsg("ok", "Password berhasil diubah. Sekarang login memakai password baru — kamu tetap login di halaman ini, tidak perlu masuk ulang.");
+              if (typeof toast === "function") toast("Password berhasil diubah.");
+            }).catch(function(err){
+              pwDone();
+              pwShowMsg("err", "Gagal mengubah password: " + ((err && err.message) ? err.message : "Terjadi kesalahan jaringan.") + " — coba lagi, atau periksa koneksi internet.");
+            });
+          }).catch(function(err){
+            pwDone();
+            pwShowMsg("err", "Gagal mengubah password: " + ((err && err.message) ? err.message : "Terjadi kesalahan jaringan.") + " — coba lagi, atau periksa koneksi internet.");
+          });
+        });
+        /* Enter di field terakhir = submit */
+        ["pwOld","pwNew","pwConfirm"].forEach(function(id){
+          var el = $(id);
+          if (el) el.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); if (submitBtn) submitBtn.click(); } });
+        });
+        setTimeout(function(){ var f = $("pwOld"); if (f) f.focus(); }, 60);
+      }
+
+      sb.auth.onAuthStateChange(function(_event, sess){
+        session = sess;
+        if (sess){
+          $("userEmail").textContent = sess.user.email || "";
+          showApp();
+          /* Sesi yang dipulihkan khusus untuk Ubah Password: jangan reset
+             tampilan ke daftar / jangan muat ulang editor yang sedang dibuka. */
+          if (restoringSession && _event === "SIGNED_IN"){
+            restoringSession = false;
+            return;
+          }
+          showListView();
+          loadInvitations();
+        } else {
+          showLogin();
+        }
+      });
+      sb.auth.getSession().then(function(res){
+        if (!res.data.session) showLogin();
+      });
+      }
+
+      /* ================= Daftar Undangan ================= */
+      function showListView(){
+        $("listView").classList.remove("hidden");
+        $("editorView").classList.add("hidden");
+        current = null; draft = null; currentSection = null;
+      }
+      function loadInvitations(){
+        $("listError").innerHTML = "";
+        sb.from("invitations").select("*").order("created_at", { ascending: false }).then(function(res){
+          if (res.error){
+            $("listError").innerHTML = '<div class="form-error">Gagal memuat daftar undangan: ' + esc(res.error.message) + "</div>";
+            return;
+          }
+          invitations = res.data || [];
+          sb.from("wishes").select("invitation_id, attendance").then(function(w){
+            wishStats = {};
+            (w.data || []).forEach(function(x){
+              var s = wishStats[x.invitation_id] || (wishStats[x.invitation_id] = { total: 0, hadir: 0 });
+              s.total++;
+              if (String(x.attendance || "").toLowerCase() === "hadir") s.hadir++;
+            });
+            renderList();
+          });
+          renderList();
+        });
+      }
+      function invUrl(inv, guest){
+        var u = baseUrl.replace(/\/?$/, "/") + "?slug=" + encodeURIComponent(inv.slug);
+        if (guest) u += "&to=" + encodeURIComponent(guest).replace(/%20/g, "+");
+        return u;
+      }
+      function renderList(){
+        var grid = $("invGrid");
+        $("listEmpty").classList.toggle("hidden", invitations.length > 0);
+        grid.innerHTML = invitations.map(function(inv){
+          var st = wishStats[inv.id] || { total: 0, hadir: 0 };
+          var cover = inv.data && inv.data.photos && inv.data.photos.cover ? inv.data.photos.cover : "";
+          var thumb = cover
+            ? '<img class="inv-thumb" src="' + esc(cover) + '" alt="Foto cover ' + esc(inv.title) + '" loading="lazy" />'
+            : '<div class="inv-thumb-empty">' + icon("img") + "</div>";
+          return '<article class="inv-card">' +
+            '<div class="inv-top">' + thumb +
+              '<div style="min-width:0">' +
+                '<h3 class="inv-title">' + esc(inv.title) + "</h3>" +
+                '<span class="inv-slug">/' + esc(inv.slug) + "</span>" +
+                '<div class="inv-meta">Dibuat ' + fmtDate(inv.created_at) + "<br>Kadaluarsa " + fmtDate(inv.expires_at) + "</div>" +
+              "</div>" +
+            "</div>" +
+            '<div class="stats">' +
+              '<div class="stat"><b>' + fmtNum(inv.view_count) + "</b><span>Pengunjung</span></div>" +
+              '<div class="stat"><b>' + fmtNum(st.total) + "</b><span>Ucapan</span></div>" +
+              '<div class="stat"><b>' + fmtNum(st.hadir) + "</b><span>RSVP Hadir</span></div>" +
+            "</div>" +
+            '<div class="inv-actions">' +
+              '<button class="btn small primary" data-act="edit" data-id="' + inv.id + '">' + icon("edit") + "Edit</button>" +
+              '<button class="btn small" data-act="open" data-id="' + inv.id + '">' + icon("ext") + "Buka</button>" +
+              '<button class="btn small" data-act="share" data-id="' + inv.id + '">' + icon("share") + "Bagikan</button>" +
+              '<button class="btn small danger" data-act="del" data-id="' + inv.id + '">' + icon("trash") + "Hapus</button>" +
+              '<label class="switch-row"><span>' + (inv.published ? "Terbit" : "Draf") + '</span><span class="switch"><input type="checkbox" data-act="pub" data-id="' + inv.id + '"' + (inv.published ? " checked" : "") + ' /><span class="track"></span></span></label>' +
+            "</div>" +
+          "</article>";
+        }).join("");
+      }
+      $("invGrid").addEventListener("click", function(e){
+        var btn = e.target.closest("[data-act]");
+        if (!btn || btn.tagName === "INPUT") return;
+        var inv = invitations.find(function(x){ return x.id === btn.getAttribute("data-id"); });
+        if (!inv) return;
+        var act = btn.getAttribute("data-act");
+        if (act === "edit") openEditor(inv);
+        else if (act === "open") window.open(invUrl(inv), "_blank");
+        else if (act === "share") openGenerator(inv);
+        else if (act === "del") confirmDeleteInvitation(inv);
+      });
+      $("invGrid").addEventListener("change", function(e){
+        var inp = e.target.closest('input[data-act="pub"]');
+        if (!inp) return;
+        var inv = invitations.find(function(x){ return x.id === inp.getAttribute("data-id"); });
+        if (!inv) return;
+        sb.from("invitations").update({ published: inp.checked, updated_at: new Date().toISOString() }).eq("id", inv.id).then(function(res){
+          if (res.error){ toast("Gagal mengubah status: " + res.error.message); inp.checked = !inp.checked; return; }
+          inv.published = inp.checked;
+          toast(inp.checked ? "Undangan diterbitkan." : "Undangan disimpan sebagai draf.");
+          renderList();
+        });
+      });
+
+      $("newInvBtn").addEventListener("click", function(){
+        openModal(
+          "<h2>Undangan Baru</h2>" +
+          '<p class="hint">Judul tampil sebagai nama undangan, slug menjadi bagian alamat link (huruf kecil, angka, tanda hubung).</p>' +
+          '<div class="field"><label class="flabel" for="niTitle">Judul Undangan</label><input id="niTitle" placeholder="cth: Rina &amp; Dimas" /></div>' +
+          '<div class="field"><label class="flabel" for="niSlug">Slug</label><input id="niSlug" placeholder="cth: rina-dimas" /></div>' +
+          '<div id="niError"></div>' +
+          '<div class="modal-actions"><button class="btn primary" id="niCreate" type="button">Buat Undangan</button><button class="btn" data-close type="button">Batal</button></div>'
+        );
+        var t = $("niTitle"), s = $("niSlug"), slugTouched = false;
+        s.addEventListener("input", function(){ slugTouched = true; });
+        t.addEventListener("input", function(){ if (!slugTouched) s.value = slugify(t.value); });
+        $("niCreate").addEventListener("click", function(){
+          var title = t.value.trim(), slug = slugify(s.value);
+          if (!title || !slug){ $("niError").innerHTML = '<div class="form-error">Judul dan slug wajib diisi.</div>'; return; }
+          var btn = this; btn.disabled = true; btn.textContent = "Membuat…";
+          sb.from("invitations").insert({ slug: slug, title: title, data: blankData(), published: false }).select().single().then(function(res){
+            btn.disabled = false; btn.textContent = "Buat Undangan";
+            if (res.error){ $("niError").innerHTML = '<div class="form-error">Gagal: ' + esc(res.error.message) + (res.error.message.indexOf("duplicate") >= 0 || res.error.code === "23505" ? " — slug sudah dipakai, ganti slug lain." : "") + "</div>"; return; }
+            closeModal(); toast("Undangan baru dibuat.");
+            loadInvitations();
+            openEditor(res.data);
+          });
+        });
+      });
+      function slugify(v){ return String(v || "").toLowerCase().trim().replace(/&/g, "dan").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
+
+      function confirmDeleteInvitation(inv){
+        openModal(
+          "<h2>Hapus Undangan?</h2>" +
+          '<p class="hint">Undangan <b>' + esc(inv.title) + "</b> (/" + esc(inv.slug) + ") beserta semua ucapan tamunya akan dihapus permanen dan tidak bisa dikembalikan.</p>" +
+          '<div class="modal-actions"><button class="btn danger" id="delYes" type="button">Ya, Hapus Permanen</button><button class="btn" data-close type="button">Batal</button></div>'
+        );
+        $("delYes").addEventListener("click", function(){
+          var btn = this; btn.disabled = true; btn.textContent = "Menghapus…";
+          sb.from("invitations").delete().eq("id", inv.id).then(function(res){
+            if (res.error){ toast("Gagal menghapus: " + res.error.message); btn.disabled = false; btn.textContent = "Ya, Hapus Permanen"; return; }
+            closeModal(); toast("Undangan dihapus.");
+            if (current && current.id === inv.id) showListView();
+            loadInvitations();
+          });
+        });
+      }
+
+      /* ================= Generator Link Tamu ================= */
+      function waMessage(inv, guest, link){
+        return "Kepada Yth.\nBapak/Ibu/Saudara/i *" + guest + "*\n\n" +
+          "Assalamu'alaikum Warahmatullahi Wabarakatuh\n\n" +
+          "Dengan memohon rahmat dan ridha Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami: *" + inv.title + "*.\n\n" +
+          "Berikut link undangannya:\n" + link + "\n\n" +
+          "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\n" +
+          "Wassalamu'alaikum Warahmatullahi Wabarakatuh";
+      }
+      function normalizePhone(v){
+        var d = String(v || "").replace(/\D/g, "");
+        if (d.charAt(0) === "0") d = "62" + d.slice(1);
+        return d;
+      }
+      function openGenerator(inv){
+        openModal(
+          "<h2>Generator Link Tamu</h2>" +
+          '<p class="hint">Buat link undangan dengan nama tamu untuk undangan <b>' + esc(inv.title) + "</b>, siap dikirim lewat WhatsApp.</p>" +
+          '<div class="field"><label class="flabel" for="gBase">Alamat Situs Undangan</label><input id="gBase" value="' + esc(baseUrl) + '" /></div>' +
+          '<div class="field"><label class="flabel" for="gName">Nama Tamu</label><input id="gName" placeholder="cth: Bapak Andi &amp; Keluarga" /></div>' +
+          '<div class="field"><label class="flabel" for="gPhone">Nomor WhatsApp (opsional)</label><input id="gPhone" inputmode="tel" placeholder="cth: 0812 3456 7890" /></div>' +
+          '<div class="field"><label class="flabel">Link Undangan</label><div class="outbox" id="gLink">Isi nama tamu dulu ya.</div></div>' +
+          '<div class="field"><label class="flabel">Pesan WhatsApp</label><div class="outbox" id="gMsg" style="max-height:180px;overflow:auto">—</div></div>' +
+          '<div class="modal-actions">' +
+            '<button class="btn" id="gCopyLink" type="button">Salin Link</button>' +
+            '<button class="btn" id="gCopyMsg" type="button">Salin Pesan</button>' +
+            '<button class="btn gold" id="gSend" type="button">Kirim WhatsApp</button>' +
+            '<button class="btn ghost" data-close type="button">Tutup</button>' +
+          "</div>"
+        );
+        var nameI = $("gName"), phoneI = $("gPhone"), baseI = $("gBase");
+        function currentLink(){
+          var guest = nameI.value.trim();
+          if (!guest) return "";
+          var b = baseI.value.trim() || DEFAULT_BASE;
+          return b.replace(/\/?$/, "/") + "?slug=" + encodeURIComponent(inv.slug) + "&to=" + encodeURIComponent(guest).replace(/%20/g, "+");
+        }
+        function refresh(){
+          baseUrl = baseI.value.trim() || DEFAULT_BASE;
+          var link = currentLink();
+          $("gLink").textContent = link || "Isi nama tamu dulu ya.";
+          $("gMsg").textContent = link ? waMessage(inv, nameI.value.trim(), link) : "—";
+        }
+        nameI.addEventListener("input", refresh); phoneI.addEventListener("input", refresh); baseI.addEventListener("input", refresh);
+        refresh();
+        $("gCopyLink").addEventListener("click", function(){ var l = currentLink(); if (l) copyText(l, "Link tamu tersalin."); else toast("Isi nama tamu dulu."); });
+        $("gCopyMsg").addEventListener("click", function(){ var l = currentLink(); if (l) copyText(waMessage(inv, nameI.value.trim(), l), "Pesan tersalin."); else toast("Isi nama tamu dulu."); });
+        $("gSend").addEventListener("click", function(){
+          var l = currentLink(); if (!l){ toast("Isi nama tamu dulu."); return; }
+          var msg = encodeURIComponent(waMessage(inv, nameI.value.trim(), l));
+          var ph = normalizePhone(phoneI.value);
+          window.open(ph ? "https://wa.me/" + ph + "?text=" + msg : "https://wa.me/?text=" + msg, "_blank");
+        });
+      }
+
+      /* ================= Modal ================= */
+      function openModal(html){
+        $("modalRoot").innerHTML = '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true">' + html + "</div></div>";
+        var back = $("modalRoot").firstElementChild;
+        back.addEventListener("click", function(e){ if (e.target === back) closeModal(); });
+        $("modalRoot").querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click", closeModal); });
+      }
+      function closeModal(){ $("modalRoot").innerHTML = ""; }
+
+      /* ================= Editor ================= */
+      var MENU = [
+        { key: "meta", label: "Meta Tag", icon: "meta" },
+        { key: "info", label: "Info Undangan", icon: "info" },
+        { key: "pilih", label: "Pilih Kalimat", icon: "pilih" },
+        { key: "custom", label: "Custom Kalimat", icon: "custom" },
+        { key: "mempelai", label: "Data Mempelai", icon: "mempelai" },
+        { key: "acara", label: "Detail Acara", icon: "acara" },
+        { key: "dresscode", label: "Dress Code", icon: "dress" },
+        { key: "foto-utama", label: "Foto Utama", icon: "foto" },
+        { key: "galeri", label: "Foto Gallery", icon: "galeri" },
+        { key: "kado", label: "Kado Digital", icon: "kado" },
+        { key: "story", label: "Love Story", icon: "story" },
+        { key: "live", label: "Live Streaming", icon: "live" },
+        { key: "hosts", label: "Turut Mengundang", icon: "hosts" },
+        { key: "rsvp", label: "RSVP, Doa & Ucapan", icon: "rsvp" },
+        { key: "tema", label: "Tema Undangan", icon: "tema" },
+        { key: "audio", label: "Audio", icon: "audio" },
+        { key: "brand", label: "Custom Brand", icon: "brand" }
+      ];
+      function menuCount(key){
+        if (!draft) return "";
+        if (key === "acara") return draft.events.length + " acara";
+        if (key === "kado") return draft.gifts.length + " metode";
+        if (key === "story") return draft.story.length + " babak";
+        if (key === "galeri") return (draft.photos.gallery || []).length + " foto";
+        if (key === "foto-utama") return (draft.photos.hero || []).length + " foto hero";
+        if (key === "rsvp"){ var st = wishStats[current.id]; return st ? st.total + " ucapan" : ""; }
+        if (key === "audio") return draft.audio && draft.audio.url ? (draft.audio.name || "Musik terpasang") : "Belum ada musik";
+        if (key === "dresscode") return draft.dressCode && draft.dressCode.enabled ? ((draft.dressCode.colors || []).length + " warna") : "Nonaktif";
+        if (key === "tema") return themePreset().label.replace(" (Bawaan)", "");
+        return "";
+      }
+      function renderMenu(){
+        $("menuGrid").innerHTML = MENU.map(function(m){
+          var c = menuCount(m.key);
+          return '<button class="tile" type="button" data-menu="' + m.key + '"><span class="ic">' + tileIcon(m.icon) + '</span><span class="lb">' + m.label + "</span>" + (c ? '<span class="cnt">' + esc(c) + "</span>" : "") + "</button>";
+        }).join("");
+      }
+      $("menuGrid").addEventListener("click", function(e){
+        var t = e.target.closest("[data-menu]");
+        if (t) openSection(t.getAttribute("data-menu"));
+      });
+
+      function openEditor(inv){
+        current = inv;
+        var isEmpty = !inv.data || Object.keys(inv.data).length === 0;
+        draft = deepMerge(JSON.parse(JSON.stringify(SEED)), isEmpty ? {} : inv.data);
+        /* Data lama belum punya dateISO: isi dari teks tanggal Indonesia yang ada
+           supaya pemilih tanggal langsung menampilkan tanggal terpilih. */
+        if (Array.isArray(draft.events)){
+          draft.events.forEach(function(ev){
+            if (ev && !ev.dateISO){ var pIso = parseIDDateText(ev.date); if (pIso) ev.dateISO = pIso; }
+          });
+        }
+        if (draft.info && !draft.info.date && draft.info.dateText){
+          var pInfo = parseIDDateText(draft.info.dateText);
+          if (pInfo) draft.info.date = pInfo;
+        }
+        var healed = !isEmpty && healSeedGaps(draft);
+        if (isEmpty){ setSaveStatus("Data awal Nina & Febri dimuat — tekan Simpan untuk menyinkronkan.", ""); }
+        else if (healed){ setSaveStatus("Teks Kisah Kami & penutup dilengkapi otomatis dari data lengkap — tekan Simpan untuk menyimpan.", ""); }
+        else setSaveStatus("Semua perubahan tersimpan.", "");
+        rowEdits = { title: inv.title, published: !!inv.published, expires_at: inv.expires_at || "" };
+        $("listView").classList.add("hidden");
+        $("editorView").classList.remove("hidden");
+        $("edTitle").textContent = inv.title;
+        $("edMeta").innerHTML = "Slug: <b>/" + esc(inv.slug) + "</b> · Dibuat " + fmtDate(inv.created_at) + " · Kadaluarsa " + fmtDate(inv.expires_at) + " · " + fmtNum(inv.view_count) + " pengunjung";
+        updatePubBadge();
+        $("menuView").classList.remove("hidden");
+        $("sectionView").classList.add("hidden");
+        currentSection = null;
+        renderMenu();
+        window.scrollTo(0, 0);
+      }
+      function updatePubBadge(){
+        var b = $("edPubBadge");
+        b.textContent = rowEdits.published ? "Terbit" : "Draf (tidak tampil)";
+        b.className = "badge " + (rowEdits.published ? "on" : "off");
+      }
+      $("backToList").addEventListener("click", function(){ showListView(); loadInvitations(); });
+      $("backToMenu").addEventListener("click", function(){
+        $("sectionView").classList.add("hidden");
+        $("menuView").classList.remove("hidden");
+        currentSection = null;
+        renderMenu();
+      });
+      $("edOpenBtn").addEventListener("click", function(){ if (current) window.open(invUrl(current), "_blank"); });
+      $("edShareBtn").addEventListener("click", function(){ if (current) openGenerator(current); });
+
+      function setSaveStatus(msg, cls){
+        var s = $("saveStatus");
+        s.textContent = msg;
+        s.className = "save-status" + (cls ? " " + cls : "");
+      }
+      function markDirty(){ setSaveStatus("Ada perubahan belum disimpan.", ""); }
+      $("saveBtn").addEventListener("click", function(){
+        if (!current || !draft) return;
+        var btn = this; btn.disabled = true;
+        setSaveStatus("Menyimpan…", "");
+        sb.from("invitations").update({
+          title: rowEdits.title,
+          data: draft,
+          published: rowEdits.published,
+          expires_at: rowEdits.expires_at ? rowEdits.expires_at : null,
+          updated_at: new Date().toISOString()
+        }).eq("id", current.id).then(function(res){
+          btn.disabled = false;
+          if (res.error){ setSaveStatus("Gagal menyimpan: " + res.error.message, "err"); return; }
+          current.title = rowEdits.title; current.published = rowEdits.published; current.expires_at = rowEdits.expires_at || null; current.data = draft;
+          $("edTitle").textContent = rowEdits.title;
+          updatePubBadge();
+          setSaveStatus("Tersimpan ✓ — undangan sudah tersinkron.", "ok");
+          toast("Perubahan tersimpan.");
+        });
+      });
+    </script>
+    <script>
+      "use strict";
+      /* ================= Komponen Form ================= */
+      function val(path){ var v = getPath(draft, path); return v == null ? "" : v; }
+      function secHead(title, hint){ return "<h2>" + title + "</h2>" + (hint ? '<p class="hint">' + hint + "</p>" : ""); }
+      function fText(path, label, opts){
+        opts = opts || {};
+        return '<div class="field"><label class="flabel">' + label + '</label><input data-p="' + path + '" type="' + (opts.type || "text") + '" value="' + esc(val(path)) + '" placeholder="' + esc(opts.ph || "") + '"' + (opts.extra || "") + " /></div>";
+      }
+      function fArea(path, label, opts){
+        opts = opts || {};
+        return '<div class="field"><label class="flabel">' + label + '</label><textarea data-p="' + path + '" placeholder="' + esc(opts.ph || "") + '"' + (opts.style ? ' style="' + opts.style + '"' : "") + ">" + esc(val(path)) + "</textarea></div>";
+      }
+      function fSelect(path, label, options){
+        var cur = String(val(path));
+        var optsHtml = options.map(function(o){
+          var v = typeof o === "string" ? o : o.v, l = typeof o === "string" ? o : o.l;
+          return '<option value="' + esc(v) + '"' + (v === cur ? " selected" : "") + ">" + esc(l) + "</option>";
+        }).join("");
+        return '<div class="field"><label class="flabel">' + label + '</label><select data-p="' + path + '">' + optsHtml + "</select></div>";
+      }
+      function parsePos(s){
+        var x = 50, y = 50, map = { left: 0, center: 50, right: 100, top: 0, bottom: 100 };
+        function cv(v, def){ if (v == null) return def; if (map[v] != null && isNaN(parseFloat(v))) return map[v]; var n = parseFloat(v); return isNaN(n) ? def : n; }
+        if (s){ var parts = String(s).trim().split(/\s+/); if (parts.length >= 2){ x = cv(parts[0], 50); y = cv(parts[1], 50); } else if (parts.length === 1){ y = cv(parts[0], 50); } }
+        return { x: Math.round(x), y: Math.round(y) };
+      }
+      function slotHTML(o){
+        var url = val(o.path);
+        var pp = o.pos ? parsePos(val(o.pos)) : null;
+        var preview = url
+          ? '<div class="slot-preview ' + (o.ratio || "r43") + '"><img src="' + esc(url) + '" alt="' + esc(o.label) + '"' + (o.pos ? ' style="object-position:' + esc(val(o.pos) || "center 50%") + '" data-posimg="' + o.pos + '"' : "") + ' loading="lazy" /></div>'
+          : '<div class="slot-preview ' + (o.ratio || "r43") + '"><div class="slot-empty">Belum ada foto</div></div>';
+        var posHtml = "";
+        if (o.pos){
+          posHtml =
+            '<div class="pos-row"><span>Kiri–Kanan</span><input type="range" min="0" max="100" value="' + pp.x + '" data-pos="' + o.pos + '" data-axis="x" /><output>' + pp.x + "%</output></div>" +
+            '<div class="pos-row"><span>Atas–Bawah</span><input type="range" min="0" max="100" value="' + pp.y + '" data-pos="' + o.pos + '" data-axis="y" /><output>' + pp.y + "%</output></div>" +
+            '<p class="upload-note">Geser untuk mengatur posisi fokus foto di dalam bingkainya.</p>';
+        }
+        return '<div class="slot"><div class="slot-head"><span class="flabel">' + o.label + "</span>" +
+          (url ? '<button class="btn small danger" type="button" data-del-single="' + o.path + '">Hapus</button>' : "") + "</div>" +
+          preview +
+          '<div class="slot-btns"><label class="btn small primary">' + (url ? "Ganti Foto" : "Upload Foto") + '<input type="file" accept="image/*" class="hidden" data-up-single="' + o.path + '" data-ratio="' + (o.ratio || "r43") + '" /></label><span class="up-status" style="font-size:.85rem;color:var(--muted)"></span></div>' +
+          '<p class="upload-note">Setelah memilih foto, editor crop terbuka: geser &amp; zoom untuk membingkai, lalu terapkan.</p>' +
+          posHtml + "</div>";
+      }
+      function multiHTML(o){
+        var arr = val(o.path) || [];
+        var thumbs = arr.map(function(u, i){
+          return '<div class="thumb"><img src="' + esc(u) + '" alt="Foto ' + (i + 1) + '" loading="lazy" /><button type="button" data-del-multi="' + o.path + '" data-idx="' + i + '" aria-label="Hapus foto">' + icon("x") + "</button></div>";
+        }).join("");
+        return '<div class="slot"><div class="slot-head"><span class="flabel">' + o.label + " (" + arr.length + ' foto)</span></div>' +
+          (arr.length ? '<div class="thumb-grid">' + thumbs + "</div>" : '<div class="slot-empty" style="margin-bottom:.6rem">Belum ada foto</div>') +
+          '<div class="slot-btns"><label class="btn small primary">+ Tambah Foto<input type="file" accept="image/*" multiple class="hidden" data-up-multi="' + o.path + '" data-ratio="' + (o.ratio || "r34") + '" /></label><span class="up-status" style="font-size:.85rem;color:var(--muted)"></span></div>' +
+          '<p class="upload-note">Tiap foto bisa di-crop dulu (geser &amp; zoom), lalu otomatis dikompres (maks 1200px, target di bawah 350KB) sebelum diunggah.</p></div>';
+      }
+      function sliderRow(path, label, min, max, div, suffix){
+        var cur = Math.round((parseFloat(val(path)) || 0) * div);
+        return '<div class="slider-row"><div class="slider-top"><label class="flabel" style="margin:0">' + label + '</label><output>' + cur + suffix + '</output></div><input type="range" min="' + min + '" max="' + max + '" step="1" value="' + cur + '" data-p="' + path + '" data-num="' + div + '" data-suffix="' + suffix + '" /></div>';
+      }
+
+      /* ================= Upload & Kompres ================= */
+      function encodeCanvas(canvas){
+        return new Promise(function(resolve, reject){
+          var q = 0.85;
+          (function attempt(){
+            canvas.toBlob(function(b){
+              if (!b){ reject(new Error("gagal memproses foto")); return; }
+              if (b.size <= 350 * 1024 || q <= 0.45) resolve(b);
+              else { q -= 0.12; attempt(); }
+            }, "image/jpeg", q);
+          })();
+        });
+      }
+      function loadImageFile(file){
+        return new Promise(function(resolve, reject){
+          var url = URL.createObjectURL(file);
+          var img = new Image();
+          img.onload = function(){ resolve({ img: img, url: url }); };
+          img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("file foto tidak terbaca")); };
+          img.src = url;
+        });
+      }
+      function compressImage(file){
+        return loadImageFile(file).then(function(L){
+          var w = L.img.naturalWidth, h = L.img.naturalHeight, max = 1200;
+          if (w > max){ h = Math.round(h * max / w); w = max; }
+          var c = document.createElement("canvas"); c.width = w; c.height = h;
+          c.getContext("2d").drawImage(L.img, 0, 0, w, h);
+          URL.revokeObjectURL(L.url);
+          return encodeCanvas(c);
+        });
+      }
+      /* Pastikan sesi login masih valid sebelum upload; refresh bila hampir habis.
+         Sesi yang habis adalah penyebab umum upload ditolak server (401). */
+      function ensureSession(){
+        return sb.auth.getSession().then(function(res){
+          var s = res.data && res.data.session;
+          if (s && (!s.expires_at || s.expires_at * 1000 - Date.now() > 60 * 1000)) return s;
+          return sb.auth.refreshSession().then(function(r){
+            if (r.error || !r.data || !r.data.session){
+              throw new Error("Sesi login sudah habis. Silakan keluar (tombol Keluar di atas), masuk lagi, lalu coba upload kembali.");
+            }
+            session = r.data.session;
+            return session;
+          });
+        });
+      }
+      function sanitizeExt(ext, fallback){
+        var e = String(ext || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        return e || fallback;
+      }
+      function uploadBlob(blob, ext, contentType){
+        ext = sanitizeExt(ext, "bin");
+        var path = current.slug + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
+        return ensureSession().then(function(){
+          return sb.storage.from("media").upload(path, blob, { contentType: contentType || "application/octet-stream", upsert: true });
+        }).then(function(res){
+          if (res.error) throw res.error;
+          return sb.storage.from("media").getPublicUrl(path).data.publicUrl;
+        });
+      }
+      /* Selama upload berjalan: kunci tombol Simpan & navigasi, tampilkan
+         banner progres, dan cegah halaman ditutup/di-refresh. */
+      var uploadBusy = false;
+      function setUploadBusy(busy, label){
+        uploadBusy = busy;
+        var banner = $("uploadBanner");
+        if (banner){
+          banner.classList.toggle("hidden", !busy);
+          if (busy && label) banner.querySelector(".ub-text").textContent = label;
+        }
+        ["saveBtn", "backToMenu", "backToList", "logoutBtn", "changePwBtn", "edOpenBtn", "edShareBtn"].forEach(function(id){
+          var el = $(id); if (el) el.disabled = busy;
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("#menuGrid .tile"), function(t){ t.disabled = busy; });
+        if (busy && label) setSaveStatus(label, "");
+      }
+      window.addEventListener("beforeunload", function(e){
+        if (uploadBusy){ e.preventDefault(); e.returnValue = ""; }
+      });
+      /* Simpan draft ke database SEKARANG (tanpa menunggu tombol Simpan).
+         Dipakai setelah upload musik/foto sukses agar URL hasil upload tidak
+         hilang hanya karena admin keluar sebelum menekan Simpan. */
+      function persistData(){
+        if (!current || !draft) return Promise.reject(new Error("Tidak ada undangan yang sedang diedit."));
+        return ensureSession().then(function(){
+          return sb.from("invitations").update({ data: draft, updated_at: new Date().toISOString() }).eq("id", current.id);
+        }).then(function(res){
+          if (res.error) throw res.error;
+          current.data = draft;
+          setSaveStatus("Tersimpan otomatis ✓ — undangan sudah tersinkron.", "ok");
+        });
+      }
+      function slotStatus(input, msg){
+        var scope = input.closest(".slot") || input.closest(".panel");
+        var s = scope ? scope.querySelector(".up-status") : null;
+        if (s) s.textContent = msg;
+      }
+      function slotError(input, msg){
+        var scope = input.closest(".slot") || input.closest(".panel");
+        if (!scope) { toast(msg); return; }
+        var box = scope.querySelector(".up-error");
+        if (!box){
+          box = document.createElement("div"); box.className = "up-error";
+          (scope.querySelector(".up-msg") || scope).appendChild(box);
+        }
+        box.textContent = msg;
+      }
+      function slotOk(input, msg){
+        var scope = input.closest(".slot") || input.closest(".panel");
+        if (!scope) return;
+        var old = scope.querySelector(".up-error"); if (old) old.remove();
+        var box = scope.querySelector(".up-oknote");
+        if (!box){
+          box = document.createElement("div"); box.className = "up-oknote";
+          (scope.querySelector(".up-msg") || scope).appendChild(box);
+        }
+        box.textContent = msg;
+      }
+      function fmtSize(bytes){
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(2).replace(".", ",") + " MB";
+      }
+
+      /* ================= Editor Crop =================
+         Bingkai mengikuti rasio slot. Foto digeser (drag sentuh/mouse) dan
+         di-zoom (slider + cubit dua jari). Terapkan Crop memotong via canvas. */
+      var RATIO_DIM = { r43: [4, 3], r34: [3, 4], r11: [1, 1], r169: [16, 9] };
+      function openCropper(file, ratioKey){
+        var dim = RATIO_DIM[ratioKey] || [4, 3];
+        return loadImageFile(file).then(function(L){
+          return new Promise(function(resolve){
+            var objUrl = L.url, imgEl = L.img;
+            var natW = imgEl.naturalWidth, natH = imgEl.naturalHeight;
+            var finished = false;
+            $("modalRoot").innerHTML =
+              '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true">' +
+              "<h2>Crop Foto</h2>" +
+              '<p class="hint">Geser foto dengan jari/mouse untuk mengatur posisi, pakai penggeser atau cubit dua jari untuk zoom. Bingkai mengikuti ukuran tampil foto ini di undangan.</p>' +
+              '<div class="crop-stage" id="cropStage" style="aspect-ratio:' + dim[0] + "/" + dim[1] + '">' +
+                '<img id="cropImg" src="' + objUrl + '" alt="Foto yang akan di-crop" draggable="false" />' +
+                '<div class="crop-frame-line"></div>' +
+              "</div>" +
+              '<div class="crop-zoom"><span>Zoom</span><input type="range" id="cropZoom" min="100" max="300" step="1" value="100" /><output id="cropZoomOut">100%</output></div>' +
+              '<div class="crop-actions">' +
+                '<button class="btn primary" id="cropApply" type="button">Terapkan Crop</button>' +
+                '<button class="btn" id="cropSkip" type="button">Pakai Tanpa Crop</button>' +
+                '<button class="btn ghost" id="cropCancel" type="button">Batal</button>' +
+              "</div></div></div>";
+            var stage = $("cropStage"), cimg = $("cropImg"), zoomIn = $("cropZoom"), zoomOut = $("cropZoomOut");
+            var SW = 0, SH = 0, base = 1, zoom = 1, offX = 0, offY = 0;
+            function dispW(){ return natW * base * zoom; }
+            function dispH(){ return natH * base * zoom; }
+            function clampOff(){
+              offX = Math.min(0, Math.max(SW - dispW(), offX));
+              offY = Math.min(0, Math.max(SH - dispH(), offY));
+            }
+            function paint(){
+              cimg.style.width = dispW() + "px";
+              cimg.style.height = dispH() + "px";
+              cimg.style.transform = "translate(" + offX + "px," + offY + "px)";
+            }
+            function layout(){
+              SW = stage.clientWidth; SH = stage.clientHeight;
+              base = Math.max(SW / natW, SH / natH);
+              clampOff(); paint();
+            }
+            function finish(result){
+              if (finished) return;
+              finished = true;
+              window.removeEventListener("resize", layout);
+              $("modalRoot").innerHTML = "";
+              URL.revokeObjectURL(objUrl);
+              resolve(result);
+            }
+            /* Inisialisasi setelah modal terpasang agar ukuran panggung terukur */
+            requestAnimationFrame(function(){
+              layout();
+              offX = (SW - dispW()) / 2; offY = (SH - dispH()) / 2;
+              clampOff(); paint();
+            });
+            window.addEventListener("resize", layout);
+            zoomIn.addEventListener("input", function(){
+              var cx = SW / 2, cy = SH / 2;
+              var px = (cx - offX) / (base * zoom), py = (cy - offY) / (base * zoom);
+              zoom = parseInt(zoomIn.value, 10) / 100;
+              offX = cx - px * base * zoom; offY = cy - py * base * zoom;
+              zoomOut.textContent = zoomIn.value + "%";
+              clampOff(); paint();
+            });
+            var pointers = {}, pinchD0 = 0, pinchZ0 = 1;
+            stage.addEventListener("pointerdown", function(e){
+              stage.setPointerCapture(e.pointerId);
+              pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+              var ks = Object.keys(pointers);
+              if (ks.length === 2){
+                var a = pointers[ks[0]], b = pointers[ks[1]];
+                pinchD0 = Math.hypot(a.x - b.x, a.y - b.y); pinchZ0 = zoom;
+              }
+            });
+            stage.addEventListener("pointermove", function(e){
+              if (!pointers[e.pointerId]) return;
+              var prev = pointers[e.pointerId];
+              var dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+              pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+              var ks = Object.keys(pointers);
+              if (ks.length === 2){
+                var a = pointers[ks[0]], b = pointers[ks[1]];
+                var d = Math.hypot(a.x - b.x, a.y - b.y);
+                if (pinchD0 > 0){
+                  var midX = (a.x + b.x) / 2 - stage.getBoundingClientRect().left;
+                  var midY = (a.y + b.y) / 2 - stage.getBoundingClientRect().top;
+                  var px = (midX - offX) / (base * zoom), py = (midY - offY) / (base * zoom);
+                  zoom = Math.min(3, Math.max(1, pinchZ0 * d / pinchD0));
+                  offX = midX - px * base * zoom; offY = midY - py * base * zoom;
+                  zoomIn.value = Math.round(zoom * 100); zoomOut.textContent = Math.round(zoom * 100) + "%";
+                }
+              } else {
+                offX += dx; offY += dy;
+              }
+              clampOff(); paint();
+            });
+            function endPointer(e){
+              delete pointers[e.pointerId];
+              if (Object.keys(pointers).length < 2) pinchD0 = 0;
+            }
+            stage.addEventListener("pointerup", endPointer);
+            stage.addEventListener("pointercancel", endPointer);
+            $("cropCancel").addEventListener("click", function(){ finish(null); });
+            $("cropSkip").addEventListener("click", function(){ finish("skip"); });
+            $("cropApply").addEventListener("click", function(){
+              var scale = base * zoom;
+              var sx = Math.max(0, -offX / scale), sy = Math.max(0, -offY / scale);
+              var sw = SW / scale, sh = SH / scale;
+              if (sx + sw > natW) sw = natW - sx;
+              if (sy + sh > natH) sh = natH - sy;
+              var ow = sw, oh = sh, max = 1200;
+              if (ow > max){ oh = Math.round(oh * max / ow); ow = max; }
+              var c = document.createElement("canvas"); c.width = Math.round(ow); c.height = Math.round(oh);
+              c.getContext("2d").drawImage(imgEl, sx, sy, sw, sh, 0, 0, c.width, c.height);
+              encodeCanvas(c).then(function(blob){ finish(blob); }, function(){ finish(null); });
+            });
+          });
+        });
+      }
+
+      /* ================= Render Section ================= */
+      function personHTML(side, title){
+        return '<h3 class="person-title">' + title + "</h3>" +
+          slotHTML({ label: "Foto " + title, path: side + ".photo", pos: side + ".photoPos", ratio: "r34" }) +
+          '<div class="cols2">' +
+            fText(side + ".name", "Nama Lengkap") +
+            fText(side + ".nick", "Nama Panggilan") +
+            fText(side + ".father", "Nama Ayah") +
+            fText(side + ".mother", "Nama Ibu") +
+          "</div>" +
+          fText(side + ".address", "Alamat") +
+          fText(side + ".instagram", "Instagram (tanpa @)", { ph: "cth: niinarw_" });
+      }
+      function coupleNames(){
+        var b = (draft.info && draft.info.brideNick) || draft.bride.nick || "Nina";
+        var g = (draft.info && draft.info.groomNick) || draft.groom.nick || "Febri";
+        return b + " & " + g;
+      }
+      function dateSample(){ return (draft.info && draft.info.dateText) || "28 November 2027"; }
+      function parseEventStartTime(str){
+        if (!str) return { h: 0, m: 0 };
+        var mm = String(str).match(/(\d{1,2})[.:](\d{2})/);
+        if (!mm) return { h: 0, m: 0 };
+        var hh = parseInt(mm[1], 10), mn = parseInt(mm[2], 10);
+        if (isNaN(hh) || hh < 0 || hh > 23) hh = 0;
+        if (isNaN(mn) || mn < 0 || mn > 59) mn = 0;
+        return { h: hh, m: mn };
+      }
+      /* ---------- Tanggal Indonesia: pemilih tanggal → hari & teks otomatis ---------- */
+      var MONTHS_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+      var DAYS_ID = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+      function isoParts(iso){
+        var m = String(iso || "").slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return null;
+        return { y: parseInt(m[1], 10), mo: parseInt(m[2], 10), d: parseInt(m[3], 10) };
+      }
+      function fmtIDDate(iso){
+        var p = isoParts(iso);
+        if (!p || p.mo < 1 || p.mo > 12 || p.d < 1 || p.d > 31) return "";
+        return p.d + " " + MONTHS_ID[p.mo - 1] + " " + p.y;
+      }
+      function dayNameID(iso){
+        var p = isoParts(iso);
+        if (!p) return "";
+        var dt = new Date(p.y, p.mo - 1, p.d);
+        return isNaN(dt.getTime()) ? "" : DAYS_ID[dt.getDay()];
+      }
+      /* "28 November 2027" (kapital bulan bebas) → "2027-11-28"; teks ISO lolos apa adanya. */
+      function parseIDDateText(text){
+        if (!text) return "";
+        var s = String(text).trim();
+        var isoM = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (isoM && isoParts(isoM[0])) return isoM[1] + "-" + isoM[2] + "-" + isoM[3];
+        var m = s.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+        if (!m) return "";
+        var mi = -1;
+        for (var i = 0; i < MONTHS_ID.length; i++){ if (MONTHS_ID[i].toLowerCase() === m[2].toLowerCase()){ mi = i; break; } }
+        if (mi < 0) return "";
+        var d = parseInt(m[1], 10), y = parseInt(m[3], 10);
+        if (isNaN(d) || d < 1 || d > 31 || isNaN(y)) return "";
+        return y + "-" + pad2(mi + 1) + "-" + pad2(d);
+      }
+      /* Tanggal ISO sebuah acara: dari dateISO bila ada, jika tidak coba parse teks tanggalnya (data lama). */
+      function eventISO(ev){
+        if (!ev) return "";
+        if (ev.dateISO && isoParts(ev.dateISO)) return String(ev.dateISO).slice(0, 10);
+        return parseIDDateText(ev.date);
+      }
+      function autoCountdownDate(){
+        if (!draft) return null;
+        var first = (Array.isArray(draft.events) && draft.events.length) ? draft.events[0] : null;
+        var t = { h: 0, m: 0 };
+        if (first && first.time) t = parseEventStartTime(first.time);
+        var iso = first ? eventISO(first) : "";
+        if (!iso && draft.info && draft.info.date) iso = String(draft.info.date).slice(0, 10);
+        var p = isoParts(iso);
+        if (!p) return null;
+        var dt = new Date(p.y, p.mo - 1, p.d, t.h, t.m, 0, 0);
+        return isNaN(dt.getTime()) ? null : dt;
+      }
+      function effectiveCountdown(){
+        if (draft && draft.info && draft.info.countdownAt){
+          var cdt = new Date(String(draft.info.countdownAt).slice(0, 16));
+          if (!isNaN(cdt.getTime())) return { date: cdt, custom: true };
+        }
+        var ad = autoCountdownDate();
+        return ad ? { date: ad, custom: false } : null;
+      }
+      function pad2(n){ return String(n).padStart(2, "0"); }
+      function countdownPreviewText(){
+        var eff = effectiveCountdown();
+        if (!eff || !eff.date) return "Pratinjau: belum bisa dihitung — pilih tanggal acara pertama di menu Detail Acara, atau pilih target countdown khusus di bawah.";
+        var targetLabel = eff.date.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + " pukul " + pad2(eff.date.getHours()) + "." + pad2(eff.date.getMinutes()) + " WIB";
+        var diff = eff.date.getTime() - Date.now();
+        var mode = eff.custom ? "Target khusus" : "Target otomatis (tanggal & jam acara pertama)";
+        if (diff <= 0){
+          var past = Math.abs(diff);
+          return "Pratinjau — " + mode + ": " + targetLabel + " — sudah lewat " + Math.floor(past / 86400000) + " hari " + Math.floor((past % 86400000) / 3600000) + " jam yang lalu.";
+        }
+        var days = Math.floor(diff / 86400000);
+        var hours = Math.floor((diff % 86400000) / 3600000);
+        var mins = Math.floor((diff % 3600000) / 60000);
+        return "Pratinjau — " + mode + ": " + targetLabel + " — sisa " + days + " hari " + hours + " jam " + mins + " menit lagi.";
+      }
+      function updateCountdownPreview(){
+        var box = document.getElementById("cdPreview");
+        if (box) box.textContent = countdownPreviewText();
+        var btn = document.getElementById("cdClearBtn");
+        if (btn) btn.disabled = !(draft && draft.info && draft.info.countdownAt);
+      }
+      function fontPickHTML(path, label, fonts, sample, sizeCls){
+        var cur = String(val(path));
+        var opts = fonts.map(function(f){
+          return '<button type="button" class="font-opt' + (f === cur ? " sel" : "") + '" data-font-pick="' + path + '" data-font-val="' + esc(f) + '">' +
+            '<span class="fsample ' + sizeCls + '" style="font-family:\'' + esc(f) + '\',serif">' + esc(sample) + "</span>" +
+            '<span class="fname">' + esc(f) + "</span>" +
+            '<span class="fcheck">' + icon("check") + "</span></button>";
+        }).join("");
+        return '<div class="field"><label class="flabel">' + label + '</label><div class="font-opts">' + opts + "</div></div>";
+      }
+      function presetPickHTML(){
+        var cur = (draft.theme && draft.theme.colorPreset) || "greige";
+        var opts = Object.keys(THEME_PRESETS).map(function(k){
+          var pr = THEME_PRESETS[k];
+          var strip = PRESET_KEYS.map(function(ck){ return '<span style="background:' + pr.colors[ck] + '"></span>'; }).join("");
+          return '<button type="button" class="preset-opt' + (k === cur ? " sel" : "") + '" data-preset-pick="' + k + '">' +
+            '<span class="preset-top"><span class="preset-name">' + esc(pr.label) + '</span><span class="fcheck">' + icon("check") + "</span></span>" +
+            '<span class="preset-strip">' + strip + "</span></button>";
+        }).join("");
+        return '<div class="field"><label class="flabel">Warna Tema Undangan</label><div class="preset-opts">' + opts + '</div>' +
+          '<p class="upload-note">Pilih satu nuansa — seluruh tampilan undangan (latar krem, aksen emas, teks, dan kartu) mengikuti palet terpilih. Pratinjau langsung di bawah ikut berubah warnanya.</p></div>';
+      }
+      function refreshThemePreview(){
+        var s = $("tpScript"), f = $("tpSerif"), n = $("tpSans");
+        if (!s || !draft.theme) return;
+        s.textContent = coupleNames();
+        s.style.fontFamily = "'" + (draft.theme.fontScript || "Great Vibes") + "',cursive";
+        f.style.fontFamily = "'" + (draft.theme.fontSerif || "Cormorant Garamond") + "',serif";
+        n.textContent = dateSample();
+        n.style.fontFamily = "'" + (draft.theme.fontSans || "Jost") + "',sans-serif";
+        var c = themePreset().colors;
+        var box = $("tpBox");
+        if (box){
+          box.style.background = "linear-gradient(165deg," + c.cream + "," + c.beige + ")";
+          box.style.borderColor = c.sand;
+        }
+        s.style.color = c.brown;
+        f.style.color = c.ink;
+        n.style.color = c.muted;
+        var cap = $("tpCap");
+        if (cap) cap.style.color = c.muted;
+      }
+      var RENDER = {
+        "meta": function(p){
+          p.innerHTML = secHead("Meta Tag", "Judul, deskripsi, dan foto yang tampil saat link undangan dibagikan ke WhatsApp atau media sosial.") +
+            fText("meta.title", "Judul Meta", { ph: "The Wedding of Nina & Febri" }) +
+            fArea("meta.description", "Deskripsi Meta") +
+            slotHTML({ label: "Foto Pratinjau (Meta Image)", path: "meta.image", ratio: "r43" });
+        },
+        "info": function(p){
+          var cdVal = String(val("info.countdownAt") || "").slice(0, 16);
+          p.innerHTML = secHead("Info Undangan", "Pengaturan dasar undangan ini. Slug adalah bagian alamat link dan tidak diubah dari sini. Cukup pilih tanggal dari kalender — nama hari dan teks tanggal terisi otomatis, tidak perlu mengetik manual.") +
+            '<div class="field"><label class="flabel">Judul Undangan</label><input data-row="title" value="' + esc(rowEdits.title) + '" /></div>' +
+            '<div class="field"><label class="flabel">Slug (alamat link)</label><input value="' + esc(current.slug) + '" disabled /></div>' +
+            '<div class="cols2">' +
+              fText("info.brideNick", "Panggilan Mempelai Wanita") +
+              fText("info.groomNick", "Panggilan Mempelai Pria") +
+              fText("info.date", "Tanggal Acara — Pilih dari Kalender", { type: "date" }) +
+              fText("info.dayName", "Nama Hari (otomatis dari tanggal)", { ph: "cth: Minggu" }) +
+            "</div>" +
+            fText("info.dateText", "Teks Tanggal (otomatis dari tanggal)", { ph: "cth: 28 November 2027" }) +
+            '<hr class="sep" />' +
+            '<h3 class="person-title">Hitung Mundur (Countdown)</h3>' +
+            '<p class="hint" style="margin-bottom:1rem">Atur target hitung mundur secara khusus, terpisah dari tanggal acara. Isi tanggal &amp; jam di bawah bila ingin countdown menuju momen lain (misalnya jam akad, resepsi, atau momen spesial).</p>' +
+            '<div class="field"><label class="flabel" for="cdInput">Target Countdown Khusus — Tanggal &amp; Jam</label><input id="cdInput" data-p="info.countdownAt" type="datetime-local" value="' + esc(cdVal) + '" /></div>' +
+            '<p class="upload-note" style="margin-top:-.4rem">Kosongkan bila mengikuti tanggal &amp; jam acara pertama secara otomatis</p>' +
+            '<div class="outbox" id="cdPreview" aria-live="polite" style="margin-top:.8rem"></div>' +
+            '<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem;align-items:center"><button class="btn small" type="button" data-clear-countdown id="cdClearBtn">Kosongkan / Reset ke Otomatis</button><span style="font-size:.85rem;color:var(--muted)">Reset mengosongkan target khusus — countdown kembali otomatis.</span></div>' +
+            '<p class="upload-note">Target khusus tersimpan bersama data undangan saat menekan <b>Simpan Perubahan</b> di bawah. Undangan membaca <b>info.countdownAt</b> bila terisi; bila kosong, undangan memakai tanggal &amp; jam acara pertama.</p>' +
+            '<hr class="sep" />' +
+            '<div class="field"><label class="flabel">Tanggal Kadaluarsa Undangan</label><input type="date" data-row="expires_at" value="' + esc(String(rowEdits.expires_at || "").slice(0, 10)) + '" /></div>' +
+            '<div class="check-row"><span class="switch"><input type="checkbox" data-row-check="published"' + (rowEdits.published ? " checked" : "") + ' /><span class="track"></span></span><span><b>Status Terbit</b><br /><span style="color:var(--muted);font-size:.88rem">Aktif = undangan bisa dibuka tamu. Nonaktif = draf.</span></span></div>';
+          updateCountdownPreview();
+        },
+        "pilih": function(p){
+          var curOpen = draft.greeting.template || "";
+          var openOpts = TEMPLATES_OPEN.map(function(t){ return '<option value="' + t.id + '"' + (t.id === curOpen ? " selected" : "") + ">" + esc(t.nama) + "</option>"; }).join("");
+          var closeOpts = TEMPLATES_CLOSE.map(function(t){ return '<option value="' + t.id + '">' + esc(t.nama) + "</option>"; }).join("");
+          var first = TEMPLATES_OPEN.filter(function(t){ return t.id === curOpen; })[0] || TEMPLATES_OPEN[0];
+          p.innerHTML = secHead("Pilih Kalimat", "Pilih template salam pembuka & penutup, lalu terapkan. Setelah itu teksnya tetap bisa diedit bebas di menu Custom Kalimat.") +
+            '<div class="field"><label class="flabel">Template Salam Pembuka</label><select id="tplOpen">' + openOpts + '</select></div>' +
+            '<div class="outbox" id="tplOpenPrev" style="margin-bottom:.8rem"></div>' +
+            '<button class="btn primary" type="button" data-apply-open style="margin-bottom:1.4rem">Terapkan Pembuka</button>' +
+            '<div class="field"><label class="flabel">Template Salam Penutup</label><select id="tplClose">' + closeOpts + '</select></div>' +
+            '<div class="outbox" id="tplClosePrev" style="margin-bottom:.8rem"></div>' +
+            '<button class="btn primary" type="button" data-apply-close>Terapkan Penutup</button>';
+          updateTplPreviews();
+        },
+        "custom": function(p){
+          p.innerHTML = secHead("Custom Kalimat", "Tulis atau ubah sendiri kalimat salam yang tampil di undangan.") +
+            fText("greeting.openingTitle", "Salam Pembuka", { ph: "Assalamu’alaikum Warahmatullahi Wabarakatuh" }) +
+            fArea("greeting.openingText", "Kalimat Pembuka") +
+            fArea("greeting.closingText", "Kalimat Penutup (termasuk salam penutup & tanda tangan keluarga)", { style: "min-height:9rem" });
+        },
+        "mempelai": function(p){
+          p.innerHTML = secHead("Data Mempelai", "Nama, orang tua, alamat, Instagram, dan foto kedua mempelai.") +
+            personHTML("bride", "Mempelai Wanita") +
+            '<hr class="sep" />' +
+            personHTML("groom", "Mempelai Pria");
+        },
+        "acara": function(p){
+          var items = draft.events.map(function(ev, i){
+            return '<div class="item-card"><div class="item-head"><b>Acara ' + (i + 1) + (ev.name ? " — " + esc(ev.name) : "") + '</b><button class="btn small danger" type="button" data-del-item="events" data-idx="' + i + '">Hapus</button></div>' +
+              '<div class="cols2">' +
+                fText("events." + i + ".name", "Nama Acara", { ph: "Akad Nikah / Resepsi" }) +
+                '<div class="field"><label class="flabel">Pilih Tanggal (isi Hari &amp; Tanggal otomatis)</label><input type="date" data-ev-date="' + i + '" value="' + esc(eventISO(ev)) + '" /></div>' +
+                fText("events." + i + ".day", "Hari (otomatis)", { ph: "Minggu" }) +
+                fText("events." + i + ".date", "Tanggal (otomatis)", { ph: "28 November 2027" }) +
+                fText("events." + i + ".time", "Jam", { ph: "07.00 WIB – Selesai" }) +
+                fText("events." + i + ".place", "Tempat", { ph: "Rumah Mempelai Wanita" }) +
+                fText("events." + i + ".maps", "Link Google Maps") +
+              "</div>" +
+              fText("events." + i + ".address", "Alamat Lengkap") +
+            "</div>";
+          }).join("");
+          p.innerHTML = secHead("Detail Acara", "Tambah atau hapus acara: akad, resepsi, ngunduh mantu, dan lainnya. Cukup pilih tanggal dari kalender di tiap acara — kolom Hari dan Tanggal terisi otomatis (tetap bisa diedit manual bila perlu).") + items +
+            '<button class="btn primary" type="button" data-add-item="events">+ Tambah Acara</button>';
+        },
+        "dresscode": function(p){
+          if (!draft.dressCode || typeof draft.dressCode !== "object") draft.dressCode = { enabled: false, title: "Dress Code", text: "", colors: [], note: "" };
+          var dc = draft.dressCode;
+          if (!Array.isArray(dc.colors)) dc.colors = [];
+          var pal = DRESS_PALETTE.map(function(c){
+            var sel = dc.colors.indexOf(c.hex) >= 0;
+            return '<button type="button" class="dc-swatch' + (sel ? " sel" : "") + '" data-dc-color="' + c.hex + '" style="background:' + c.hex + '" title="' + esc(c.name + " · " + c.hex) + '" aria-label="Warna pakaian ' + esc(c.name) + '" aria-pressed="' + (sel ? "true" : "false") + '"></button>';
+          }).join("");
+          var chosen = dc.colors.length ? dc.colors.map(function(hex, i){
+            var nm = dressPaletteName(hex);
+            return '<span class="dc-chip"><span class="dc-dot" style="background:' + esc(hex) + '"></span>' + esc(nm ? nm + " · " : "") + esc(hex) + '<button type="button" data-dc-remove="' + i + '" aria-label="Hapus warna ' + esc(hex) + '">' + icon("x") + "</button></span>";
+          }).join("") : '<span style="color:var(--muted);font-size:.9rem">Belum ada warna dipilih — ketuk lingkaran warna di atas.</span>';
+          p.innerHTML = secHead("Dress Code", "Panduan warna pakaian untuk tamu, tampil sebagai bagian tersendiri di undangan. Aktifkan, tulis ajakannya, lalu pilih warna-warna yang disarankan.") +
+            '<div class="check-row"><span class="switch"><input type="checkbox" data-p="dressCode.enabled"' + (dc.enabled ? " checked" : "") + ' /><span class="track"></span></span><span><b>Tampilkan Dress Code di Undangan</b><br /><span style="color:var(--muted);font-size:.88rem">Nonaktif = bagian dress code disembunyikan dari undangan.</span></span></div>' +
+            fText("dressCode.title", "Judul", { ph: "Dress Code" }) +
+            fArea("dressCode.text", "Teks Ajakan", { ph: "Agar selaras dengan tema acara kami, Bapak/Ibu/Saudara/i disarankan mengenakan pakaian dengan nuansa warna berikut:" }) +
+            '<div class="field"><label class="flabel">Warna Pakaian yang Disarankan</label><div class="dc-palette">' + pal + '</div><p class="upload-note">Ketuk lingkaran untuk memilih atau melepas warna — boleh lebih dari satu.</p></div>' +
+            '<div class="field"><label class="flabel">Warna Terpilih (' + dc.colors.length + ')</label><div class="dc-chosen">' + chosen + "</div></div>" +
+            '<div class="field"><label class="flabel">Tambah Warna Bebas (Custom)</label><div class="dc-custom"><input type="color" id="dcCustomColor" value="#c98a9b" aria-label="Pilih warna bebas" /><button class="btn small" type="button" data-dc-add-custom>+ Tambah Warna Ini</button></div><p class="upload-note">Untuk warna di luar palet siap pakai: pilih warnanya, lalu ketuk tombol tambah.</p></div>' +
+            fArea("dressCode.note", "Catatan Tambahan", { ph: "cth: Mohon tidak mengenakan warna putih polos untuk busana wanita." });
+        },
+        "foto-utama": function(p){
+          p.innerHTML = secHead("Foto Utama", "Foto-foto besar undangan: cover, slideshow hero, hitung mundur, latar terkunci, dan penutup.") +
+            slotHTML({ label: "Foto Cover", path: "photos.cover", pos: "photos.coverPos", ratio: "r34" }) +
+            multiHTML({ label: "Foto Hero (Slideshow)", path: "photos.hero" }) +
+            slotHTML({ label: "Foto Hitung Mundur", path: "photos.countdown", ratio: "r43" }) +
+            slotHTML({ label: "Foto Latar Terkunci", path: "photos.fixedBg", ratio: "r169" }) +
+            slotHTML({ label: "Foto Penutup (Thank You)", path: "photos.closing", ratio: "r34" });
+        },
+        "galeri": function(p){
+          p.innerHTML = secHead("Foto Gallery", "Kumpulan foto prewedding yang tampil di galeri undangan.") +
+            multiHTML({ label: "Galeri Foto", path: "photos.gallery" });
+        },
+        "kado": function(p){
+          var items = draft.gifts.map(function(g, i){
+            return '<div class="item-card"><div class="item-head"><b>Kado ' + (i + 1) + (g.type ? " — " + esc(g.type) : "") + '</b><button class="btn small danger" type="button" data-del-item="gifts" data-idx="' + i + '">Hapus</button></div>' +
+              '<div class="cols2">' +
+                fSelect("gifts." + i + ".type", "Bank / E-Wallet", GIFT_TYPES) +
+                fText("gifts." + i + ".kind", "Jenis Kartu", { ph: "DEBIT / E-WALLET" }) +
+                fText("gifts." + i + ".number", "Nomor Rekening / E-Wallet") +
+                fText("gifts." + i + ".holder", "Atas Nama") +
+              "</div></div>";
+          }).join("");
+          p.innerHTML = secHead("Kado Digital", "Rekening bank dan e-wallet untuk amplop digital. Pastikan nomornya yang asli sebelum undangan dibagikan.") + items +
+            '<button class="btn primary" type="button" data-add-item="gifts">+ Tambah Kado</button>';
+        },
+        "story": function(p){
+          var items = draft.story.map(function(s, i){
+            return '<div class="item-card"><div class="item-head"><b>Babak ' + (i + 1) + (s.title ? " — " + esc(s.title) : "") + '</b><button class="btn small danger" type="button" data-del-item="story" data-idx="' + i + '">Hapus</button></div>' +
+              slotHTML({ label: "Foto Babak " + (i + 1), path: "story." + i + ".photo", ratio: "r43" }) +
+              '<div class="cols2">' +
+                fText("story." + i + ".year", "Tahun / Tanggal", { ph: "cth: 2021 atau 28 November 2027" }) +
+                fText("story." + i + ".title", "Judul Babak", { ph: "Awal Pertemuan" }) +
+              "</div>" +
+              fArea("story." + i + ".text", "Cerita") +
+            "</div>";
+          }).join("");
+          p.innerHTML = secHead("Love Story", "Kisah perjalanan kedua mempelai, babak demi babak.") + items +
+            '<button class="btn primary" type="button" data-add-item="story">+ Tambah Babak</button>';
+        },
+        "live": function(p){
+          p.innerHTML = secHead("Live Streaming", "Tautan siaran langsung acara untuk tamu yang tidak bisa hadir.") +
+            '<div class="check-row"><span class="switch"><input type="checkbox" data-p="live.enabled"' + (draft.live.enabled ? " checked" : "") + ' /><span class="track"></span></span><span><b>Tampilkan Live Streaming</b></span></div>' +
+            fText("live.url", "Link Live Streaming", { ph: "https://youtube.com/… atau https://instagram.com/…" }) +
+            fArea("live.text", "Teks Keterangan", { ph: "Saksikan akad nikah kami secara langsung melalui tautan berikut." });
+        },
+        "hosts": function(p){
+          p.innerHTML = secHead("Turut Mengundang", "Daftar keluarga atau pihak yang turut mengundang, tampil di bagian penutup undangan. Satu nama per baris.") +
+            fArea("hosts", "Daftar Turut Mengundang", { style: "min-height:11rem", ph: "Keluarga Besar Bapak Aslam\nKeluarga Besar Bapak Trubus" });
+        },
+        "rsvp": function(p){
+          p.innerHTML = secHead("RSVP, Doa & Ucapan", "Semua ucapan dan konfirmasi kehadiran tamu untuk undangan ini, tersimpan bersama di server.") +
+            '<div id="wishList"><p><span class="spin"></span>&nbsp; Memuat ucapan…</p></div>';
+          loadWishes();
+        },
+        "tema": function(p){
+          p.innerHTML = secHead("Tema Undangan", "Warna tema, font, transparansi lapisan, dan gaya cover. Pilih warna tema dulu — nuansa seluruh undangan berubah mengikuti paletnya, dan pratinjau langsung di bawah langsung berubah sebelum disimpan.") +
+            presetPickHTML() +
+            '<div class="theme-preview" id="tpBox"><div class="tp-cap" id="tpCap">Pratinjau Langsung</div>' +
+              '<div class="tp-script" id="tpScript"></div>' +
+              '<div class="tp-serif" id="tpSerif">Menghitung Hari</div>' +
+              '<div class="tp-sans" id="tpSans"></div>' +
+            "</div>" +
+            fontPickHTML("theme.fontScript", "Font Nama Mempelai (Script)", FONT_SCRIPT, coupleNames(), "fs-script") +
+            fontPickHTML("theme.fontSerif", "Font Judul (Serif)", FONT_SERIF, "Menghitung Hari", "fs-serif") +
+            fontPickHTML("theme.fontSans", "Font Isi (Sans)", FONT_SANS, dateSample(), "fs-sans") +
+            '<hr class="sep" />' +
+            sliderRow("theme.veil", "Lapisan Krem di Atas Foto Latar (Veil)", 30, 100, 100, "%") +
+            sliderRow("theme.cardAlpha", "Transparansi Kartu (Acara, Kisah, RSVP)", 30, 100, 100, "%") +
+            sliderRow("theme.glassAlpha", "Transparansi Gelembung Kaca Cover", 0, 60, 100, "%") +
+            sliderRow("theme.glassBlur", "Blur Gelembung Kaca Cover", 0, 24, 1, "px") +
+            sliderRow("theme.dateSize", "Ukuran Teks Tanggal di Bawah Nama", 10, 20, 1, "px") +
+            '<hr class="sep" />' +
+            fSelect("theme.coverStyle", "Gaya Cover", [
+              { v: "kiri-bawah", l: "Editorial — Teks Kiri Bawah" },
+              { v: "tengah", l: "Tengah" },
+              { v: "kanan-bawah", l: "Kanan Bawah" }
+            ]);
+        },
+        "audio": function(p){
+          var a = draft.audio || {};
+          var body = a.url
+            ? '<div class="field"><label class="flabel">Musik Saat Ini</label><p style="margin:.2rem 0 .6rem"><b>' + esc(a.name || "Musik latar") + '</b></p><audio controls src="' + esc(a.url) + '"></audio></div>' +
+              '<div class="slot-btns" style="margin-bottom:1rem"><label class="btn small primary">Ganti Musik<input type="file" accept="audio/mpeg,audio/mp4,audio/ogg,audio/wav,.mp3,.m4a,.ogg,.wav" class="hidden" data-up-audio /></label><button class="btn small danger" type="button" data-del-audio>Hapus Musik</button><span class="up-status" style="font-size:.85rem;color:var(--muted)"></span></div>'
+            : '<div class="empty-note" style="margin-bottom:1rem">Belum ada musik latar. Undangan memakai musik bawaan.</div>' +
+              '<div id="orphanAudio"></div>' +
+              '<div class="slot-btns"><label class="btn small primary">Upload Musik<input type="file" accept="audio/mpeg,audio/mp4,audio/ogg,audio/wav,.mp3,.m4a,.ogg,.wav" class="hidden" data-up-audio /></label><span class="up-status" style="font-size:.85rem;color:var(--muted)"></span></div>';
+          p.innerHTML = secHead("Audio", "Musik latar undangan di-upload langsung sebagai file, bukan lewat link. Format diterima: MP3, M4A, OGG, WAV — maksimal 15 MB.") + body +
+            '<div class="up-msg"></div>' +
+            '<p class="upload-note">Musik <b>tersimpan otomatis</b> begitu upload selesai — tidak perlu menekan tombol Simpan. Selama upload berjalan, jangan tutup halaman ini. Bila upload gagal, pesan kesalahan asli dari server tampil di sini — kirimkan pesan itu bila butuh bantuan.</p>';
+          if (!a.url) checkOrphanAudio();
+        },
+        "brand": function(p){
+          p.innerHTML = secHead("Custom Brand", "Identitas Pakseh Invitation yang tampil di bagian bawah (footer) setiap undangan pelanggan.") +
+            slotHTML({ label: "Logo", path: "brand.logo", ratio: "r11" }) +
+            fText("brand.name", "Nama Brand") +
+            '<div class="cols2">' +
+              fText("brand.whatsapp", "WhatsApp (format 628…)", { ph: "6285600327769" }) +
+              fText("brand.instagram", "Instagram", { ph: "@pakseh atau link" }) +
+              fText("brand.facebook", "Facebook") +
+              fText("brand.tiktok", "TikTok") +
+            "</div>" +
+            fText("brand.website", "Website");
+        }
+      };
+      function updateTplPreviews(){
+        var o = $("tplOpen"), c = $("tplClose");
+        if (!o || !c) return;
+        var to = TEMPLATES_OPEN.filter(function(t){ return t.id === o.value; })[0];
+        var tc = TEMPLATES_CLOSE.filter(function(t){ return t.id === c.value; })[0];
+        if (to) $("tplOpenPrev").textContent = (to.salam ? to.salam + "\n\n" : "") + to.isi;
+        if (tc) $("tplClosePrev").textContent = tc.isi + (tc.penanda ? "\n\n" + tc.penanda : "") + (tc.salam ? "\n" + tc.salam : "");
+      }
+      function loadWishes(){
+        sb.from("wishes").select("*").eq("invitation_id", current.id).order("created_at", { ascending: false }).then(function(res){
+          var box = $("wishList");
+          if (!box) return;
+          if (res.error){ box.innerHTML = '<div class="form-error">Gagal memuat ucapan: ' + esc(res.error.message) + "</div>"; return; }
+          wishesCache = res.data || [];
+          var st = { total: wishesCache.length, hadir: 0 };
+          wishesCache.forEach(function(w){ if (String(w.attendance || "").toLowerCase() === "hadir") st.hadir++; });
+          wishStats[current.id] = st;
+          if (!wishesCache.length){ box.innerHTML = '<div class="empty-note">Belum ada ucapan masuk untuk undangan ini.</div>'; return; }
+          box.innerHTML = '<p style="margin:0 0 1rem;color:var(--muted)">' + st.total + " ucapan · " + st.hadir + " RSVP hadir</p>" + wishesCache.map(function(w){
+            var att = String(w.attendance || "");
+            var low = att.toLowerCase();
+            var cls = low === "hadir" ? "att-hadir" : (low.indexOf("ragu") >= 0 || low.indexOf("mungkin") >= 0 ? "att-ragu" : (att ? "att-tidak" : ""));
+            var when = w.created_at ? new Date(w.created_at).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+            return '<div class="wish"><div class="wish-head"><b>' + esc(w.name || "Tamu") + "</b>" +
+              (att ? '<span class="badge ' + cls + '">' + esc(att) + "</span>" : "") +
+              '<span style="flex:1"></span><time>' + esc(when) + '</time>' +
+              '<button class="btn small danger" type="button" data-del-wish="' + w.id + '">Hapus</button></div>' +
+              "<p>" + esc(w.message || "") + "</p></div>";
+          }).join("");
+        });
+      }
+      function openSection(key){
+        currentSection = key;
+        $("menuView").classList.add("hidden");
+        $("sectionView").classList.remove("hidden");
+        RENDER[key]($("sectionPanel"));
+        if (key === "tema") refreshThemePreview();
+        window.scrollTo(0, 0);
+      }
+      function rerenderSection(){ if (currentSection && RENDER[currentSection]) RENDER[currentSection]($("sectionPanel")); }
+      /* Bila data belum punya musik tapi di folder slug bucket sudah ada file
+         audio (mis. upload lama yang URL-nya tidak sempat tersimpan), tawarkan
+         untuk memakainya langsung — tidak perlu upload ulang. */
+      function checkOrphanAudio(){
+        if (!current || !sb || (draft.audio && draft.audio.url)) return;
+        sb.storage.from("media").list(current.slug, { limit: 100, sortBy: { column: "created_at", order: "desc" } }).then(function(res){
+          if (res.error || !res.data) return;
+          var box = $("orphanAudio");
+          if (!box || currentSection !== "audio") return;
+          var audios = res.data.filter(function(f){ return /\.(mp3|m4a|ogg|wav)$/i.test(f.name || ""); });
+          if (!audios.length) return;
+          box.innerHTML = audios.map(function(f){
+            var sz = f.metadata && f.metadata.size ? " · " + fmtSize(f.metadata.size) : "";
+            return '<div class="up-oknote" style="margin-bottom:1rem">Ada musik yang sudah ter-upload sebelumnya: <b>' + esc(f.name) + "</b>" + sz +
+              '<div style="margin-top:.5rem"><button class="btn small primary" type="button" data-use-orphan="' + esc(f.name) + '">Pakai Musik Ini</button></div></div>';
+          }).join("");
+        }).catch(function(){ /* daftar file tidak terbaca — abaikan, upload manual tetap bisa */ });
+      }
+
+      /* ================= Delegasi Event Panel ================= */
+      var panel = $("sectionPanel");
+      function fieldEvent(e){
+        var el = e.target;
+        if (el.matches("[data-ev-date]")){
+          var evIdx = parseInt(el.getAttribute("data-ev-date"), 10);
+          var evObj = draft.events && draft.events[evIdx];
+          if (evObj){
+            var isoVal = el.value || "";
+            evObj.dateISO = isoVal;
+            if (isoVal && isoParts(isoVal)){
+              evObj.day = dayNameID(isoVal);
+              evObj.date = fmtIDDate(isoVal);
+              var card = el.closest(".item-card");
+              if (card){
+                var dayIn = card.querySelector('[data-p="events.' + evIdx + '.day"]');
+                var dateIn = card.querySelector('[data-p="events.' + evIdx + '.date"]');
+                if (dayIn) dayIn.value = evObj.day;
+                if (dateIn) dateIn.value = evObj.date;
+              }
+            }
+            markDirty();
+          }
+        }
+        if (el.matches("[data-p]")){
+          var path = el.getAttribute("data-p"), v;
+          if (el.type === "checkbox") v = el.checked;
+          else if (el.getAttribute("data-num")) v = parseFloat(el.value) / parseFloat(el.getAttribute("data-num"));
+          else if (el.type === "range") v = parseFloat(el.value);
+          else v = el.value;
+          setPath(draft, path, v);
+          /* Tanggal undangan dipilih dari kalender → hari & teks tanggal mengikuti otomatis */
+          if (path === "info.date" && draft.info){
+            if (v && isoParts(v)){
+              draft.info.dayName = dayNameID(v);
+              draft.info.dateText = fmtIDDate(v);
+              var dnIn = panel.querySelector('[data-p="info.dayName"]');
+              var dtIn = panel.querySelector('[data-p="info.dateText"]');
+              if (dnIn) dnIn.value = draft.info.dayName;
+              if (dtIn) dtIn.value = draft.info.dateText;
+            }
+          }
+          /* Teks tanggal acara diedit manual → sinkronkan dateISO & pemilih tanggalnya */
+          var evDateM = path.match(/^events\.(\d+)\.date$/);
+          if (evDateM && draft.events && draft.events[+evDateM[1]]){
+            var parsedEv = parseIDDateText(v);
+            draft.events[+evDateM[1]].dateISO = parsedEv;
+            var picker = panel.querySelector('[data-ev-date="' + evDateM[1] + '"]');
+            if (picker && picker.value !== parsedEv) picker.value = parsedEv;
+          }
+          /* Teks tanggal undangan diedit manual → sinkronkan pemilih tanggalnya */
+          if (path === "info.dateText" && draft.info){
+            var parsedInfo = parseIDDateText(v);
+            if (parsedInfo){
+              draft.info.date = parsedInfo;
+              var infoPicker = panel.querySelector('[data-p="info.date"]');
+              if (infoPicker && infoPicker.value !== parsedInfo) infoPicker.value = parsedInfo;
+            }
+          }
+          markDirty();
+          if (el.type === "range"){
+            var row = el.closest(".slider-row");
+            if (row){ var out = row.querySelector("output"); if (out) out.textContent = el.value + (el.getAttribute("data-suffix") || ""); }
+          }
+          if (document.getElementById("cdPreview")) updateCountdownPreview();
+        }
+        if (el.matches("[data-row]")){ rowEdits[el.getAttribute("data-row")] = el.value; markDirty(); }
+        if (el.matches("[data-row-check]")){ rowEdits.published = el.checked; updatePubBadge(); markDirty(); }
+        if (el.matches("[data-pos]")){
+          var posPath = el.getAttribute("data-pos");
+          var slot = el.closest(".slot");
+          var xs = slot.querySelector('[data-pos][data-axis="x"]'), ys = slot.querySelector('[data-pos][data-axis="y"]');
+          var px = parseInt(xs.value, 10), py = parseInt(ys.value, 10);
+          xs.parentElement.querySelector("output").textContent = px + "%";
+          ys.parentElement.querySelector("output").textContent = py + "%";
+          setPath(draft, posPath, px + "% " + py + "%");
+          var img = slot.querySelector('[data-posimg="' + posPath + '"]');
+          if (img) img.style.objectPosition = px + "% " + py + "%";
+          markDirty();
+        }
+        if (el.id === "tplOpen" || el.id === "tplClose") updateTplPreviews();
+      }
+      panel.addEventListener("input", fieldEvent);
+      panel.addEventListener("change", function(e){
+        fieldEvent(e);
+        var el = e.target;
+        if (el.matches("[data-up-single]")){
+          var file = el.files && el.files[0];
+          el.value = "";
+          if (!file) return;
+          if (uploadBusy){ toast("Tunggu upload yang sedang berjalan selesai dulu."); return; }
+          var path = el.getAttribute("data-up-single");
+          var ratio = el.getAttribute("data-ratio") || "r43";
+          setUploadBusy(true, "Menyiapkan foto… jangan tutup halaman ini.");
+          slotStatus(el, "Membuka editor crop…");
+          openCropper(file, ratio).then(function(cropped){
+            if (cropped === null){ setUploadBusy(false); slotStatus(el, ""); return; }
+            setUploadBusy(true, "Mengupload foto… jangan tutup halaman ini.");
+            slotStatus(el, "Mengupload foto… jangan tutup halaman ini.");
+            var prep = cropped === "skip" ? compressImage(file) : Promise.resolve(cropped);
+            return prep.then(function(blob){ return uploadBlob(blob, "jpg", "image/jpeg"); }).then(function(url){
+              setPath(draft, path, url);
+              return persistData().then(function(){
+                setUploadBusy(false);
+                toast("Foto tersimpan otomatis ✓");
+                rerenderSection();
+              }, function(perr){
+                setUploadBusy(false);
+                markDirty();
+                rerenderSection();
+                toast("Foto ter-upload, tapi gagal tersimpan otomatis (" + (perr && perr.message ? perr.message : perr) + ") — tekan Simpan Perubahan.");
+              });
+            });
+          }).catch(function(err){
+            setUploadBusy(false);
+            slotStatus(el, "");
+            slotError(el, "Upload foto gagal: " + (err && err.message ? err.message : err));
+          });
+        }
+        if (el.matches("[data-up-multi]")){
+          var files = Array.prototype.slice.call(el.files || []);
+          el.value = "";
+          if (!files.length) return;
+          if (uploadBusy){ toast("Tunggu upload yang sedang berjalan selesai dulu."); return; }
+          var mpath = el.getAttribute("data-up-multi");
+          var mratio = el.getAttribute("data-ratio") || "r34";
+          var doneCount = 0, failMsg = "";
+          setUploadBusy(true, "Mengupload foto… jangan tutup halaman ini.");
+          var chain = Promise.resolve();
+          files.forEach(function(f, idx){
+            chain = chain.then(function(){
+              slotStatus(el, "Foto " + (idx + 1) + " dari " + files.length + " — atur crop-nya…");
+              return openCropper(f, mratio);
+            }).then(function(cropped){
+              if (cropped === null) return;
+              slotStatus(el, "Mengupload foto " + (idx + 1) + " dari " + files.length + "… jangan tutup halaman ini.");
+              var prep = cropped === "skip" ? compressImage(f) : Promise.resolve(cropped);
+              return prep.then(function(blob){ return uploadBlob(blob, "jpg", "image/jpeg"); }).then(function(url){
+                var arr = getPath(draft, mpath) || []; arr.push(url); setPath(draft, mpath, arr);
+                doneCount++;
+              });
+            }).catch(function(err){ failMsg = err && err.message ? err.message : String(err); });
+          });
+          chain.then(function(){
+            if (doneCount){
+              return persistData().then(function(){
+                setUploadBusy(false);
+                rerenderSection();
+                toast(doneCount + " foto tersimpan otomatis ✓");
+                if (failMsg) toast("Sebagian upload gagal: " + failMsg);
+              }, function(perr){
+                setUploadBusy(false);
+                markDirty();
+                rerenderSection();
+                toast(doneCount + " foto ter-upload, tapi gagal tersimpan otomatis (" + (perr && perr.message ? perr.message : perr) + ") — tekan Simpan Perubahan.");
+              });
+            }
+            setUploadBusy(false);
+            rerenderSection();
+            if (failMsg) toast("Sebagian upload gagal: " + failMsg);
+          });
+        }
+        if (el.matches("[data-up-audio]")){
+          var afile = el.files && el.files[0];
+          el.value = "";
+          if (!afile) return;
+          if (uploadBusy){ toast("Tunggu upload yang sedang berjalan selesai dulu."); return; }
+          var MAX_AUDIO = 15 * 1024 * 1024;
+          var CT_BY_EXT = { mp3: "audio/mpeg", m4a: "audio/mp4", ogg: "audio/ogg", wav: "audio/wav" };
+          var EXT_BY_TYPE = { "audio/mpeg": "mp3", "audio/mp3": "mp3", "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/m4a": "m4a", "audio/ogg": "ogg", "audio/wav": "wav", "audio/x-wav": "wav", "audio/wave": "wav" };
+          var rawExt = afile.name.indexOf(".") >= 0 ? afile.name.split(".").pop() : "";
+          var aext = sanitizeExt(rawExt, "");
+          if (!CT_BY_EXT[aext]) aext = EXT_BY_TYPE[(afile.type || "").toLowerCase()] || "";
+          if (!CT_BY_EXT[aext]){
+            slotStatus(el, "");
+            slotError(el, "Format file tidak didukung: “" + afile.name + "”. Gunakan file MP3, M4A, OGG, atau WAV.");
+            return;
+          }
+          if (afile.size > MAX_AUDIO){
+            slotStatus(el, "");
+            slotError(el, "File terlalu besar: “" + afile.name + "” berukuran " + fmtSize(afile.size) + ". Batas maksimal musik 15 MB — kompres dulu file-nya (mis. bitrate 128 kbps) lalu coba lagi.");
+            return;
+          }
+          var act = afile.type || CT_BY_EXT[aext];
+          var busyMsg = "Mengupload musik “" + afile.name + "” (" + fmtSize(afile.size) + ")… jangan tutup halaman ini.";
+          setUploadBusy(true, busyMsg);
+          slotStatus(el, busyMsg);
+          uploadBlob(afile, aext, act).then(function(url){
+            draft.audio.url = url; draft.audio.name = afile.name;
+            return persistData().then(function(){
+              setUploadBusy(false);
+              rerenderSection();
+              var nb = panel.querySelector("[data-up-audio]");
+              if (nb) slotOk(nb, "Musik tersimpan ✓ — “" + afile.name + "” (" + fmtSize(afile.size) + ") sudah aktif di undangan, tidak perlu menekan Simpan lagi.");
+              toast("Musik tersimpan ✓");
+            }, function(perr){
+              setUploadBusy(false);
+              markDirty();
+              rerenderSection();
+              var nb2 = panel.querySelector("[data-up-audio]");
+              if (nb2) slotError(nb2, "Musik “" + afile.name + "” berhasil di-upload, tapi gagal tersimpan otomatis: " + (perr && perr.message ? perr.message : perr) + " — tekan tombol Simpan Perubahan di bawah agar musik aktif.");
+              toast("Musik ter-upload — tekan Simpan Perubahan.");
+            });
+          }).catch(function(err){
+            setUploadBusy(false);
+            slotStatus(el, "");
+            slotError(el, "Upload musik gagal untuk “" + afile.name + "” (" + fmtSize(afile.size) + "). Pesan dari server: " + (err && err.message ? err.message : err));
+          });
+        }
+      });
+      panel.addEventListener("click", function(e){
+        var cdClear = e.target.closest("[data-clear-countdown]");
+        if (cdClear){
+          if (!draft.info) draft.info = {};
+          draft.info.countdownAt = "";
+          var cdInp = document.getElementById("cdInput");
+          if (cdInp) cdInp.value = "";
+          markDirty();
+          updateCountdownPreview();
+          toast("Countdown dikembalikan ke otomatis — tekan Simpan Perubahan.");
+          return;
+        }
+        var ppick = e.target.closest("[data-preset-pick]");
+        if (ppick){
+          if (!draft.theme) draft.theme = {};
+          draft.theme.colorPreset = ppick.getAttribute("data-preset-pick");
+          markDirty();
+          panel.querySelectorAll("[data-preset-pick]").forEach(function(b){ b.classList.toggle("sel", b === ppick); });
+          refreshThemePreview();
+          renderMenu();
+          return;
+        }
+        var dcSw = e.target.closest("[data-dc-color]");
+        if (dcSw){
+          if (!draft.dressCode) draft.dressCode = { enabled: false, title: "Dress Code", text: "", colors: [], note: "" };
+          if (!Array.isArray(draft.dressCode.colors)) draft.dressCode.colors = [];
+          var hex = dcSw.getAttribute("data-dc-color");
+          var ix = draft.dressCode.colors.indexOf(hex);
+          if (ix >= 0) draft.dressCode.colors.splice(ix, 1); else draft.dressCode.colors.push(hex);
+          markDirty();
+          rerenderSection();
+          return;
+        }
+        var dcRem = e.target.closest("[data-dc-remove]");
+        if (dcRem){
+          if (draft.dressCode && Array.isArray(draft.dressCode.colors)){
+            draft.dressCode.colors.splice(parseInt(dcRem.getAttribute("data-dc-remove"), 10), 1);
+            markDirty();
+            rerenderSection();
+          }
+          return;
+        }
+        if (e.target.closest("[data-dc-add-custom]")){
+          var ci = document.getElementById("dcCustomColor");
+          if (ci && ci.value){
+            if (!draft.dressCode) draft.dressCode = { enabled: false, title: "Dress Code", text: "", colors: [], note: "" };
+            if (!Array.isArray(draft.dressCode.colors)) draft.dressCode.colors = [];
+            var cv = String(ci.value).toLowerCase();
+            if (draft.dressCode.colors.indexOf(cv) < 0){ draft.dressCode.colors.push(cv); markDirty(); }
+            rerenderSection();
+          }
+          return;
+        }
+        var fp = e.target.closest("[data-font-pick]");
+        if (fp){
+          var fpath = fp.getAttribute("data-font-pick");
+          setPath(draft, fpath, fp.getAttribute("data-font-val"));
+          markDirty();
+          panel.querySelectorAll('[data-font-pick="' + fpath + '"]').forEach(function(b){ b.classList.toggle("sel", b === fp); });
+          refreshThemePreview();
+          return;
+        }
+        var delS = e.target.closest("[data-del-single]");
+        if (delS){ setPath(draft, delS.getAttribute("data-del-single"), ""); markDirty(); rerenderSection(); return; }
+        var delM = e.target.closest("[data-del-multi]");
+        if (delM){ var arr = getPath(draft, delM.getAttribute("data-del-multi")) || []; arr.splice(parseInt(delM.getAttribute("data-idx"), 10), 1); markDirty(); rerenderSection(); return; }
+        var add = e.target.closest("[data-add-item]");
+        if (add){
+          var list = add.getAttribute("data-add-item");
+          var blank = list === "events" ? { address: "", date: "", dateISO: "", day: "", maps: "", name: "", place: "", time: "" }
+                    : list === "gifts" ? { holder: "", kind: "DEBIT", number: "", type: "BCA" }
+                    : { photo: "", text: "", title: "", year: "" };
+          draft[list].push(blank); markDirty(); rerenderSection(); return;
+        }
+        var delI = e.target.closest("[data-del-item]");
+        if (delI){ draft[delI.getAttribute("data-del-item")].splice(parseInt(delI.getAttribute("data-idx"), 10), 1); markDirty(); rerenderSection(); return; }
+        if (e.target.closest("[data-apply-open]")){
+          var t = TEMPLATES_OPEN.filter(function(x){ return x.id === $("tplOpen").value; })[0];
+          if (t){ draft.greeting.openingTitle = t.salam; draft.greeting.openingText = t.isi; draft.greeting.template = t.id; markDirty(); toast("Template pembuka diterapkan — tekan Simpan."); }
+          return;
+        }
+        if (e.target.closest("[data-apply-close]")){
+          var tc = TEMPLATES_CLOSE.filter(function(x){ return x.id === $("tplClose").value; })[0];
+          if (tc){ draft.greeting.closingText = tc.isi + (tc.penanda ? "\n\n" + tc.penanda : "") + (tc.salam ? "\n" + tc.salam : ""); markDirty(); toast("Template penutup diterapkan — tekan Simpan."); }
+          return;
+        }
+        var useOr = e.target.closest("[data-use-orphan]");
+        if (useOr){
+          if (uploadBusy) return;
+          var fname = useOr.getAttribute("data-use-orphan");
+          var ourl = sb.storage.from("media").getPublicUrl(current.slug + "/" + fname).data.publicUrl;
+          draft.audio = { name: fname, url: ourl };
+          setUploadBusy(true, "Menyimpan musik…");
+          persistData().then(function(){
+            setUploadBusy(false);
+            rerenderSection();
+            var nb = panel.querySelector("[data-up-audio]");
+            if (nb) slotOk(nb, "Musik tersimpan ✓ — file “" + fname + "” yang sudah ter-upload sekarang aktif di undangan.");
+            toast("Musik tersimpan ✓");
+          }, function(perr){
+            setUploadBusy(false);
+            markDirty();
+            rerenderSection();
+            toast("Gagal menyimpan otomatis: " + (perr && perr.message ? perr.message : perr) + " — tekan Simpan Perubahan.");
+          });
+          return;
+        }
+        if (e.target.closest("[data-del-audio]")){ draft.audio = { name: "", url: "" }; markDirty(); rerenderSection(); return; }
+        var delW = e.target.closest("[data-del-wish]");
+        if (delW){
+          var wid = delW.getAttribute("data-del-wish");
+          delW.disabled = true; delW.textContent = "…";
+          sb.from("wishes").delete().eq("id", wid).then(function(res){
+            if (res.error){ toast("Gagal menghapus ucapan: " + res.error.message); delW.disabled = false; delW.textContent = "Hapus"; return; }
+            toast("Ucapan dihapus."); loadWishes();
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

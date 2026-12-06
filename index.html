@@ -351,6 +351,21 @@
       .sync-box b{color:var(--brown)}
       .sync-box code{font-size:.8rem;background:var(--surface);border:1px solid var(--line2);border-radius:6px;padding:.05rem .35rem;word-break:break-all}
 
+      /* ---------- Template Chat Pembeli ---------- */
+      .chat-panel{margin-bottom:1.2rem}
+      .chat-buyer-row{display:grid;grid-template-columns:1fr;gap:.8rem;margin-bottom:1rem}
+      @media(min-width:700px){.chat-buyer-row{grid-template-columns:1fr 1fr}}
+      .chat-card{border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:1rem;background:var(--surface)}
+      .chat-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-bottom:.35rem}
+      .chat-card-head b{font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:var(--brown);line-height:1.15}
+      .chat-card .hint{margin:0 0 .7rem}
+      .chat-card textarea{min-height:16rem;font-size:.9rem;white-space:pre-wrap}
+      .chat-card textarea.tpl-short{min-height:10rem}
+      .chat-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem;align-items:center}
+      .chat-preview{background:var(--surface2);border:1px dashed var(--line);border-radius:10px;padding:.75rem .85rem;font-size:.88rem;line-height:1.6;white-space:pre-wrap;word-break:break-word;margin-top:.7rem;max-height:22rem;overflow:auto}
+      .chat-tokens{font-size:.82rem;color:var(--muted);line-height:1.6;margin:.4rem 0 0}
+      .chat-tokens code{font-size:.78rem;background:var(--surface2);border:1px solid var(--line2);border-radius:6px;padding:.05rem .35rem;white-space:nowrap}
+
       /* ---------- Editor crop ---------- */
       .crop-stage{position:relative;width:100%;max-width:430px;margin:0 auto;overflow:hidden;border-radius:12px;background:#241e18;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
       .crop-stage:active{cursor:grabbing}
@@ -452,6 +467,28 @@
             </div>
             <div class="sync-box"><b>Sinkron Supabase:</b> produk disimpan sebagai <code>data.products[]</code> di baris <code>pakseh-settings</code> (tabel invitations) dengan format <code>{id, name, template, price, oldPrice, desc, features[], badge, published, sort}</code>. Harga lama <code>data.pricing</code> ikut diperbarui dari produk bertemplate Elegant/Premium/Jawa/Noir/Floral/Crayon agar halaman lama tetap cocok. Baris pengaturan ini tidak tampil sebagai undangan pelanggan.</div>
           </div>
+        </section>
+        <section class="panel chat-panel" id="chatPanel" aria-label="Template chat pembeli">
+          <div class="pricing-head">
+            <div style="min-width:0;flex:1">
+              <h2>Template Chat Pembeli</h2>
+              <p class="hint" style="margin:0">Teks siap kirim ke pembeli lewat WhatsApp: <b>formulir data awal</b> (tema, nama mempelai &amp; panggilan, orang tua, alamat, Instagram, detail acara + link Maps, love story, foto, musik, rekening gift, live streaming, turut mengundang, dress code), lalu template lanjutan <b>undangan jadi</b>, <b>revisi</b>, dan <b>pembayaran</b>. Semua teks bisa diedit — tekan <b>Simpan Template</b> agar tersimpan di Supabase dan sama di semua perangkat. Template yang sama juga ada di dalam editor tiap undangan (menu <b>Template Chat Pembeli</b>) dengan link &amp; nama mempelai terisi otomatis.</p>
+            </div>
+            <span class="badge on" id="chatBadge">Memuat template…</span>
+          </div>
+          <div class="chat-buyer-row">
+            <div class="field" style="margin:0"><label class="flabel" for="chatBuyerName">Nama Pembeli (untuk sapaan &amp; kirim WA)</label><input id="chatBuyerName" data-chat-buyer-name placeholder="cth: Kak Rina" /></div>
+            <div class="field" style="margin:0"><label class="flabel" for="chatBuyerPhone">No. WhatsApp Pembeli (untuk tombol Kirim WA)</label><input id="chatBuyerPhone" data-chat-buyer-phone inputmode="tel" placeholder="cth: 0812xxxxxxx atau 62812xxxxxxx" /></div>
+          </div>
+          <p class="chat-tokens">Kode otomatis yang bisa dipakai di dalam teks: <code>{{nama_pembeli}}</code> <code>{{nama_mempelai}}</code> <code>{{tema}}</code> <code>{{link_undangan}}</code> <code>{{link_bagikan}}</code> <code>{{nama_brand}}</code> <code>{{website}}</code> — kode terisi otomatis dari undangan yang sedang diedit saat template dibuka dari editor; dari halaman ini, kode yang belum ada datanya tampil apa adanya agar bisa diisi manual sebelum dikirim.</p>
+          <div id="chatTplList" style="margin-top:1rem"></div>
+          <div id="chatMsg"></div>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+            <button class="btn primary" id="chatSaveBtn" type="button" data-chat-save>Simpan Template ke Supabase</button>
+            <button class="btn" id="chatResetAllBtn" type="button" data-chat-reset-all>Kembalikan Semua ke Bawaan</button>
+            <span class="save-status chat-save-status" id="chatStatus">Memuat template…</span>
+          </div>
+          <div class="sync-box"><b>Cara pakai:</b> isi nama &amp; nomor WA pembeli di atas, pilih template, ketuk <b>Kirim via WA</b> (teks otomatis terisi &amp; terbuka di WhatsApp pembeli) atau <b>Salin Teks</b> lalu tempel manual. Edit teksnya langsung di kotak tiap template bila perlu — perubahan belum tersimpan sampai menekan <b>Simpan Template ke Supabase</b>.</div>
         </section>
         <div class="inv-grid" id="invGrid"></div>
         <div id="listEmpty" class="empty-note hidden">Belum ada undangan. Buat undangan pertama dengan tombol “Undangan Baru”.</div>
@@ -728,6 +765,7 @@
           live:'<rect x="2" y="5" width="15" height="14" rx="2"/><path d="m22 9-5 3.5 5 3.5Z"/>',
           hosts:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5 6.5-5s5.9 1.6 6.5 5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 15.3c1.7.7 2.7 2.2 3 4.7"/>',
           rsvp:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12 16s-3.5-2.1-3.5-4.4C8.5 10 9.6 9 11 9c.4 0 .8.2 1 .5.2-.3.6-.5 1-.5 1.4 0 2.5 1 2.5 2.6 0 2.3-3.5 4.4-3.5 4.4Z"/>',
+          chat:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 10.5h8M8 13.5h5"/>',
           tema:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5S12.5 2 12 2a10 10 0 0 0-10 10c0 4.4 3.6 8 8 8a2.5 2.5 0 0 0 2-5Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/>',
           audio:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
           brand:'<circle cx="12" cy="12" r="9"/><path d="M9 16.5v-9h3.2a2.7 2.7 0 0 1 0 5.4H9"/>',
@@ -990,12 +1028,15 @@
             };
             products = normalizeProducts(d.products, pricing);
             syncPricingFromProducts();
+            chatTemplates = normalizeChatTemplates(d.chatTemplates);
+            chatDirty = false;
           } else {
             pricingRow = null;
             pricing = { elegant: DEFAULT_PRICING.elegant, premium: DEFAULT_PRICING.premium, jawa: DEFAULT_PRICING.jawa, noir: DEFAULT_PRICING.noir, floral: DEFAULT_PRICING.floral, crayon: DEFAULT_PRICING.crayon, note: "" };
             products = defaultProducts(pricing);
           }
           renderProductsAll();
+          renderChatPanel();
         });
       }
       function savePricing(){
@@ -1040,6 +1081,335 @@
         });
       }
       var saveProducts = savePricing;
+
+      /* ================= Template Chat Pembeli =================
+         Template teks WhatsApp untuk pembeli, tersimpan global di baris
+         pakseh-settings (data.chatTemplates[] = {id, body}) — baris yang
+         sama dengan produk/harga, jadi edit di sini sinkron ke semua
+         perangkat dan tidak menimpa data produk. Kode {{...}} di dalam
+         teks terisi otomatis saat template disalin/dikirim dari editor
+         undangan yang sedang dibuka. */
+      var DEFAULT_CHAT_TEMPLATES = [
+        {
+          id: "formulir-awal",
+          title: "1. Formulir Data Awal — Kirim ke Pembeli Pertama Kali",
+          desc: "Template utama: ucapan terima kasih + formulir lengkap yang harus diisi pembeli sebelum undangan dibuat.",
+          body: [
+            "Halo {{nama_pembeli}} 🙏",
+            "",
+            "Terima kasih sudah pesan undangan digital di *{{nama_brand}}* ✨",
+            "",
+            "Supaya undangannya bisa langsung kami buat, mohon isi formulir di bawah ini ya kak. Caranya gampang:",
+            "1. Salin seluruh teks formulir ini",
+            "2. Isi di samping tanda titik dua ( : )",
+            "3. Kirim balik ke chat ini — untuk foto, kirim terpisah sebagai *File / Dokumen* supaya kualitasnya tetap bagus",
+            "",
+            "Bagian yang belum ada atau tidak dipakai boleh dikosongkan, atau tulis *tidak ada*.",
+            "",
+            "*— FORMULIR DATA UNDANGAN —*",
+            "",
+            "*A. TEMA UNDANGAN*",
+            "Tema pilihan : (Elegant / Premium / Jawa Klasik / Noir / Floral / Crayon)",
+            "Warna tema : (bila ada pilihan warna khusus)",
+            "",
+            "*B. MEMPELAI WANITA*",
+            "Nama lengkap :",
+            "Nama panggilan :",
+            "Nama Ayah :",
+            "Nama Ibu :",
+            "Alamat :",
+            "Instagram : (tanpa @, cth: namaakun)",
+            "",
+            "*C. MEMPELAI PRIA*",
+            "Nama lengkap :",
+            "Nama panggilan :",
+            "Nama Ayah :",
+            "Nama Ibu :",
+            "Alamat :",
+            "Instagram : (tanpa @)",
+            "",
+            "*D. DETAIL ACARA*",
+            "(Isi untuk tiap acara — contoh: Akad Nikah, Resepsi, Ngunduh Mantu. Boleh ditambah/dikurangi sesuai acara kakak)",
+            "",
+            "Acara 1 — Nama acara :",
+            "Hari :",
+            "Tanggal :",
+            "Jam : (cth: 07.00 WIB – Selesai)",
+            "Tempat : (cth: Rumah Mempelai Wanita / nama gedung)",
+            "Alamat lengkap :",
+            "Link Google Maps : (share lokasi dari Google Maps)",
+            "",
+            "Acara 2 — Nama acara :",
+            "Hari :",
+            "Tanggal :",
+            "Jam :",
+            "Tempat :",
+            "Alamat lengkap :",
+            "Link Google Maps :",
+            "",
+            "*E. LOVE STORY / KISAH KAMI* (opsional)",
+            "(Boleh 2–3 babak. Contoh judul: Awal Pertemuan, Perjalanan Bersama, Hari Bahagia)",
+            "Babak 1 — Tahun :",
+            "Judul :",
+            "Cerita :",
+            "",
+            "Babak 2 — Tahun :",
+            "Judul :",
+            "Cerita :",
+            "",
+            "*F. FOTO*",
+            "Mohon kirim foto-foto berikut sebagai *File / Dokumen* (bukan foto biasa) supaya tidak pecah:",
+            "- Foto cover (potret berdua, tegak/portrait)",
+            "- Foto mempelai wanita sendiri",
+            "- Foto mempelai pria sendiri",
+            "- Foto berdua untuk slideshow utama (boleh 3–5 foto)",
+            "- Foto galeri prewedding (boleh sampai 10 foto)",
+            "- Foto untuk hitung mundur & penutup (boleh foto yang sama dengan cover)",
+            "",
+            "*G. MUSIK LATAR* (opsional)",
+            "Judul lagu / penyanyi : (atau kirim file MP3-nya, atau tulis *pakai musik bawaan*)",
+            "",
+            "*H. AMPLOP DIGITAL / WEDDING GIFT* (opsional)",
+            "(Boleh lebih dari satu rekening / e-wallet)",
+            "Bank / E-Wallet 1 :",
+            "Nomor :",
+            "Atas nama :",
+            "",
+            "Bank / E-Wallet 2 :",
+            "Nomor :",
+            "Atas nama :",
+            "",
+            "*I. LIVE STREAMING* (opsional, bila ada)",
+            "Link live streaming : (YouTube / Instagram / lainnya)",
+            "Keterangan :",
+            "",
+            "*J. TURUT MENGUNDANG* (opsional)",
+            "(Daftar keluarga / pihak yang turut mengundang, satu nama per baris)",
+            "1.",
+            "2.",
+            "",
+            "*K. DRESS CODE* (opsional, bila ingin ditampilkan)",
+            "Warna pakaian yang disarankan untuk tamu :",
+            "Catatan : (cth: mohon tidak memakai putih polos untuk wanita)",
+            "",
+            "*L. SALAM & CATATAN LAIN*",
+            "Salam pembuka : (Islami / Umum / seperti contoh bawaan)",
+            "Permintaan khusus lainnya :",
+            "",
+            "———————————",
+            "Kalau datanya sudah lengkap, langsung kirim saja ya kak. Setelah data & foto kami terima lengkap, undangan langsung kami proses. Terima kasih 🙏",
+            "",
+            "{{nama_brand}} — {{website}}"
+          ].join("\n")
+        },
+        {
+          id: "undangan-jadi",
+          title: "2. Undangan Jadi — Preview Siap Dicek",
+          desc: "Kirim setelah undangan selesai dibuat: link preview, link bagikan untuk mempelai, dan minta pembeli mengecek semua data.",
+          body: [
+            "Halo {{nama_pembeli}} 🙏",
+            "",
+            "Kabar baik kak — undangan digital *{{nama_mempelai}}* sudah jadi dan bisa dicek di sini:",
+            "{{link_undangan}}",
+            "",
+            "Mohon dicek dulu ya kak, terutama:",
+            "✓ Ejaan nama mempelai & orang tua",
+            "✓ Tanggal, jam, dan alamat acara",
+            "✓ Titik lokasi Google Maps",
+            "✓ Foto-foto yang tampil",
+            "✓ Musik latar",
+            "✓ Nomor rekening / e-wallet amplop digital",
+            "",
+            "Kalau ada yang mau diubah, balas chat ini saja dengan daftar revisinya (bagian apa, semula apa, menjadi apa) — nanti kami bantu perbaiki.",
+            "",
+            "Untuk membagikan undangan ke tamu dengan nama masing-masing, pakai halaman khusus mempelai ini:",
+            "{{link_bagikan}}",
+            "Di halaman itu kakak bisa membuat link per nama tamu dan mengirimnya langsung via WhatsApp, tanpa perlu login.",
+            "",
+            "Terima kasih sudah pesan di {{nama_brand}} 🙏"
+          ].join("\n")
+        },
+        {
+          id: "revisi",
+          title: "3. Minta Revisi — Format Daftar Perubahan",
+          desc: "Kirim agar pembeli menulis revisi dengan rapi (bagian, semula, menjadi), plus catatan batas revisi.",
+          body: [
+            "Halo {{nama_pembeli}} 🙏",
+            "",
+            "Untuk revisi undangan *{{nama_mempelai}}*, mohon ditulis dengan format ini ya kak supaya tidak ada yang terlewat:",
+            "",
+            "*DAFTAR REVISI*",
+            "1. Bagian : (cth: Detail Acara / Nama Mempelai / Foto / Rekening)",
+            "   Semula :",
+            "   Menjadi :",
+            "",
+            "2. Bagian :",
+            "   Semula :",
+            "   Menjadi :",
+            "",
+            "(Tambahkan nomor berikutnya bila revisinya lebih dari dua)",
+            "",
+            "Catatan:",
+            "• Revisi minor (teks, tanggal, jam, alamat, ganti foto) kami kerjakan gratis sesuai ketentuan paket",
+            "• Perubahan besar seperti ganti tema total mohon dikonfirmasi dulu ke admin",
+            "• Mohon semua revisi dikirim sekaligus dalam satu daftar ya kak, supaya prosesnya cepat dan tidak bolak-balik",
+            "",
+            "Ditunggu daftar revisinya, terima kasih 🙏"
+          ].join("\n")
+        },
+        {
+          id: "pembayaran",
+          title: "4. Pembayaran — Rincian & Cara Bayar",
+          desc: "Rincian total, DP, dan sisa pembayaran. Isi dulu bagian di dalam [kurung siku] dengan harga & rekening admin sebelum dikirim.",
+          body: [
+            "Halo {{nama_pembeli}} 🙏",
+            "",
+            "Berikut rincian pembayaran untuk undangan digitalnya ya kak:",
+            "",
+            "Tema / Paket : {{tema}}",
+            "Nama Mempelai : {{nama_mempelai}}",
+            "Total : Rp [isi total harga]",
+            "DP / dibayar sekarang : Rp [isi nominal DP]",
+            "Sisa pelunasan : Rp [isi nominal sisa, tulis LUNAS bila dibayar penuh]",
+            "",
+            "Pembayaran bisa transfer ke:",
+            "Bank / E-Wallet : [isi nama bank / e-wallet]",
+            "Nomor : [isi nomor rekening / nomor e-wallet]",
+            "Atas nama : [isi atas nama pemilik rekening]",
+            "",
+            "Caranya:",
+            "1. Transfer sesuai nominal di atas",
+            "2. Kirim bukti transfernya ke chat ini",
+            "3. Setelah pembayaran kami terima, undangan langsung kami proses / kami aktifkan",
+            "",
+            "Pelunasan bisa dilakukan paling lambat [isi batas waktu, cth: saat undangan selesai dibuat / H-3 acara].",
+            "",
+            "Terima kasih kak 🙏",
+            "{{nama_brand}} — {{website}}"
+          ].join("\n")
+        },
+        {
+          id: "pengingat-formulir",
+          title: "5. Pengingat — Follow Up Formulir Belum Lengkap",
+          desc: "Pengingat singkat dan sopan bila pembeli belum mengirim formulir / foto / data yang kurang.",
+          body: [
+            "Halo {{nama_pembeli}} 🙏",
+            "",
+            "Kami mengingatkan dengan sopan, formulir data undangan kakak masih kami tunggu ya — supaya undangannya bisa segera kami proses dan selesai tepat waktu.",
+            "",
+            "Yang masih kurang:",
+            "• [isi data yang kurang, cth: foto galeri & link Google Maps tempat resepsi]",
+            "",
+            "Kalau ada bagian yang bingung cara mengisinya, tanya saja di chat ini — kami bantu sampai lengkap. Terima kasih kak 🙏",
+            "",
+            "{{nama_brand}}"
+          ].join("\n")
+        }
+      ];
+      var chatTemplates = JSON.parse(JSON.stringify(DEFAULT_CHAT_TEMPLATES));
+      var chatBuyer = { name: "", phone: "" };
+      var chatDirty = false;
+      function defaultChatBody(id){
+        for (var i = 0; i < DEFAULT_CHAT_TEMPLATES.length; i++){ if (DEFAULT_CHAT_TEMPLATES[i].id === id) return DEFAULT_CHAT_TEMPLATES[i].body; }
+        return "";
+      }
+      function normalizeChatTemplates(arr){
+        if (!Array.isArray(arr) || !arr.length) return JSON.parse(JSON.stringify(DEFAULT_CHAT_TEMPLATES));
+        return DEFAULT_CHAT_TEMPLATES.map(function(def){
+          var saved = null;
+          for (var i = 0; i < arr.length; i++){ if (arr[i] && arr[i].id === def.id){ saved = arr[i]; break; } }
+          return { id: def.id, title: def.title, desc: def.desc, body: (saved && typeof saved.body === "string" && saved.body.trim()) ? saved.body : def.body };
+        });
+      }
+      function fillChatTemplate(body){
+        var out = String(body || "");
+        function rep(token, val){ out = out.split("{{" + token + "}}").join(val).split("{" + token + "}").join(val); }
+        rep("nama_pembeli", chatBuyer.name ? chatBuyer.name.trim() : "kak");
+        var brandName = (typeof draft !== "undefined" && draft && draft.brand && draft.brand.name) ? draft.brand.name : SEED.brand.name;
+        rep("nama_brand", brandName);
+        rep("website", normalizeBaseUrl(baseUrl).replace(/\/$/, ""));
+        if (typeof current !== "undefined" && current && typeof draft !== "undefined" && draft){
+          rep("nama_mempelai", (typeof coupleNames === "function") ? coupleNames() : (current.title || ""));
+          rep("tema", (typeof themeTemplateLabel === "function") ? themeTemplateLabel(draft) : "");
+          rep("link_undangan", (typeof invUrl === "function") ? invUrl(current) : "");
+          rep("link_bagikan", (typeof mempelaiUrl === "function") ? mempelaiUrl(current) : "");
+          rep("link_mempelai", (typeof mempelaiUrl === "function") ? mempelaiUrl(current) : "");
+        }
+        return out;
+      }
+      function chatWaPhone(){
+        var d = String(chatBuyer.phone || "").replace(/\D/g, "");
+        if (!d) return "";
+        if (d.charAt(0) === "0") d = "62" + d.slice(1);
+        else if (d.charAt(0) === "8") d = "62" + d;
+        return d;
+      }
+      function setChatStatus(txt){
+        Array.prototype.forEach.call(document.querySelectorAll(".chat-save-status"), function(el){ el.textContent = txt; });
+      }
+      function markChatDirty(){
+        chatDirty = true;
+        setChatStatus("Ada perubahan template belum disimpan — ketuk Simpan Template ke Supabase.");
+        var m = $("chatMsg"); if (m) m.innerHTML = "";
+      }
+      function renderChatCardsHTML(){
+        return chatTemplates.map(function(t){
+          var short = (t.id === "revisi" || t.id === "pengingat-formulir") ? " tpl-short" : "";
+          return '<div class="chat-card" data-chat-card="' + esc(t.id) + '">' +
+            '<div class="chat-card-head"><b>' + esc(t.title) + '</b><span class="badge off">Siap salin / kirim WA</span></div>' +
+            '<p class="hint">' + esc(t.desc) + '</p>' +
+            '<textarea data-chat-edit="' + esc(t.id) + '" class="' + short.trim() + '" aria-label="' + esc(t.title) + '">' + esc(t.body) + '</textarea>' +
+            '<div class="chat-preview hidden" data-chat-preview-box="' + esc(t.id) + '"></div>' +
+            '<div class="chat-actions">' +
+              '<button class="btn small primary" type="button" data-chat-wa="' + esc(t.id) + '">Kirim via WA</button>' +
+              '<button class="btn small" type="button" data-chat-copy="' + esc(t.id) + '">Salin Teks</button>' +
+              '<button class="btn small" type="button" data-chat-preview="' + esc(t.id) + '">Pratinjau Terisi</button>' +
+              '<button class="btn small ghost" type="button" data-chat-reset="' + esc(t.id) + '">Reset Template Ini</button>' +
+            '</div></div>';
+        }).join("");
+      }
+      function renderChatPanel(){
+        var list = $("chatTplList");
+        if (list) list.innerHTML = renderChatCardsHTML();
+        var badge = $("chatBadge");
+        if (badge) badge.textContent = pricingRow ? "Template tersimpan di Supabase · sinkron semua perangkat" : "Template bawaan — simpan untuk mengaktifkan sinkron Supabase";
+        if (!chatDirty) setChatStatus(chatTemplates.length + " template siap pakai · tersimpan di Supabase (pakseh-settings).");
+      }
+      function renderChatAll(){
+        renderChatPanel();
+        if (typeof currentSection !== "undefined" && currentSection === "chat" && typeof rerenderSection === "function") rerenderSection();
+      }
+      function saveChatTemplates(){
+        if (!sb){ toast("Koneksi Supabase belum siap."); return; }
+        var btns = Array.prototype.slice.call(document.querySelectorAll("[data-chat-save]"));
+        btns.forEach(function(b){ b.disabled = true; b.textContent = "Menyimpan…"; });
+        setChatStatus("Menyimpan template ke Supabase…");
+        var msg = $("chatMsg"); if (msg) msg.innerHTML = "";
+        var newData = {};
+        if (pricingRow && pricingRow.data && typeof pricingRow.data === "object") newData = JSON.parse(JSON.stringify(pricingRow.data));
+        if (!newData.pricing) { syncPricingFromProducts(); newData.pricing = { elegant: pricing.elegant, premium: pricing.premium, jawa: pricing.jawa, noir: pricing.noir, floral: pricing.floral, crayon: pricing.crayon, note: pricing.note || "" }; }
+        if (!newData.products) newData.products = sortedProducts(false).map(function(p, idx){ return { id: p.id, name: p.name, template: p.template, price: p.price, oldPrice: p.oldPrice, desc: p.desc, features: p.features, badge: p.badge, published: !!p.published, sort: idx }; });
+        newData.chatTemplates = chatTemplates.map(function(t){ return { id: t.id, body: t.body }; });
+        var nowIso = new Date().toISOString();
+        var op = pricingRow
+          ? sb.from("invitations").update({ data: newData, published: true, updated_at: nowIso }).eq("id", pricingRow.id).select().single()
+          : sb.from("invitations").insert({ slug: SETTINGS_SLUG, title: "Pengaturan Pakseh Invitation", data: newData, published: true }).select().single();
+        op.then(function(res){
+          btns.forEach(function(b){ b.disabled = false; b.textContent = "Simpan Template ke Supabase"; });
+          if (res.error){
+            setChatStatus("Gagal menyimpan template — coba lagi.");
+            if (msg) msg.innerHTML = '<div class="form-error" role="alert">Gagal menyimpan template: ' + esc(res.error.message) + '</div>';
+            return;
+          }
+          pricingRow = res.data;
+          chatDirty = false;
+          setChatStatus("Template tersimpan ✓ — sinkron ke semua perangkat.");
+          if (msg) msg.innerHTML = '<div class="form-ok" role="status">Template chat tersimpan ✓ di Supabase.</div>';
+          renderChatPanel();
+          toast("Template chat pembeli tersimpan.");
+        });
+      }
+      renderChatPanel();
 
       /* ================= Auth ================= */
       function showBoot(){ $("bootScreen").classList.remove("hidden"); $("loginView").classList.add("hidden"); $("appView").classList.add("hidden"); }
@@ -1542,6 +1912,7 @@
         { key: "live", label: "Live Streaming", icon: "live" },
         { key: "hosts", label: "Turut Mengundang", icon: "hosts" },
         { key: "rsvp", label: "RSVP, Doa & Ucapan", icon: "rsvp" },
+        { key: "chat", label: "Template Chat Pembeli", icon: "chat" },
         { key: "tema", label: "Tema Undangan", icon: "tema" },
         { key: "audio", label: "Audio", icon: "audio" },
         { key: "brand", label: "Custom Brand", icon: "brand" }
@@ -1554,6 +1925,7 @@
         if (key === "galeri") return (draft.photos.gallery || []).length + " foto";
         if (key === "foto-utama") return (draft.photos.hero || []).length + " foto hero";
         if (key === "rsvp"){ var st = wishStats[current.id]; return st ? st.total + " ucapan" : ""; }
+        if (key === "chat") return chatTemplates.length + " template";
         if (key === "audio") return draft.audio && draft.audio.url ? (draft.audio.name || "Musik terpasang") : "Belum ada musik";
         if (key === "dresscode") return draft.dressCode && draft.dressCode.enabled ? ((draft.dressCode.colors || []).length + " warna") : "Nonaktif";
         if (key === "tema") return themeTemplateLabel(draft) + " · " + themePreset().label.replace(" (Bawaan)", "");
@@ -2336,6 +2708,18 @@
               fText("brand.tiktok", "TikTok") +
             "</div>" +
             fText("brand.website", "Website");
+        },
+        "chat": function(p){
+          p.innerHTML = secHead("Template Chat Pembeli", "Teks siap kirim ke pembeli undangan ini lewat WhatsApp. Karena dibuka dari undangan yang sedang diedit, kode {{nama_mempelai}}, {{tema}}, {{link_undangan}}, dan {{link_bagikan}} terisi otomatis saat disalin / dikirim. Edit teksnya bila perlu, lalu tekan Simpan Template — template bersifat umum (dipakai untuk semua pembeli) dan tersimpan di Supabase.") +
+            '<div class="chat-buyer-row">' +
+              '<div class="field" style="margin:0"><label class="flabel">Nama Pembeli (sapaan)</label><input data-chat-buyer-name placeholder="cth: Kak Rina" value="' + esc(chatBuyer.name) + '" /></div>' +
+              '<div class="field" style="margin:0"><label class="flabel">No. WhatsApp Pembeli</label><input data-chat-buyer-phone inputmode="tel" placeholder="cth: 0812xxxxxxx" value="' + esc(chatBuyer.phone) + '" /></div>' +
+            '</div>' +
+            '<p class="chat-tokens">Kode otomatis: <code>{{nama_pembeli}}</code> <code>{{nama_mempelai}}</code> <code>{{tema}}</code> <code>{{link_undangan}}</code> <code>{{link_bagikan}}</code> <code>{{nama_brand}}</code> <code>{{website}}</code></p>' +
+            renderChatCardsHTML() +
+            '<div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.4rem"><button class="btn primary" type="button" data-chat-save>Simpan Template ke Supabase</button><button class="btn" type="button" data-chat-reset-all>Kembalikan Semua ke Bawaan</button><span class="save-status chat-save-status"></span></div>';
+          if (!chatDirty) setChatStatus(chatTemplates.length + " template siap pakai · tersimpan di Supabase (pakseh-settings).");
+          else setChatStatus("Ada perubahan template belum disimpan — ketuk Simpan Template ke Supabase.");
         }
       };
       function updateTplPreviews(){
@@ -2732,6 +3116,90 @@
             if (res.error){ toast("Gagal menghapus ucapan: " + res.error.message); delW.disabled = false; delW.textContent = "Hapus"; return; }
             toast("Ucapan dihapus."); loadWishes();
           });
+        }
+      });
+    </script>
+    <script>
+      "use strict";
+      /* ================= Interaksi Template Chat Pembeli =================
+         Delegasi di level dokumen agar tombol yang sama bekerja di panel
+         halaman daftar maupun di section editor undangan. */
+      function chatTplById(id){
+        for (var i = 0; i < chatTemplates.length; i++){ if (chatTemplates[i].id === id) return chatTemplates[i]; }
+        return null;
+      }
+      function syncChatTextareas(id){
+        Array.prototype.forEach.call(document.querySelectorAll('[data-chat-edit="' + id + '"]'), function(ta){
+          var t = chatTplById(id);
+          if (t && document.activeElement !== ta) ta.value = t.body;
+        });
+      }
+      document.addEventListener("input", function(e){
+        var el = e.target;
+        if (el.matches && el.matches("[data-chat-edit]")){
+          var t = chatTplById(el.getAttribute("data-chat-edit"));
+          if (t){ t.body = el.value; markChatDirty(); }
+          return;
+        }
+        if (el.matches && el.matches("[data-chat-buyer-name]")){
+          chatBuyer.name = el.value;
+          Array.prototype.forEach.call(document.querySelectorAll("[data-chat-buyer-name]"), function(inp){ if (inp !== el) inp.value = el.value; });
+          return;
+        }
+        if (el.matches && el.matches("[data-chat-buyer-phone]")){
+          chatBuyer.phone = el.value;
+          Array.prototype.forEach.call(document.querySelectorAll("[data-chat-buyer-phone]"), function(inp){ if (inp !== el) inp.value = el.value; });
+        }
+      });
+      document.addEventListener("click", function(e){
+        var saveBtn = e.target.closest("[data-chat-save]");
+        if (saveBtn){ saveChatTemplates(); return; }
+        var resetAll = e.target.closest("[data-chat-reset-all]");
+        if (resetAll){
+          chatTemplates = JSON.parse(JSON.stringify(DEFAULT_CHAT_TEMPLATES));
+          markChatDirty();
+          renderChatAll();
+          toast("Semua template dikembalikan ke bawaan — tekan Simpan Template untuk menyimpan.");
+          return;
+        }
+        var copyBtn = e.target.closest("[data-chat-copy]");
+        if (copyBtn){
+          var tc = chatTplById(copyBtn.getAttribute("data-chat-copy"));
+          if (tc) copyText(fillChatTemplate(tc.body), "Template tersalin — tempel ke chat WhatsApp pembeli ya.");
+          return;
+        }
+        var waBtn = e.target.closest("[data-chat-wa]");
+        if (waBtn){
+          var tw = chatTplById(waBtn.getAttribute("data-chat-wa"));
+          if (!tw) return;
+          var filled = fillChatTemplate(tw.body);
+          var phone = chatWaPhone();
+          if (phone){
+            window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(filled), "_blank");
+          } else {
+            copyText(filled, "Nomor WA pembeli belum diisi — teks tersalin, tempel manual ke chat pembeli ya.");
+          }
+          return;
+        }
+        var prevBtn = e.target.closest("[data-chat-preview]");
+        if (prevBtn){
+          var tp = chatTplById(prevBtn.getAttribute("data-chat-preview"));
+          if (!tp) return;
+          var card = prevBtn.closest("[data-chat-card]");
+          var box = card ? card.querySelector("[data-chat-preview-box]") : null;
+          if (box){
+            var show = box.classList.contains("hidden");
+            box.textContent = fillChatTemplate(tp.body);
+            box.classList.toggle("hidden", !show);
+            prevBtn.textContent = show ? "Sembunyikan Pratinjau" : "Pratinjau Terisi";
+          }
+          return;
+        }
+        var resetBtn = e.target.closest("[data-chat-reset]");
+        if (resetBtn){
+          var rid = resetBtn.getAttribute("data-chat-reset");
+          var tr = chatTplById(rid);
+          if (tr){ tr.body = defaultChatBody(rid); markChatDirty(); syncChatTextareas(rid); toast("Template dikembalikan ke bawaan — tekan Simpan Template untuk menyimpan."); }
         }
       });
     </script>

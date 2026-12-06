@@ -8,7 +8,7 @@
     <title>Pakseh Invitation — Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@500;600&family=Great+Vibes&family=Jost:wght@400;500;600&family=Marcellus&family=Montserrat:wght@400;500;600&family=Nunito+Sans:wght@400;600;700&family=Parisienne&family=Pinyon+Script&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&family=Quicksand:wght@400;500;600&family=Sacramento&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Gaegu:wght@400;700&family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@500;600&family=Great+Vibes&family=Jost:wght@400;500;600&family=Marcellus&family=Montserrat:wght@400;500;600&family=Nunito+Sans:wght@400;600;700&family=Parisienne&family=Pinyon+Script&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&family=Quicksand:wght@400;500;600&family=Sacramento&display=swap" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <style>
       :root{
@@ -241,6 +241,55 @@
       .preset-opt .fcheck svg{width:20px;height:20px}
       .preset-strip{display:flex;height:20px;border-radius:6px;overflow:hidden;border:1px solid var(--line2)}
       .preset-strip span{flex:1}
+
+      /* ---------- Pilihan template ---------- */
+      .tpl-opts{display:grid;grid-template-columns:1fr;gap:.55rem}
+      @media(min-width:700px){.tpl-opts{grid-template-columns:1fr 1fr}}
+      .tpl-opt{display:flex;flex-direction:column;gap:.5rem;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:.6rem .8rem .75rem;cursor:pointer;font:inherit;color:var(--ink);width:100%}
+      .tpl-opt:hover{border-color:var(--taupe)}
+      .tpl-opt.sel{border-color:var(--gold);background:var(--surface2);box-shadow:0 0 0 1px var(--gold)}
+      .tpl-opt .fcheck{width:20px;height:20px;color:var(--gold);visibility:hidden;flex:none}
+      .tpl-opt.sel .fcheck{visibility:visible}
+      .tpl-opt .fcheck svg{width:20px;height:20px}
+      .tpl-prev{border-radius:8px;border:1px solid var(--line2);padding:.85rem .6rem .8rem;text-align:center;overflow:hidden}
+      .tpl-prev-elegant{background:linear-gradient(160deg,#f4f2ef,#ddd3c7)}
+      .tpl-prev-elegant .tpl-name{font-family:"Great Vibes",cursive;font-size:1.7rem;line-height:1.1;color:#5f574e}
+      .tpl-prev-elegant .tpl-sub{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#8d867c;margin-top:.3rem}
+      .tpl-prev-premium{background:#ffffff}
+      .tpl-prev-premium .tpl-name{font-family:"Jost",sans-serif;font-weight:500;font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;color:#2e2a26}
+      .tpl-prev-premium .tpl-sub{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#9a958e;margin-top:.45rem}
+      .tpl-prev-premium .tpl-rule{width:34px;height:1px;background:#c8c2b8;margin:.5rem auto 0}
+      .tpl-prev-jawa{background-color:#35200f;background-image:radial-gradient(circle at 18% 22%,rgba(212,175,106,.38) 0 7px,rgba(212,175,106,.13) 8px 12px,transparent 13px),radial-gradient(circle at 82% 22%,rgba(212,175,106,.38) 0 7px,rgba(212,175,106,.13) 8px 12px,transparent 13px),radial-gradient(circle at 18% 82%,rgba(212,175,106,.32) 0 7px,rgba(212,175,106,.11) 8px 12px,transparent 13px),radial-gradient(circle at 82% 82%,rgba(212,175,106,.32) 0 7px,rgba(212,175,106,.11) 8px 12px,transparent 13px),radial-gradient(circle at 50% 52%,rgba(212,175,106,.20) 0 9px,transparent 10px),linear-gradient(165deg,#5a3a22 0%,#3a2413 52%,#241407 100%);border-color:#7a5a2e;box-shadow:inset 0 0 0 3px rgba(212,175,106,.22),inset 0 0 0 5px rgba(36,20,7,.55)}
+      .tpl-prev-jawa .tpl-name{font-family:"Great Vibes",cursive;font-size:1.7rem;line-height:1.1;color:#eecf8a;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+      .tpl-prev-jawa .tpl-sub{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:#d8b978;margin-top:.35rem}
+      .tpl-prev-jawa .tpl-rule{width:54px;height:1px;background:linear-gradient(90deg,transparent,#d4af6a,transparent);margin:.45rem auto 0}
+      .tpl-prev-jawa .tpl-batik{height:12px;margin:.6rem -.6rem -.8rem;border-top:1px solid rgba(212,175,106,.55);background:radial-gradient(circle at 8px 7px,transparent 4px,#d4af6a 4.5px 5.5px,transparent 6.5px) 0 0/22px 12px repeat-x,#1c0f04}
+      .tpl-prev-noir{background-color:#0b0908;background-image:radial-gradient(circle at 50% 0%,rgba(212,175,106,.22) 0,transparent 55%),radial-gradient(circle at 14% 18%,rgba(212,175,106,.16) 0 4px,transparent 5px),radial-gradient(circle at 86% 18%,rgba(212,175,106,.16) 0 4px,transparent 5px),linear-gradient(165deg,#221c14 0%,#100d0a 48%,#050403 100%);border-color:#8a6d2f;box-shadow:inset 0 0 0 3px rgba(212,175,106,.28),inset 0 0 0 5px rgba(5,4,3,.7)}
+      .tpl-prev-noir .tpl-name{font-family:"Great Vibes",cursive;font-size:1.7rem;line-height:1.1;color:#e8c87a;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+      .tpl-prev-noir .tpl-sub{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:#c9a86a;margin-top:.35rem}
+      .tpl-prev-noir .tpl-rule{width:54px;height:1px;background:linear-gradient(90deg,transparent,#d4af6a,transparent);margin:.45rem auto 0}
+      .tpl-prev-noir .tpl-diamond{width:7px;height:7px;background:#d4af6a;transform:rotate(45deg);margin:.45rem auto 0;box-shadow:0 0 0 3px rgba(212,175,106,.18)}
+      .tpl-prev-floral{background-color:#fdf6f3;background-image:radial-gradient(circle at 10% 14%,rgba(232,167,191,.55) 0 9px,rgba(232,167,191,.18) 10px 15px,transparent 16px),radial-gradient(circle at 90% 14%,rgba(169,189,160,.55) 0 9px,rgba(169,189,160,.18) 10px 15px,transparent 16px),radial-gradient(circle at 10% 86%,rgba(242,196,167,.6) 0 9px,rgba(242,196,167,.2) 10px 15px,transparent 16px),radial-gradient(circle at 90% 86%,rgba(232,167,191,.5) 0 9px,rgba(232,167,191,.16) 10px 15px,transparent 16px),radial-gradient(circle at 50% 8%,rgba(249,214,224,.7) 0 22px,transparent 23px),linear-gradient(165deg,#fffaf7 0%,#fdeef0 48%,#eef3e9 100%);border-color:#e3b7c2;box-shadow:inset 0 0 0 3px rgba(255,255,255,.75),inset 0 0 0 5px rgba(227,183,194,.45)}
+      .tpl-prev-floral .tpl-name{font-family:"Parisienne","Great Vibes",cursive;font-size:1.85rem;line-height:1.1;color:#9a5f6e;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+      .tpl-prev-floral .tpl-sub{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:#8a9a84;margin-top:.35rem}
+      .tpl-prev-floral .tpl-petals{display:flex;gap:5px;justify-content:center;margin:.5rem auto 0}
+      .tpl-prev-floral .tpl-petals span{width:7px;height:10px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#e8a7bf;display:inline-block}
+      .tpl-prev-floral .tpl-petals span:nth-child(2){background:#a9bda0;transform:rotate(28deg)}
+      .tpl-prev-floral .tpl-petals span:nth-child(3){background:#f2c4a7}
+      .tpl-prev-floral .tpl-petals span:nth-child(4){background:#c98a9b;transform:rotate(-28deg)}
+      .tpl-prev-floral .tpl-petals span:nth-child(5){background:#e8a7bf}
+      .tpl-prev-crayon{background-color:#fff8e7;background-image:radial-gradient(circle at 12% 16%,rgba(255,107,107,.35) 0 6px,transparent 7px),radial-gradient(circle at 88% 14%,rgba(78,205,196,.4) 0 6px,transparent 7px),radial-gradient(circle at 10% 84%,rgba(255,209,102,.5) 0 7px,transparent 8px),radial-gradient(circle at 90% 86%,rgba(255,159,203,.45) 0 6px,transparent 7px),radial-gradient(circle at 50% 50%,rgba(255,255,255,.5) 0 30px,transparent 31px),linear-gradient(160deg,#fffdf4 0%,#fff3d6 55%,#ffeef5 100%);border:2px dashed #ff9f68;box-shadow:inset 0 0 0 3px rgba(255,255,255,.8),inset 0 0 0 5px rgba(255,209,102,.5)}
+      .tpl-prev-crayon .tpl-name{font-family:"Gaegu","Comic Sans MS",cursive;font-weight:700;font-size:1.65rem;line-height:1.05;color:#e85d75;transform:rotate(-2deg)}
+      .tpl-prev-crayon .tpl-sub{font-family:"Gaegu",cursive;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#4ea8a0;margin-top:.35rem}
+      .tpl-prev-crayon .tpl-squiggle{height:8px;width:92px;margin:.5rem auto 0;background:radial-gradient(circle at 6px 4px,transparent 5px,#ffd166 5.5px 6.5px,transparent 7.5px) 0 0/18px 8px repeat-x}
+      .tpl-prev-crayon .tpl-doodles{display:flex;gap:7px;justify-content:center;align-items:center;margin:.55rem auto 0}
+      .tpl-prev-crayon .tpl-doodles span{display:inline-block;flex:none}
+      .tpl-prev-crayon .tpl-doodles span:nth-child(1){width:11px;height:11px;border-radius:50%;border:2.5px solid #ff6b6b}
+      .tpl-prev-crayon .tpl-doodles span:nth-child(2){width:10px;height:10px;background:#ffd166;transform:rotate(45deg);border-radius:2px}
+      .tpl-prev-crayon .tpl-doodles span:nth-child(3){width:12px;height:12px;border-radius:50%;background:#4ecdc4}
+      .tpl-prev-crayon .tpl-doodles span:nth-child(4){width:11px;height:11px;border-radius:50%;border:2.5px solid #ff9f68}
+      .tpl-prev-crayon .tpl-doodles span:nth-child(5){width:10px;height:10px;background:#ff9fcb;transform:rotate(45deg);border-radius:2px}
+      .tpl-desc{font-size:.84rem;color:var(--muted);line-height:1.5}
       .dc-palette{display:flex;flex-wrap:wrap;gap:.55rem}
       .dc-swatch{width:42px;height:42px;min-height:42px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;flex:none}
       .dc-swatch:hover{border-color:var(--taupe)}
@@ -252,6 +301,55 @@
       .dc-chip button svg{width:13px;height:13px}
       .dc-custom{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
       .dc-custom input[type="color"]{width:64px;height:46px;padding:.25rem;flex:none}
+
+      /* ---------- Harga & Katalog ---------- */
+      .pricing-panel{margin-bottom:1.2rem}
+      .pricing-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+      .pricing-head h2{font-size:1.7rem;margin:.1rem 0 .3rem;font-weight:600}
+      .catalog-grid{display:grid;grid-template-columns:1fr;gap:.9rem}
+      @media(min-width:760px){.catalog-grid{grid-template-columns:repeat(2,1fr)}}
+      @media(min-width:1080px){.catalog-grid{grid-template-columns:repeat(3,1fr)}}
+      .catalog-card{border:1px solid var(--line2);border-radius:12px;background:var(--surface);overflow:hidden;display:flex;flex-direction:column}
+      .catalog-card .tpl-prev{border:none;border-radius:0;padding:1.1rem .6rem 1rem}
+      .catalog-body{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+      .catalog-body h3{font-size:1.3rem;margin:0;font-weight:700;color:var(--brown)}
+      .catalog-desc{font-size:.88rem;color:var(--muted);line-height:1.55;margin:0;flex:1}
+      .catalog-price{font-family:"Cormorant Garamond",serif;font-size:2rem;font-weight:700;line-height:1;color:var(--ink)}
+      .catalog-price small{display:block;font-family:"Jost",sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+      .pricing-note-box{background:var(--surface2);border:1px dashed var(--line);border-radius:10px;padding:.7rem .85rem;font-size:.92rem;line-height:1.55;margin-top:.9rem}
+      .pricing-note-box b{color:var(--brown)}
+      .pricing-form h3{font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:700;margin:0 0 .3rem;color:var(--brown)}
+      .pricing-form .hint{color:var(--muted);font-size:.9rem;margin:0 0 1rem}
+      /* ---------- Mockup HP thumbnail tiap produk ---------- */
+      .phone-wrap{display:flex;justify-content:center;padding:1rem .6rem .55rem;background:linear-gradient(165deg,var(--surface2),var(--bg2))}
+      .phone-mock{width:128px;height:232px;border:3px solid #2b2520;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 12px 26px rgba(59,48,38,.22);position:relative;flex:none}
+      .phone-mock::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:42px;height:5px;border-radius:99px;background:rgba(20,16,12,.7);z-index:3}
+      .phone-mock .tpl-prev{height:100%;border:none;border-radius:0;display:flex;flex-direction:column;justify-content:center;padding:1.2rem .45rem .7rem}
+      .phone-mock .tpl-prev-jawa .tpl-batik{margin:auto -.45rem -.7rem}
+      .catalog-card{position:relative}
+      .catalog-badge{position:absolute;top:.65rem;left:.65rem;z-index:4;background:var(--gold);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:.28rem .6rem;box-shadow:var(--shadow-sm)}
+      .catalog-old{font-size:.95rem;color:var(--muted);text-decoration:line-through;font-family:"Jost",sans-serif;font-weight:500}
+      .catalog-discount{display:inline-block;background:var(--danger-bg);color:var(--danger);border-radius:999px;padding:.08rem .5rem;font-size:.72rem;font-weight:700;margin-left:.4rem;vertical-align:middle}
+      .feature-list{list-style:none;margin:.25rem 0 .35rem;padding:0;display:grid;gap:.32rem}
+      .feature-list li{display:flex;gap:.45rem;align-items:flex-start;font-size:.88rem;line-height:1.45;color:var(--ink)}
+      .feature-list li svg{width:15px;height:15px;flex:none;color:var(--ok);margin-top:.18rem}
+      .storefront-note{font-size:.82rem;color:var(--muted);margin:.65rem 0 0;line-height:1.55}
+      /* ---------- Menu Produk (admin) ---------- */
+      .prod-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+      .prod-card{border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:1rem;background:var(--surface)}
+      .prod-card.is-hidden-prod{opacity:.78;border-style:dashed}
+      .prod-head{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.85rem}
+      .prod-head b{font-family:"Cormorant Garamond",serif;font-size:1.25rem;color:var(--brown);line-height:1.1}
+      .prod-order{font-size:.78rem;color:var(--muted);background:var(--surface2);border:1px solid var(--line2);border-radius:999px;padding:.15rem .55rem}
+      .prod-head .spacer{flex:1}
+      .icon-btn{width:36px;height:36px;min-height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;font-size:1rem;line-height:1}
+      .icon-btn:hover{border-color:var(--taupe)}
+      .icon-btn:disabled{opacity:.4;cursor:not-allowed}
+      .prod-pub{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--muted)}
+      textarea.prod-features{min-height:6.2rem}
+      .sync-box{background:var(--surface2);border:1px dashed var(--line);border-radius:10px;padding:.7rem .85rem;font-size:.88rem;line-height:1.6;margin-top:.9rem}
+      .sync-box b{color:var(--brown)}
+      .sync-box code{font-size:.8rem;background:var(--surface);border:1px solid var(--line2);border-radius:6px;padding:.05rem .35rem;word-break:break-all}
 
       /* ---------- Editor crop ---------- */
       .crop-stage{position:relative;width:100%;max-width:430px;margin:0 auto;overflow:hidden;border-radius:12px;background:#241e18;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
@@ -318,6 +416,43 @@
           <button class="btn primary" id="newInvBtn" type="button">+ Undangan Baru</button>
         </div>
         <div id="listError"></div>
+        <section class="panel pricing-panel" id="pricingPanel" aria-label="Produk jualan dan katalog tema">
+          <div class="pricing-head">
+            <div style="min-width:0;flex:1">
+              <h2>Website Jualan — Produk &amp; Katalog</h2>
+              <p class="hint" style="margin:0">Ini tampilan <b>halaman depan jualan</b>: hanya produk yang <b>Terbit</b> yang tampil, urut sesuai nomor urut di Menu Produk. Setiap produk punya <b>mockup HP thumbnail</b> sesuai template demonya. Ketuk <b>Lihat Demo</b> untuk contoh undangan Nina &amp; Febri, atau <b>Pesan via WhatsApp</b> untuk memesan produk itu.</p>
+            </div>
+            <span class="badge on" id="pricingBadge">Memuat produk…</span>
+          </div>
+          <div class="catalog-grid" id="catalogGrid"><p style="color:var(--muted);margin:0"><span class="spin"></span>&nbsp; Memuat katalog…</p></div>
+          <div id="pricingNoteDisplay"></div>
+          <p class="storefront-note">Katalog di atas dibaca dari database Supabase (baris <b>pakseh-settings → data.products</b>), jadi perubahan harga/produk yang disimpan admin akan sama di semua perangkat.</p>
+          <hr class="sep" />
+          <div class="pricing-form" id="productManager">
+            <div class="prod-toolbar">
+              <div style="min-width:0;flex:1">
+                <h3>Menu Produk — Login Admin</h3>
+                <p class="hint" style="margin:0">Tambah, edit, hapus, terbitkan/sembunyikan, dan urutkan produk jualan. Isi harga &amp; harga coret (harga coret boleh 0 kalau tidak ada promo), deskripsi, daftar fitur (satu fitur per baris), badge seperti “Terlaris”, dan template untuk tombol demo.</p>
+              </div>
+              <button class="btn primary" id="addProductBtn" type="button">+ Tambah Produk</button>
+            </div>
+            <div id="productList" style="margin-top:1rem"></div>
+            <div id="productEmpty" class="empty-note hidden">Belum ada produk. Ketuk “Tambah Produk” untuk membuat produk pertama.</div>
+            <div class="field"><label class="flabel" for="pricingNote">Catatan Promo (tampil di katalog)</label><textarea id="pricingNote" placeholder="cth: Promo bulan ini — gratis ganti musik &amp; 1x revisi minor untuk semua tema." style="min-height:4.5rem"></textarea></div>
+            <input type="hidden" id="pricingElegant" value="49000" />
+            <input type="hidden" id="pricingPremium" value="79000" />
+            <input type="hidden" id="pricingJawa" value="99000" />
+            <input type="hidden" id="pricingNoir" value="119000" />
+            <input type="hidden" id="pricingFloral" value="89000" />
+            <input type="hidden" id="pricingCrayon" value="79000" />
+            <div id="pricingMsg"></div>
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+              <button class="btn primary" id="pricingSaveBtn" type="button">Simpan Produk ke Supabase</button>
+              <span class="save-status" id="pricingStatus">Memuat produk…</span>
+            </div>
+            <div class="sync-box"><b>Sinkron Supabase:</b> produk disimpan sebagai <code>data.products[]</code> di baris <code>pakseh-settings</code> (tabel invitations) dengan format <code>{id, name, template, price, oldPrice, desc, features[], badge, published, sort}</code>. Harga lama <code>data.pricing</code> ikut diperbarui dari produk bertemplate Elegant/Premium/Jawa/Noir/Floral/Crayon agar halaman lama tetap cocok. Baris pengaturan ini tidak tampil sebagai undangan pelanggan.</div>
+          </div>
+        </section>
         <div class="inv-grid" id="invGrid"></div>
         <div id="listEmpty" class="empty-note hidden">Belum ada undangan. Buat undangan pertama dengan tombol “Undangan Baru”.</div>
       </main>
@@ -414,7 +549,7 @@
       }
 
       /* ================= Data bawaan (seed) ================= */
-      var SEED = {"audio":{"name":"","url":""},"brand":{"facebook":"","instagram":"","logo":"","name":"Pakseh Invitation","tiktok":"https://www.tiktok.com/@pakseh_10","website":"https://pakseh.my.id","whatsapp":"6285600327769"},"bride":{"address":"Dukuh Tempel RT 004/010 Trenten, Candimulyo, Magelang","father":"Bapak Aslam","instagram":"niinarw_","mother":"Ibu Marni","name":"Nia Rinawati","nick":"Nina","photo":"","photoPos":"center 6%"},"dressCode":{"colors":["#f4f2ef","#b7a68d","#5f574e","#ffffff"],"enabled":true,"note":"Mohon tidak mengenakan warna putih polos untuk busana wanita agar tidak menyerupai mempelai.","text":"Agar selaras dengan tema acara kami, Bapak/Ibu/Saudara/i disarankan mengenakan pakaian dengan nuansa warna berikut:","title":"Dress Code"},"events":[{"address":"Dukuh Tempel RT 004/010 Trenten, Candimulyo, Magelang","date":"28 November 2027","day":"Minggu","maps":"","name":"Akad Nikah","place":"Rumah Mempelai Wanita","time":"07.00 WIB – Selesai"},{"address":"Dukuh Tempel RT 004/010 Trenten, Candimulyo, Magelang","date":"28 November 2027","day":"Minggu","maps":"","name":"Resepsi","place":"Rumah Mempelai Wanita","time":"09.00 WIB – Selesai"},{"address":"Karen RT 004/003 Surojoyo, Candimulyo, Magelang","date":"28 November 2027","day":"Minggu","maps":"","name":"Ngunduh Mantu","place":"Rumah Mempelai Pria","time":"13.00 WIB – Selesai"}],"gifts":[{"holder":"Nia Rinawati","kind":"DEBIT","number":"1234567890","type":"BCA"},{"holder":"M Febri Bayu Setiawan","kind":"E-WALLET","number":"081234567890","type":"DANA"}],"greeting":{"closingText":"Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai. Atas kehadiran serta doa restunya, kami mengucapkan terima kasih.","openingText":"Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:","openingTitle":"Assalamu’alaikum Warahmatullahi Wabarakatuh","template":"islami-formal"},"groom":{"address":"Karen RT 004/003 Surojoyo, Candimulyo, Magelang","father":"Bapak Trubus","instagram":"febriistwn_","mother":"Ibu Sri Sumiati","name":"M Febri Bayu Setiawan","nick":"Febri","photo":"","photoPos":"center 6%"},"hosts":"","info":{"brideNick":"Nina","countdownAt":"","date":"2027-11-28","dateText":"28 November 2027","dayName":"Minggu","groomNick":"Febri"},"live":{"enabled":false,"text":"","url":""},"meta":{"description":"Undangan pernikahan Nina & Febri, Minggu 28 November 2027","image":"","title":"The Wedding of Nina & Febri"},"photos":{"closing":"","countdown":"","cover":"","fixedBg":"","gallery":[],"hero":[]},"story":[{"photo":"","text":"Tidak ada yang kebetulan dalam hidup. Awalnya kami hanya dua orang asing yang dipertemukan pada sebuah kesempatan sederhana. Sapaan singkat itu ternyata menjadi awal dari cerita panjang yang tak pernah kami bayangkan.","title":"Awal Pertemuan","year":""},{"photo":"","text":"Seiring berjalannya waktu, kami mulai mengenal satu sama lain lebih dalam. Obrolan kecil berubah menjadi tawa panjang, dan pertemuan singkat berubah menjadi kebersamaan yang selalu kami nantikan.","title":"Perjalanan Bersama","year":""},{"photo":"","text":"Dan kini, tibalah kami pada babak baru kehidupan. Dengan penuh syukur kami mengundang keluarga dan sahabat untuk menjadi saksi bersatunya dua hati dalam ikatan suci pernikahan, sebagaimana yang telah dikatakan oleh Sayyidina Ali bin Abi Thalib: “Apa yang menjadi takdirmu akan menemukan jalannya untuk menemukanmu.”","title":"Hari Bahagia","year":"28 November 2027"}],"theme":{"cardAlpha":0.72,"colorPreset":"greige","coverStyle":"kiri-bawah","dateSize":13,"fontSans":"Jost","fontScript":"Great Vibes","fontSerif":"Cormorant Garamond","glassAlpha":0.16,"glassBlur":12,"veil":0.82}};
+      var SEED = {"audio":{"name":"","url":""},"brand":{"facebook":"","instagram":"","logo":"","name":"Pakseh Invitation","tiktok":"https://www.tiktok.com/@pakseh_10","website":"https://pakseh.my.id","whatsapp":"6285600327769"},"bride":{"address":"Dukuh Tempel RT 004/010 Trenten, Candimulyo, Magelang","father":"Bapak Aslam","instagram":"niinarw_","mother":"Ibu Marni","name":"Nia Rinawati","nick":"Nina","photo":"","photoPos":"center 6%"},"dressCode":{"colors":["#f4f2ef","#b7a68d","#5f574e","#ffffff"],"enabled":true,"note":"Mohon tidak mengenakan warna putih polos untuk busana wanita agar tidak menyerupai mempelai.","text":"Agar selaras dengan tema acara kami, Bapak/Ibu/Saudara/i disarankan mengenakan pakaian dengan nuansa warna berikut:","title":"Dress Code"},"events":[{"address":"Dukuh Tempel RT 004/010 Trenten, Candimulyo, Magelang","date":"28 November 2027","day":"Minggu","maps":"","name":"Akad Nikah","place":"Rumah Mempelai Wanita","time":"07.00 WIB – Selesai"},{"address":"Dukuh Tempel RT 004/010 Trenten, Candimulyo, Magelang","date":"28 November 2027","day":"Minggu","maps":"","name":"Resepsi","place":"Rumah Mempelai Wanita","time":"09.00 WIB – Selesai"},{"address":"Karen RT 004/003 Surojoyo, Candimulyo, Magelang","date":"28 November 2027","day":"Minggu","maps":"","name":"Ngunduh Mantu","place":"Rumah Mempelai Pria","time":"13.00 WIB – Selesai"}],"gifts":[{"holder":"Nia Rinawati","kind":"DEBIT","number":"1234567890","type":"BCA"},{"holder":"M Febri Bayu Setiawan","kind":"E-WALLET","number":"081234567890","type":"DANA"}],"greeting":{"closingText":"Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai. Atas kehadiran serta doa restunya, kami mengucapkan terima kasih.","openingText":"Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:","openingTitle":"Assalamu’alaikum Warahmatullahi Wabarakatuh","template":"islami-formal"},"groom":{"address":"Karen RT 004/003 Surojoyo, Candimulyo, Magelang","father":"Bapak Trubus","instagram":"febriistwn_","mother":"Ibu Sri Sumiati","name":"M Febri Bayu Setiawan","nick":"Febri","photo":"","photoPos":"center 6%"},"hosts":"","info":{"brideNick":"Nina","countdownAt":"","date":"2027-11-28","dateText":"28 November 2027","dayName":"Minggu","groomNick":"Febri"},"live":{"enabled":false,"text":"","url":""},"meta":{"description":"Undangan pernikahan Nina & Febri, Minggu 28 November 2027","image":"","title":"The Wedding of Nina & Febri"},"photos":{"closing":"","countdown":"","cover":"","fixedBg":"","gallery":[],"hero":[]},"story":[{"photo":"","text":"Tidak ada yang kebetulan dalam hidup. Awalnya kami hanya dua orang asing yang dipertemukan pada sebuah kesempatan sederhana. Sapaan singkat itu ternyata menjadi awal dari cerita panjang yang tak pernah kami bayangkan.","title":"Awal Pertemuan","year":""},{"photo":"","text":"Seiring berjalannya waktu, kami mulai mengenal satu sama lain lebih dalam. Obrolan kecil berubah menjadi tawa panjang, dan pertemuan singkat berubah menjadi kebersamaan yang selalu kami nantikan.","title":"Perjalanan Bersama","year":""},{"photo":"","text":"Dan kini, tibalah kami pada babak baru kehidupan. Dengan penuh syukur kami mengundang keluarga dan sahabat untuk menjadi saksi bersatunya dua hati dalam ikatan suci pernikahan, sebagaimana yang telah dikatakan oleh Sayyidina Ali bin Abi Thalib: “Apa yang menjadi takdirmu akan menemukan jalannya untuk menemukanmu.”","title":"Hari Bahagia","year":"28 November 2027"}],"theme":{"cardAlpha":0.72,"colorPreset":"greige","coverStyle":"kiri-bawah","dateSize":13,"fontSans":"Jost","fontScript":"Great Vibes","fontSerif":"Cormorant Garamond","glassAlpha":0.16,"glassBlur":12,"template":"elegant","veil":0.82}};
 
       var TEMPLATES_OPEN = [
         {id:"pembuka-islami-formal",nama:"Islami Formal",salam:"Assalamu'alaikum Warahmatullahi Wabarakatuh",isi:"Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:"},
@@ -461,6 +596,28 @@
         var key = (draft && draft.theme && draft.theme.colorPreset) || "greige";
         return THEME_PRESETS[key] || THEME_PRESETS.greige;
       }
+
+      /* ================= Template Undangan =================
+         theme.template: "elegant" (tema sekarang), "premium" (terang,
+         bersih, minimalis), "jawa" (adat Jawa klasik, sogan
+         cokelat-emas motif batik), "noir" (gelap mewah
+         hitam-emas), "floral" (floral pastel romantis), atau "crayon" (cute coretan krayon warna-warni).
+         Undangan membaca nilai ini untuk
+         memilih gaya tampilannya; data lama tanpa template dianggap
+         "elegant". */
+      var THEME_TEMPLATES = {
+        elegant: { label: "Elegant", desc: "Tema sekarang — nuansa krem greige, aksen emas lembut, dan kartu kaca di atas foto latar." },
+        premium: { label: "Premium", desc: "Terang, bersih, minimalis — latar putih terang, ruang lega, garis tipis, dan tipografi rapi tanpa ornamen berlebih." },
+        jawa: { label: "Jawa Klasik", desc: "Adat Jawa klasik — nuansa sogan cokelat tua dan emas, aksen motif batik kawung, terasa anggun, sakral, dan bernuansa keraton." },
+        noir: { label: "Noir", desc: "Gelap mewah hitam-emas — latar hitam pekat, aksen emas berkilau, dan tipografi elegan. Kontras total untuk kesan gala yang dramatis dan berkelas." },
+        floral: { label: "Floral", desc: "Floral pastel romantis — blush pink, peach, dan sage lembut dengan ornamen bunga di sudut, tipografi script manis, dan nuansa taman bunga yang hangat dan feminin." },
+        crayon: { label: "Crayon", desc: "Cute coretan krayon — kertas krem cerah, coretan warna-warni coral, kuning, tosca & pink, garis bergelombang dan doodle playful. Ceria, santai, dan beda sendiri untuk pasangan yang anti kaku." }
+      };
+      function themeTemplateKey(d){
+        var t = d && d.theme && d.theme.template;
+        return THEME_TEMPLATES[t] ? t : "elegant";
+      }
+      function themeTemplateLabel(d){ return THEME_TEMPLATES[themeTemplateKey(d)].label; }
 
       /* ================= Palet Warna Dress Code ================= */
       var DRESS_PALETTE = [
@@ -591,6 +748,298 @@
       var currentSection = null;
       var wishesCache = [];
       var restoringSession = false; // true saat sesi dipulihkan khusus Ubah Password — onAuthStateChange tidak me-reset editor
+      /* ---------- Produk Jualan & Katalog (pengaturan global, Supabase) ----------
+         Sumber kebenaran: baris invitations slug "pakseh-settings",
+         data.products[] = {id,name,template,price,oldPrice,desc,features[],badge,published,sort}
+         data.pricing {elegant,premium,jawa,noir,floral,crayon,note} tetap ditulis dari produk
+         bertemplate sama agar halaman jualan lama tetap terbaca. */
+      var SETTINGS_SLUG = "pakseh-settings";
+      var DEFAULT_PRICING = { elegant: 49000, premium: 79000, jawa: 99000, noir: 119000, floral: 89000, crayon: 79000, note: "" };
+      var pricing = { elegant: 49000, premium: 79000, jawa: 99000, noir: 119000, floral: 89000, crayon: 79000, note: "" };
+      var pricingRow = null;
+      var CATALOG_THEMES = [
+        { key: "elegant", priceKey: "elegant", label: "Elegant", desc: "Nuansa krem greige, aksen emas lembut, dan kartu kaca di atas foto latar. Pilihan aman untuk kesan hangat dan romantis." },
+        { key: "premium", priceKey: "premium", label: "Premium", desc: "Terang, bersih, minimalis — latar putih, ruang lega, garis tipis, dan tipografi rapi. Terlihat modern dan mahal." },
+        { key: "jawa", priceKey: "jawa", label: "Jawa Klasik", desc: "Adat Jawa klasik — sogan cokelat tua dan emas dengan aksen batik kawung. Anggun, sakral, bernuansa keraton." },
+        { key: "noir", priceKey: "noir", label: "Noir", desc: "Gelap mewah hitam-emas — latar hitam pekat, aksen emas berkilau, dan tipografi elegan. Untuk pesta malam dan kesan gala yang dramatis." },
+        { key: "floral", priceKey: "floral", label: "Floral", desc: "Floral pastel romantis — blush pink, peach, dan sage lembut dengan ornamen bunga di sudut. Manis, feminin, dan terasa seperti taman bunga di musim semi." },
+        { key: "crayon", priceKey: "crayon", label: "Crayon", desc: "Cute coretan krayon — kertas krem cerah dengan coretan warna-warni, doodle playful, dan tulisan tangan yang ceria. Santai, manis, dan anti kaku." }
+      ];
+      var TEMPLATE_OPTIONS = [
+        { v: "elegant", l: "Elegant — demo template Elegant" },
+        { v: "premium", l: "Premium — demo template Premium" },
+        { v: "jawa", l: "Jawa Klasik — demo template Jawa" },
+        { v: "noir", l: "Noir — demo template Noir" },
+        { v: "floral", l: "Floral — demo template Floral" },
+        { v: "crayon", l: "Crayon — demo template Crayon" }
+      ];
+      function defaultProducts(pr){
+        pr = pr || DEFAULT_PRICING;
+        return [
+          { id: "prod-elegant", name: "Elegant", template: "elegant", price: pricingNum(pr.elegant, 49000), oldPrice: 0, desc: CATALOG_THEMES[0].desc, features: ["Cover foto + nama tamu undangan", "Slideshow foto hero", "RSVP & buku tamu online", "Galeri foto mempelai", "Musik latar", "Amplop digital & peta lokasi"], badge: "", published: true, sort: 0 },
+          { id: "prod-premium", name: "Premium", template: "premium", price: pricingNum(pr.premium, 79000), oldPrice: 0, desc: CATALOG_THEMES[1].desc, features: ["Semua fitur Elegant", "Desain premium terang & minimalis", "Dress code untuk tamu", "Live streaming", "Hitung mundur dengan target khusus", "Prioritas revisi minor"], badge: "Terlaris", published: true, sort: 1 },
+          { id: "prod-jawa", name: "Jawa Klasik", template: "jawa", price: pricingNum(pr.jawa, 99000), oldPrice: 0, desc: CATALOG_THEMES[2].desc, features: ["Semua fitur Elegant", "Nuansa sogan cokelat-emas & motif batik kawung", "RSVP & buku tamu online", "Galeri foto mempelai", "Musik latar", "Amplop digital & peta lokasi"], badge: "", published: true, sort: 2 },
+          { id: "prod-noir", name: "Noir", template: "noir", price: pricingNum(pr.noir, 119000), oldPrice: 0, desc: CATALOG_THEMES[3].desc, features: ["Semua fitur Premium", "Tema gelap mewah hitam-emas", "Dress code untuk tamu", "Live streaming", "Hitung mundur dengan target khusus", "Prioritas revisi minor"], badge: "Baru", published: true, sort: 3 },
+          { id: "prod-floral", name: "Floral", template: "floral", price: pricingNum(pr.floral, 89000), oldPrice: 0, desc: CATALOG_THEMES[4].desc, features: ["Semua fitur Elegant", "Tema floral pastel romantis — blush, peach & sage", "Ornamen bunga & kelopak lembut", "Dress code untuk tamu", "RSVP & buku tamu online", "Musik latar & amplop digital"], badge: "Baru", published: true, sort: 4 },
+          { id: "prod-crayon", name: "Crayon", template: "crayon", price: pricingNum(pr.crayon, 79000), oldPrice: 0, desc: CATALOG_THEMES[5].desc, features: ["Semua fitur Elegant", "Tema cute coretan krayon warna-warni", "Doodle playful & garis bergelombang", "Dress code untuk tamu", "RSVP & buku tamu online", "Musik latar & amplop digital"], badge: "Baru", published: true, sort: 5 }
+        ];
+      }
+      var products = defaultProducts(DEFAULT_PRICING);
+      function fmtRupiah(n){
+        var v = Number(n);
+        if (isNaN(v) || v < 0) v = 0;
+        return "Rp" + Math.round(v).toLocaleString("id-ID");
+      }
+      function pricingNum(v, fallback){
+        var n = Number(v);
+        return (v === "" || v == null || isNaN(n) || n < 0) ? fallback : Math.round(n);
+      }
+      function productId(raw, idx){
+        var s = String((raw && raw.id) || "").trim();
+        if (s) return s;
+        return "prod-" + Date.now().toString(36) + "-" + idx + "-" + Math.random().toString(36).slice(2, 6);
+      }
+      function normalizeProduct(raw, idx){
+        raw = raw && typeof raw === "object" ? raw : {};
+        var tpl = THEME_TEMPLATES && THEME_TEMPLATES[raw.template] ? raw.template : "elegant";
+        var feats = [];
+        if (Array.isArray(raw.features)) feats = raw.features.map(function(x){ return String(x || "").trim(); }).filter(Boolean);
+        else if (typeof raw.features === "string") feats = raw.features.split(/\n|,/).map(function(x){ return x.trim(); }).filter(Boolean);
+        return {
+          id: productId(raw, idx),
+          name: String(raw.name || "").trim() || ("Produk " + (idx + 1)),
+          template: tpl,
+          price: pricingNum(raw.price, 0),
+          oldPrice: pricingNum(raw.oldPrice, 0),
+          desc: String(raw.desc || ""),
+          features: feats,
+          badge: String(raw.badge || "").trim(),
+          published: raw.published !== false,
+          sort: (raw.sort == null || isNaN(Number(raw.sort))) ? idx : Number(raw.sort)
+        };
+      }
+      function normalizeProducts(arr, pr){
+        if (!Array.isArray(arr) || !arr.length) return defaultProducts(pr || pricing);
+        var out = arr.map(function(p, i){ return normalizeProduct(p, i); });
+        out.sort(function(a, b){ return a.sort - b.sort; });
+        /* Produk bawaan Noir: bila katalog tersimpan belum punya produk
+           bertemplate "noir", tambahkan otomatis agar tema keempat tampil
+           di katalog/harga tanpa menghapus produk yang sudah ada. */
+        var hasNoir = out.some(function(p){ return p.template === "noir" || p.id === "prod-noir"; });
+        if (!hasNoir){
+          var noirDef = defaultProducts(pr || pricing).filter(function(p){ return p.template === "noir"; })[0];
+          if (noirDef){ noirDef.sort = out.length; out.push(noirDef); }
+        }
+        /* Produk bawaan Floral: bila katalog tersimpan belum punya produk
+           bertemplate "floral", tambahkan otomatis agar tema kelima tampil
+           di katalog/harga tanpa menghapus produk yang sudah ada. */
+        var hasFloral = out.some(function(p){ return p.template === "floral" || p.id === "prod-floral"; });
+        if (!hasFloral){
+          var floralDef = defaultProducts(pr || pricing).filter(function(p){ return p.template === "floral"; })[0];
+          if (floralDef){ floralDef.sort = out.length; out.push(floralDef); }
+        }
+        /* Produk bawaan Crayon: bila katalog tersimpan belum punya produk
+           bertemplate "crayon", tambahkan otomatis agar tema keenam tampil
+           di katalog/harga tanpa menghapus produk yang sudah ada. */
+        var hasCrayon = out.some(function(p){ return p.template === "crayon" || p.id === "prod-crayon"; });
+        if (!hasCrayon){
+          var crayonDef = defaultProducts(pr || pricing).filter(function(p){ return p.template === "crayon"; })[0];
+          if (crayonDef){ crayonDef.sort = out.length; out.push(crayonDef); }
+        }
+        out.forEach(function(p, i){ p.sort = i; });
+        return out;
+      }
+      function sortedProducts(onlyPublished){
+        var out = products.slice();
+        out.sort(function(a, b){ return a.sort - b.sort; });
+        if (onlyPublished) out = out.filter(function(p){ return p.published; });
+        return out;
+      }
+      function syncPricingFromProducts(){
+        var next = { elegant: pricing.elegant, premium: pricing.premium, jawa: pricing.jawa, noir: pricingNum(pricing.noir, 119000), floral: pricingNum(pricing.floral, 89000), crayon: pricingNum(pricing.crayon, 79000), note: pricing.note || "" };
+        sortedProducts(false).forEach(function(p){
+          if (p.template === "elegant" && next._e !== 1){ next.elegant = p.price; next._e = 1; }
+          if (p.template === "premium" && next._p !== 1){ next.premium = p.price; next._p = 1; }
+          if (p.template === "jawa" && next._j !== 1){ next.jawa = p.price; next._j = 1; }
+          if (p.template === "noir" && next._n !== 1){ next.noir = p.price; next._n = 1; }
+          if (p.template === "floral" && next._f !== 1){ next.floral = p.price; next._f = 1; }
+          if (p.template === "crayon" && next._c !== 1){ next.crayon = p.price; next._c = 1; }
+        });
+        delete next._e; delete next._p; delete next._j; delete next._n; delete next._f; delete next._c;
+        pricing = next;
+      }
+      function demoUrl(templateKey){
+        var b = normalizeBaseUrl(baseUrl).replace(/\/?$/, "/");
+        return b + "nina-febri?template=" + encodeURIComponent(templateKey || "elegant");
+      }
+      function waOrderUrl(p){
+        var wa = (SEED.brand && SEED.brand.whatsapp) || "6285600327769";
+        var msg = "Halo Pakseh Invitation, saya mau pesan undangan digital produk *" + p.name + "* (" + fmtRupiah(p.price) + "). Boleh info langkah selanjutnya?";
+        return "https://wa.me/" + String(wa).replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
+      }
+      function catalogPreviewHTML(key){
+        if (key === "premium") return '<div class="tpl-prev tpl-prev-premium"><div class="tpl-name">Nina &amp; Febri</div><div class="tpl-rule"></div><div class="tpl-sub">The Wedding</div></div>';
+        if (key === "jawa") return '<div class="tpl-prev tpl-prev-jawa"><div class="tpl-name">Nina &amp; Febri</div><div class="tpl-rule"></div><div class="tpl-sub">The Wedding</div><div class="tpl-batik"></div></div>';
+        if (key === "noir") return '<div class="tpl-prev tpl-prev-noir"><div class="tpl-name">Nina &amp; Febri</div><div class="tpl-rule"></div><div class="tpl-sub">The Wedding</div><div class="tpl-diamond"></div></div>';
+        if (key === "floral") return '<div class="tpl-prev tpl-prev-floral"><div class="tpl-name">Nina &amp; Febri</div><div class="tpl-sub">The Wedding</div><div class="tpl-petals"><span></span><span></span><span></span><span></span><span></span></div></div>';
+        if (key === "crayon") return '<div class="tpl-prev tpl-prev-crayon"><div class="tpl-name">Nina &amp; Febri</div><div class="tpl-squiggle"></div><div class="tpl-sub">The Wedding</div><div class="tpl-doodles"><span></span><span></span><span></span><span></span><span></span></div></div>';
+        return '<div class="tpl-prev tpl-prev-elegant"><div class="tpl-name">Nina &amp; Febri</div><div class="tpl-sub">The Wedding</div></div>';
+      }
+      function phoneMockHTML(key){
+        return '<div class="phone-wrap"><div class="phone-mock" role="img" aria-label="Mockup HP thumbnail tema ' + esc(key) + '">' + catalogPreviewHTML(key) + '</div></div>';
+      }
+      function markProductsDirty(){
+        var st = $("pricingStatus");
+        if (st){ st.dataset.dirty = "1"; st.textContent = "Ada perubahan produk belum disimpan — ketuk Simpan Produk ke Supabase."; }
+        var m = $("pricingMsg"); if (m) m.innerHTML = "";
+      }
+      function renderPricing(){
+        syncPricingFromProducts();
+        var grid = $("catalogGrid");
+        if (grid){
+          var pub = sortedProducts(true);
+          if (!pub.length){
+            grid.innerHTML = '<div class="empty-note" style="grid-column:1/-1">Belum ada produk yang diterbitkan. Aktifkan toggle Terbit pada produk di Menu Produk, lalu simpan.</div>';
+          } else {
+            grid.innerHTML = pub.map(function(p){
+              var hasOld = p.oldPrice > p.price && p.price >= 0;
+              var disc = hasOld && p.oldPrice > 0 ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+              var feats = (p.features || []).length ? '<ul class="feature-list">' + p.features.map(function(f){ return '<li>' + icon("check") + '<span>' + esc(f) + '</span></li>'; }).join("") + '</ul>' : "";
+              return '<article class="catalog-card">' +
+                (p.badge ? '<span class="catalog-badge">' + esc(p.badge) + '</span>' : "") +
+                phoneMockHTML(p.template) +
+                '<div class="catalog-body"><h3>' + esc(p.name) + '</h3>' +
+                (p.desc ? '<p class="catalog-desc">' + esc(p.desc) + '</p>' : '<p class="catalog-desc"></p>') +
+                feats +
+                '<div class="catalog-price"><small>Harga produk ini</small>' +
+                  (hasOld ? '<span class="catalog-old">' + esc(fmtRupiah(p.oldPrice)) + '</span>' + (disc ? '<span class="catalog-discount">-' + disc + '%</span>' : "") + '<br>' : "") +
+                  esc(fmtRupiah(p.price)) + '</div>' +
+                '<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.35rem"><a class="btn small primary" href="' + esc(demoUrl(p.template)) + '" target="_blank" rel="noopener">Lihat Demo</a><a class="btn small gold" href="' + esc(waOrderUrl(p)) + '" target="_blank" rel="noopener">Pesan via WhatsApp</a></div>' +
+                '<div style="font-size:.78rem;color:var(--muted);word-break:break-all">Demo: ' + esc(demoUrl(p.template)) + '</div>' +
+                '</div></article>';
+            }).join("");
+          }
+        }
+        var noteBox = $("pricingNoteDisplay");
+        if (noteBox) noteBox.innerHTML = pricing.note ? '<div class="pricing-note-box"><b>Promo:</b> ' + esc(pricing.note) + '</div>' : "";
+        var badge = $("pricingBadge");
+        if (badge) badge.textContent = pricingRow ? "Produk tersimpan di Supabase · sinkron semua perangkat" : "Produk bawaan — simpan untuk mengaktifkan sinkron Supabase";
+        var nI = $("pricingNote");
+        if (nI && document.activeElement !== nI) nI.value = pricing.note || "";
+        var eI = $("pricingElegant"), pI = $("pricingPremium"), jI = $("pricingJawa"), nI2 = $("pricingNoir"), fI = $("pricingFloral"), cI = $("pricingCrayon");
+        if (eI) eI.value = pricing.elegant;
+        if (pI) pI.value = pricing.premium;
+        if (jI) jI.value = pricing.jawa;
+        if (nI2) nI2.value = pricing.noir;
+        if (fI) fI.value = pricing.floral;
+        if (cI) cI.value = pricing.crayon;
+        var st = $("pricingStatus");
+        if (st && !st.dataset.dirty) st.textContent = products.length + " produk · " + sortedProducts(true).length + " terbit · Elegant " + fmtRupiah(pricing.elegant) + " · Premium " + fmtRupiah(pricing.premium) + " · Jawa " + fmtRupiah(pricing.jawa) + " · Noir " + fmtRupiah(pricing.noir) + " · Floral " + fmtRupiah(pricing.floral) + " · Crayon " + fmtRupiah(pricing.crayon);
+      }
+      function renderProductManager(){
+        var list = $("productList");
+        if (!list) return;
+        var ordered = sortedProducts(false);
+        products = ordered;
+        var empty = $("productEmpty");
+        if (empty) empty.classList.toggle("hidden", ordered.length > 0);
+        list.innerHTML = ordered.map(function(p, idx){
+          var tplOpts = TEMPLATE_OPTIONS.map(function(o){ return '<option value="' + o.v + '"' + (o.v === p.template ? " selected" : "") + ">" + esc(o.l) + "</option>"; }).join("");
+          return '<div class="prod-card' + (p.published ? "" : " is-hidden-prod") + '" data-prod-card="' + esc(p.id) + '">' +
+            '<div class="prod-head"><b>' + esc(p.name) + '</b><span class="prod-order">Urutan ' + (idx + 1) + ' · sort ' + p.sort + '</span><span class="badge ' + (p.published ? "on" : "off") + '">' + (p.published ? "Terbit di katalog" : "Disembunyikan") + '</span><span class="spacer"></span>' +
+            '<button class="icon-btn" type="button" data-prod-move="-1" data-prod-id="' + esc(p.id) + '" aria-label="Naikkan produk" ' + (idx === 0 ? "disabled" : "") + '>↑</button>' +
+            '<button class="icon-btn" type="button" data-prod-move="1" data-prod-id="' + esc(p.id) + '" aria-label="Turunkan produk" ' + (idx === ordered.length - 1 ? "disabled" : "") + '>↓</button>' +
+            '<button class="btn small danger" type="button" data-prod-delete="' + esc(p.id) + '">Hapus</button></div>' +
+            '<div class="cols2">' +
+              '<div class="field"><label class="flabel">Nama Produk</label><input data-prod-field="name" data-prod-id="' + esc(p.id) + '" value="' + esc(p.name) + '" placeholder="cth: Elegant" /></div>' +
+              '<div class="field"><label class="flabel">Template Demo</label><select data-prod-field="template" data-prod-id="' + esc(p.id) + '">' + tplOpts + '</select></div>' +
+              '<div class="field"><label class="flabel">Harga (Rp)</label><input data-prod-field="price" data-prod-id="' + esc(p.id) + '" type="number" inputmode="numeric" min="0" step="1000" value="' + p.price + '" placeholder="49000" /></div>' +
+              '<div class="field"><label class="flabel">Harga Coret / Sebelum Promo (Rp, 0 = tidak tampil)</label><input data-prod-field="oldPrice" data-prod-id="' + esc(p.id) + '" type="number" inputmode="numeric" min="0" step="1000" value="' + p.oldPrice + '" placeholder="0" /></div>' +
+              '<div class="field"><label class="flabel">Badge (opsional)</label><input data-prod-field="badge" data-prod-id="' + esc(p.id) + '" value="' + esc(p.badge) + '" placeholder="cth: Terlaris / Promo / Baru" /></div>' +
+              '<div class="field"><label class="flabel">Status</label><div class="prod-pub"><span class="switch"><input type="checkbox" data-prod-field="published" data-prod-id="' + esc(p.id) + '"' + (p.published ? " checked" : "") + ' /><span class="track"></span></span><span>' + (p.published ? "Terbit — tampil di halaman depan jualan" : "Sembunyi — tidak tampil di katalog") + '</span></div></div>' +
+            '</div>' +
+            '<div class="field"><label class="flabel">Deskripsi Produk</label><textarea data-prod-field="desc" data-prod-id="' + esc(p.id) + '" style="min-height:4.2rem" placeholder="Jelaskan tema / keunggulan produk ini…">' + esc(p.desc) + '</textarea></div>' +
+            '<div class="field"><label class="flabel">Fitur — satu fitur per baris</label><textarea class="prod-features" data-prod-field="features" data-prod-id="' + esc(p.id) + '" placeholder="RSVP & buku tamu online&#10;Galeri foto mempelai&#10;Musik latar">' + esc((p.features || []).join("\n")) + '</textarea></div>' +
+            '<p class="upload-note" style="margin:0">Pratinjau: ' + esc(fmtRupiah(p.price)) + (p.oldPrice > p.price ? ' · coret ' + esc(fmtRupiah(p.oldPrice)) : "") + ' · Demo template: ' + esc(p.template) + '</p>' +
+          '</div>';
+        }).join("");
+      }
+      function renderProductsAll(){ renderPricing(); renderProductManager(); }
+      function loadPricing(){
+        if (!sb) { renderProductsAll(); return; }
+        sb.from("invitations").select("*").eq("slug", SETTINGS_SLUG).limit(1).then(function(res){
+          if (res.error){
+            var st = $("pricingStatus");
+            if (st) st.textContent = "Gagal memuat produk tersimpan (" + res.error.message + ") — produk bawaan ditampilkan.";
+            renderProductsAll();
+            return;
+          }
+          var rows = res.data || [];
+          if (rows.length){
+            pricingRow = rows[0];
+            var d = (pricingRow.data && typeof pricingRow.data === "object") ? pricingRow.data : {};
+            var p = d.pricing || {};
+            pricing = {
+              elegant: pricingNum(p.elegant, DEFAULT_PRICING.elegant),
+              premium: pricingNum(p.premium, DEFAULT_PRICING.premium),
+              jawa: pricingNum(p.jawa, DEFAULT_PRICING.jawa),
+              noir: pricingNum(p.noir, DEFAULT_PRICING.noir),
+              floral: pricingNum(p.floral, DEFAULT_PRICING.floral),
+              crayon: pricingNum(p.crayon, DEFAULT_PRICING.crayon),
+              note: typeof p.note === "string" ? p.note : ""
+            };
+            products = normalizeProducts(d.products, pricing);
+            syncPricingFromProducts();
+          } else {
+            pricingRow = null;
+            pricing = { elegant: DEFAULT_PRICING.elegant, premium: DEFAULT_PRICING.premium, jawa: DEFAULT_PRICING.jawa, noir: DEFAULT_PRICING.noir, floral: DEFAULT_PRICING.floral, crayon: DEFAULT_PRICING.crayon, note: "" };
+            products = defaultProducts(pricing);
+          }
+          renderProductsAll();
+        });
+      }
+      function savePricing(){
+        var btn = $("pricingSaveBtn"), msg = $("pricingMsg"), st = $("pricingStatus");
+        function showErr(t){ if (msg) msg.innerHTML = '<div class="form-error" role="alert">' + esc(t) + '</div>'; }
+        if (msg) msg.innerHTML = "";
+        var ordered = sortedProducts(false);
+        for (var i = 0; i < ordered.length; i++){
+          var p = ordered[i];
+          if (!String(p.name || "").trim()){ showErr("Nama produk urutan " + (i + 1) + " wajib diisi."); return; }
+          if (isNaN(Number(p.price)) || Number(p.price) < 0){ showErr("Harga produk “" + p.name + "” harus angka 0 atau lebih."); return; }
+          if (isNaN(Number(p.oldPrice)) || Number(p.oldPrice) < 0){ showErr("Harga coret produk “" + p.name + "” harus angka 0 atau lebih."); return; }
+          p.price = Math.round(Number(p.price)); p.oldPrice = Math.round(Number(p.oldPrice)); p.sort = i;
+        }
+        products = ordered;
+        syncPricingFromProducts();
+        var noteVal = $("pricingNote") ? $("pricingNote").value.trim() : (pricing.note || "");
+        pricing.note = noteVal;
+        var nextPricing = { elegant: pricing.elegant, premium: pricing.premium, jawa: pricing.jawa, noir: pricingNum(pricing.noir, DEFAULT_PRICING.noir), floral: pricingNum(pricing.floral, DEFAULT_PRICING.floral), crayon: pricingNum(pricing.crayon, DEFAULT_PRICING.crayon), note: noteVal };
+        var cleanProducts = ordered.map(function(p, idx){
+          return { id: p.id, name: String(p.name).trim(), template: p.template, price: p.price, oldPrice: p.oldPrice, desc: String(p.desc || ""), features: (p.features || []).map(function(x){ return String(x).trim(); }).filter(Boolean), badge: String(p.badge || "").trim(), published: !!p.published, sort: idx };
+        });
+        if (btn){ btn.disabled = true; btn.textContent = "Menyimpan…"; }
+        if (st) st.textContent = "Menyimpan produk ke Supabase…";
+        var newData = {};
+        if (pricingRow && pricingRow.data && typeof pricingRow.data === "object") newData = JSON.parse(JSON.stringify(pricingRow.data));
+        newData.pricing = nextPricing;
+        newData.products = cleanProducts;
+        var nowIso = new Date().toISOString();
+        var op = pricingRow
+          ? sb.from("invitations").update({ data: newData, published: true, updated_at: nowIso }).eq("id", pricingRow.id).select().single()
+          : sb.from("invitations").insert({ slug: SETTINGS_SLUG, title: "Pengaturan Pakseh Invitation", data: newData, published: true }).select().single();
+        op.then(function(res){
+          if (btn){ btn.disabled = false; btn.textContent = "Simpan Produk ke Supabase"; }
+          if (res.error){ showErr("Gagal menyimpan produk: " + res.error.message); if (st) st.textContent = "Gagal menyimpan — coba lagi."; return; }
+          pricingRow = res.data;
+          products = normalizeProducts(cleanProducts, pricing);
+          if (msg) msg.innerHTML = '<div class="form-ok" role="status">Produk tersimpan ✓ — katalog halaman depan jualan sudah memakai data baru dan sinkron ke semua perangkat.</div>';
+          if (st){ delete st.dataset.dirty; }
+          renderProductsAll();
+          toast("Produk jualan tersimpan di Supabase.");
+        });
+      }
+      var saveProducts = savePricing;
 
       /* ================= Auth ================= */
       function showBoot(){ $("bootScreen").classList.remove("hidden"); $("loginView").classList.add("hidden"); $("appView").classList.add("hidden"); }
@@ -777,6 +1226,7 @@
           }
           showListView();
           loadInvitations();
+          loadPricing();
         } else {
           showLogin();
         }
@@ -799,7 +1249,7 @@
             $("listError").innerHTML = '<div class="form-error">Gagal memuat daftar undangan: ' + esc(res.error.message) + "</div>";
             return;
           }
-          invitations = res.data || [];
+          invitations = (res.data || []).filter(function(x){ return x.slug !== SETTINGS_SLUG; });
           sb.from("wishes").select("invitation_id, attendance").then(function(w){
             wishStats = {};
             (w.data || []).forEach(function(x){
@@ -839,7 +1289,7 @@
               '<div style="min-width:0">' +
                 '<h3 class="inv-title">' + esc(inv.title) + "</h3>" +
                 '<span class="inv-slug">/' + esc(inv.slug) + "</span>" +
-                '<div class="inv-meta">Dibuat ' + fmtDate(inv.created_at) + "<br>Kadaluarsa " + fmtDate(inv.expires_at) + "</div>" +
+                '<div class="inv-meta">Dibuat ' + fmtDate(inv.created_at) + "<br>Kadaluarsa " + fmtDate(inv.expires_at) + "<br>Template: " + esc(themeTemplateLabel(inv.data)) + "</div>" +
               "</div>" +
             "</div>" +
             '<div class="stats">' +
@@ -883,6 +1333,89 @@
           renderList();
         });
       });
+
+      var pricingSaveBtnEl = $("pricingSaveBtn");
+      if (pricingSaveBtnEl) pricingSaveBtnEl.addEventListener("click", savePricing);
+      ["pricingNote"].forEach(function(id){
+        var inp = $(id);
+        if (inp) inp.addEventListener("input", function(){
+          pricing.note = inp.value;
+          markProductsDirty();
+          renderPricing();
+          /* kembalikan fokus & nilai karena renderPricing tidak menyentuh textarea saat aktif */
+          var again = $(id); if (again && document.activeElement !== again){ /* fokus tetap di textarea asli */ }
+        });
+      });
+      var addProductBtnEl = $("addProductBtn");
+      if (addProductBtnEl) addProductBtnEl.addEventListener("click", function(){
+        var nid = "prod-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6);
+        var maxSort = products.reduce(function(m, p){ return Math.max(m, Number(p.sort) || 0); }, -1);
+        products.push({ id: nid, name: "Produk Baru", template: "elegant", price: 0, oldPrice: 0, desc: "", features: [], badge: "", published: false, sort: maxSort + 1 });
+        markProductsDirty();
+        renderProductsAll();
+        var card = document.querySelector('[data-prod-card="' + nid + '"]');
+        if (card){ card.scrollIntoView({ behavior: "smooth", block: "center" }); var nm = card.querySelector('[data-prod-field="name"]'); if (nm){ nm.focus(); nm.select(); } }
+        toast("Produk baru ditambahkan sebagai Sembunyi — isi datanya, aktifkan Terbit, lalu simpan.");
+      });
+      var productListEl = $("productList");
+      if (productListEl){
+        function updateProductField(el){
+          var id = el.getAttribute("data-prod-id"), field = el.getAttribute("data-prod-field");
+          if (!id || !field) return;
+          var prod = products.find(function(x){ return x.id === id; });
+          if (!prod) return;
+          if (field === "published") prod.published = !!el.checked;
+          else if (field === "price" || field === "oldPrice") prod[field] = el.value === "" ? 0 : pricingNum(el.value, 0);
+          else if (field === "features") prod.features = String(el.value || "").split("\n").map(function(x){ return x.trim(); }).filter(Boolean);
+          else prod[field] = el.value;
+          markProductsDirty();
+          renderPricing();
+          if (field === "published" || field === "template"){
+            renderProductManager();
+          } else if (field === "name"){
+            var card = document.querySelector('[data-prod-card="' + id + '"] .prod-head b');
+            if (card) card.textContent = prod.name || "Produk";
+          }
+        }
+        productListEl.addEventListener("input", function(e){ if (e.target.matches("[data-prod-field]")) updateProductField(e.target); });
+        productListEl.addEventListener("change", function(e){ if (e.target.matches("[data-prod-field]")) updateProductField(e.target); });
+        productListEl.addEventListener("click", function(e){
+          var moveBtn = e.target.closest("[data-prod-move]");
+          if (moveBtn && !moveBtn.disabled){
+            var mid = moveBtn.getAttribute("data-prod-id"), dir = parseInt(moveBtn.getAttribute("data-prod-move"), 10);
+            var ordered = sortedProducts(false);
+            var ix = ordered.findIndex(function(x){ return x.id === mid; });
+            var jx = ix + dir;
+            if (ix >= 0 && jx >= 0 && jx < ordered.length){
+              var tmp = ordered[ix].sort; ordered[ix].sort = ordered[jx].sort; ordered[jx].sort = tmp;
+              products = ordered;
+              markProductsDirty();
+              renderProductsAll();
+              toast("Urutan produk diubah — jangan lupa simpan.");
+            }
+            return;
+          }
+          var delBtn = e.target.closest("[data-prod-delete]");
+          if (delBtn){
+            var did = delBtn.getAttribute("data-prod-delete");
+            var prod2 = products.find(function(x){ return x.id === did; });
+            if (!prod2) return;
+            if (typeof openModal === "function"){
+              openModal("<h2>Hapus Produk?</h2><p class=\"hint\">Produk <b>" + esc(prod2.name) + "</b> akan dihapus dari daftar. Perubahan baru tersimpan ke Supabase setelah menekan <b>Simpan Produk ke Supabase</b>.</p><div class=\"modal-actions\"><button class=\"btn danger\" id=\"prodDelYes\" type=\"button\">Ya, Hapus Produk</button><button class=\"btn\" data-close type=\"button\">Batal</button></div>");
+              var yes = $("prodDelYes");
+              if (yes) yes.addEventListener("click", function(){
+                products = products.filter(function(x){ return x.id !== did; });
+                products.sort(function(a, b){ return a.sort - b.sort; }).forEach(function(p, i){ p.sort = i; });
+                closeModal(); markProductsDirty(); renderProductsAll(); toast("Produk dihapus dari daftar — tekan Simpan untuk menyimpan ke Supabase.");
+              });
+            } else {
+              products = products.filter(function(x){ return x.id !== did; });
+              markProductsDirty(); renderProductsAll();
+            }
+          }
+        });
+      }
+      renderProductsAll();
 
       $("newInvBtn").addEventListener("click", function(){
         openModal(
@@ -1023,7 +1556,7 @@
         if (key === "rsvp"){ var st = wishStats[current.id]; return st ? st.total + " ucapan" : ""; }
         if (key === "audio") return draft.audio && draft.audio.url ? (draft.audio.name || "Musik terpasang") : "Belum ada musik";
         if (key === "dresscode") return draft.dressCode && draft.dressCode.enabled ? ((draft.dressCode.colors || []).length + " warna") : "Nonaktif";
-        if (key === "tema") return themePreset().label.replace(" (Bawaan)", "");
+        if (key === "tema") return themeTemplateLabel(draft) + " · " + themePreset().label.replace(" (Bawaan)", "");
         return "";
       }
       function renderMenu(){
@@ -1551,6 +2084,26 @@
         }).join("");
         return '<div class="field"><label class="flabel">' + label + '</label><div class="font-opts">' + opts + "</div></div>";
       }
+      function templatePickHTML(){
+        var cur = themeTemplateKey(draft);
+        var prev = {
+          elegant: '<div class="tpl-prev tpl-prev-elegant"><div class="tpl-name">' + esc(coupleNames()) + '</div><div class="tpl-sub">The Wedding</div></div>',
+          premium: '<div class="tpl-prev tpl-prev-premium"><div class="tpl-name">' + esc(coupleNames()) + '</div><div class="tpl-rule"></div><div class="tpl-sub">The Wedding</div></div>',
+          jawa: '<div class="tpl-prev tpl-prev-jawa"><div class="tpl-name">' + esc(coupleNames()) + '</div><div class="tpl-rule"></div><div class="tpl-sub">The Wedding</div><div class="tpl-batik"></div></div>',
+          noir: '<div class="tpl-prev tpl-prev-noir"><div class="tpl-name">' + esc(coupleNames()) + '</div><div class="tpl-rule"></div><div class="tpl-sub">The Wedding</div><div class="tpl-diamond"></div></div>',
+          floral: '<div class="tpl-prev tpl-prev-floral"><div class="tpl-name">' + esc(coupleNames()) + '</div><div class="tpl-sub">The Wedding</div><div class="tpl-petals"><span></span><span></span><span></span><span></span><span></span></div></div>',
+          crayon: '<div class="tpl-prev tpl-prev-crayon"><div class="tpl-name">' + esc(coupleNames()) + '</div><div class="tpl-squiggle"></div><div class="tpl-sub">The Wedding</div><div class="tpl-doodles"><span></span><span></span><span></span><span></span><span></span></div></div>'
+        };
+        var opts = Object.keys(THEME_TEMPLATES).map(function(k){
+          var tp = THEME_TEMPLATES[k];
+          return '<button type="button" class="tpl-opt' + (k === cur ? " sel" : "") + '" data-template-pick="' + k + '">' +
+            prev[k] +
+            '<span class="preset-top"><span class="preset-name">' + esc(tp.label) + '</span><span class="fcheck">' + icon("check") + "</span></span>" +
+            '<span class="tpl-desc">' + esc(tp.desc) + "</span></button>";
+        }).join("");
+        return '<div class="field"><label class="flabel">Template Undangan</label><div class="tpl-opts">' + opts + '</div>' +
+          '<p class="upload-note">Template menentukan gaya tampilan keseluruhan undangan. Data mempelai, acara, foto, dan musik tetap sama untuk semua template — cukup pilih satu, lalu tekan Simpan Perubahan.</p></div>';
+      }
       function presetPickHTML(){
         var cur = (draft.theme && draft.theme.colorPreset) || "greige";
         var opts = Object.keys(THEME_PRESETS).map(function(k){
@@ -1735,7 +2288,8 @@
           loadWishes();
         },
         "tema": function(p){
-          p.innerHTML = secHead("Tema Undangan", "Warna tema, font, transparansi lapisan, dan gaya cover. Pilih warna tema dulu — nuansa seluruh undangan berubah mengikuti paletnya, dan pratinjau langsung di bawah langsung berubah sebelum disimpan.") +
+          p.innerHTML = secHead("Tema Undangan", "Pilih template dulu — Elegant (tema sekarang), Premium (terang, bersih, minimalis), Jawa Klasik (adat Jawa, sogan cokelat-emas motif batik), Noir (gelap mewah hitam-emas), Floral (pastel romantis blush, peach & sage dengan ornamen bunga), atau Crayon (cute coretan krayon warna-warni, doodle playful). Lalu warna tema, font, transparansi lapisan, dan gaya cover. Pratinjau langsung di bawah berubah sebelum disimpan.") +
+            templatePickHTML() +
             presetPickHTML() +
             '<div class="theme-preview" id="tpBox"><div class="tp-cap" id="tpCap">Pratinjau Langsung</div>' +
               '<div class="tp-script" id="tpScript"></div>' +
@@ -2063,6 +2617,15 @@
           markDirty();
           updateCountdownPreview();
           toast("Countdown dikembalikan ke otomatis — tekan Simpan Perubahan.");
+          return;
+        }
+        var tplPick = e.target.closest("[data-template-pick]");
+        if (tplPick){
+          if (!draft.theme) draft.theme = {};
+          draft.theme.template = tplPick.getAttribute("data-template-pick");
+          markDirty();
+          panel.querySelectorAll("[data-template-pick]").forEach(function(b){ b.classList.toggle("sel", b === tplPick); });
+          renderMenu();
           return;
         }
         var ppick = e.target.closest("[data-preset-pick]");

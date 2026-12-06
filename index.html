@@ -366,6 +366,46 @@
       .chat-tokens{font-size:.82rem;color:var(--muted);line-height:1.6;margin:.4rem 0 0}
       .chat-tokens code{font-size:.78rem;background:var(--surface2);border:1px solid var(--line2);border-radius:6px;padding:.05rem .35rem;white-space:nowrap}
 
+      /* ---------- Dashboard Khusus (berkelompok) ---------- */
+      .dash-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+      .dash-head h1{font-size:2.1rem;margin:0;font-weight:600;line-height:1.05}
+      .dash-head p{margin:.25rem 0 0;color:var(--muted);max-width:56ch}
+      .dash-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-bottom:1rem}
+      @media(min-width:760px){.dash-summary{grid-template-columns:repeat(4,1fr)}}
+      .dash-stat{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:.95rem 1rem}
+      .dash-stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:2rem;line-height:1;font-weight:700}
+      .dash-stat span{display:block;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.35rem;font-weight:600}
+      .dash-stat small{display:block;color:var(--muted);font-size:.82rem;margin-top:.25rem;line-height:1.4}
+      .dash-stat.accent{background:var(--brown);border-color:var(--brown);color:#f7f2ea}
+      .dash-stat.accent span,.dash-stat.accent small{color:#ddd2c2}
+      .dash-nav{position:sticky;top:57px;z-index:35;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);padding:.55rem 0;margin:0 0 1.1rem;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+      .dash-nav-in{display:flex;gap:.45rem;flex-wrap:wrap}
+      .dash-tab{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.55rem .85rem;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;min-height:2.6rem;white-space:nowrap}
+      .dash-tab:hover{border-color:var(--taupe)}
+      .dash-tab.active{background:var(--brown);border-color:var(--brown);color:#f7f2ea}
+      .dash-tab .cnt{font-size:.72rem;font-weight:700;background:var(--surface2);color:var(--brown);border-radius:999px;padding:.1rem .5rem}
+      .dash-tab.active .cnt{background:rgba(255,255,255,.18);color:#fff}
+      @media(max-width:560px){.dash-nav{top:96px}.dash-tab{flex:1 1 46%;font-size:.86rem;padding:.5rem .5rem}}
+      .dash-menu{display:grid;grid-template-columns:1fr;gap:.8rem}
+      @media(min-width:640px){.dash-menu{grid-template-columns:1fr 1fr}}
+      @media(min-width:960px){.dash-menu{grid-template-columns:repeat(3,1fr)}}
+      .dash-card{text-align:left;background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1.1rem 1.05rem;cursor:pointer;font:inherit;color:var(--ink);width:100%;display:flex;gap:.9rem;align-items:flex-start;min-height:7.4rem}
+      .dash-card:hover{border-color:var(--taupe)}
+      .dash-card .ic{width:48px;height:48px;flex:none;border-radius:12px;background:var(--brown);color:#f4efe6;display:flex;align-items:center;justify-content:center}
+      .dash-card .ic svg{width:24px;height:24px}
+      .dash-card.gold .ic{background:var(--gold)}
+      .dash-card h3{font-size:1.35rem;margin:0 0 .2rem;font-weight:700;line-height:1.1}
+      .dash-card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
+      .dash-card .meta{display:inline-block;margin-top:.5rem;font-size:.78rem;font-weight:600;color:var(--brown);background:var(--surface2);border:1px solid var(--line2);border-radius:999px;padding:.15rem .6rem}
+      .dash-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:0 0 1rem}
+      .dash-section-head h2{font-size:1.8rem;margin:0;font-weight:600;line-height:1.1}
+      .dash-section-head p{margin:.2rem 0 0;color:var(--muted)}
+      .brand-preview{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;background:var(--surface2);border:1px dashed var(--line);border-radius:12px;padding:1rem;margin-bottom:1.1rem}
+      .brand-preview img{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--surface);border:1px solid var(--line2)}
+      .brand-preview .bp-name{font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-weight:700;line-height:1}
+      .brand-inv-row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;border:1px solid var(--line2);border-radius:12px;padding:.75rem .9rem;margin-bottom:.6rem;background:var(--surface)}
+      .brand-inv-row b{font-family:"Cormorant Garamond",serif;font-size:1.15rem}
+
       /* ---------- Editor crop ---------- */
       .crop-stage{position:relative;width:100%;max-width:430px;margin:0 auto;overflow:hidden;border-radius:12px;background:#241e18;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
       .crop-stage:active{cursor:grabbing}
@@ -421,16 +461,77 @@
         </div>
       </header>
 
-      <!-- List view -->
+      <!-- List view — Dashboard Khusus -->
       <main class="wrap" id="listView">
-        <div class="page-head">
+        <div class="dash-head">
           <div>
-            <h1>Daftar Undangan</h1>
-            <p>Pilih undangan untuk diedit — perubahan langsung tersinkron ke halaman undangan.</p>
+            <h1>Dashboard Admin</h1>
+            <p>Semua pengelolaan Pakseh Invitation dalam satu tempat — pilih kelompok menu di bawah, tidak perlu scroll panjang lagi.</p>
           </div>
-          <button class="btn primary" id="newInvBtn" type="button">+ Undangan Baru</button>
+          <button class="btn primary" id="dashNewInvBtn" type="button">+ Tambah Undangan</button>
         </div>
+
+        <section class="dash-summary" id="dashSummary" aria-label="Ringkasan">
+          <div class="dash-stat accent"><b id="dashTotalInv">—</b><span>Total Undangan</span><small id="dashTotalInvSub">Memuat…</small></div>
+          <div class="dash-stat"><b id="dashTotalViews">—</b><span>Pengunjung</span><small>Total kunjungan semua undangan</small></div>
+          <div class="dash-stat"><b id="dashTotalWishes">—</b><span>Ucapan</span><small>Total ucapan &amp; doa tamu masuk</small></div>
+          <div class="dash-stat"><b id="dashTotalRsvp">—</b><span>RSVP Hadir</span><small id="dashTotalRsvpSub">Konfirmasi hadir dari tamu</small></div>
+        </section>
+
+        <nav class="dash-nav" aria-label="Menu dashboard">
+          <div class="dash-nav-in" id="dashNav">
+            <button class="dash-tab active" type="button" data-dash-tab="ringkasan">Ringkasan</button>
+            <button class="dash-tab" type="button" data-dash-tab="undangan">Undangan <span class="cnt" id="dashCntInv">0</span></button>
+            <button class="dash-tab" type="button" data-dash-tab="template">Template Chat <span class="cnt" id="dashCntChat">0</span></button>
+            <button class="dash-tab" type="button" data-dash-tab="harga">Harga &amp; Produk <span class="cnt" id="dashCntProd">0</span></button>
+            <button class="dash-tab" type="button" data-dash-tab="brand">Brand</button>
+          </div>
+        </nav>
+
         <div id="listError"></div>
+
+        <!-- Panel: Ringkasan / Menu Utama -->
+        <section data-dash-panel="ringkasan" aria-label="Menu utama dashboard">
+          <div class="dash-menu">
+            <button class="dash-card" type="button" data-dash-go="undangan">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></span>
+              <span><h3>Edit Detail Undangan</h3><p>Daftar semua undangan pelanggan. Buka editor untuk mengubah mempelai, acara, foto, tema, musik, dan lainnya.</p><span class="meta" id="dashCardInvMeta">Memuat undangan…</span></span>
+            </button>
+            <button class="dash-card gold" type="button" id="dashCardNewInv">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+              <span><h3>Tambah Undangan</h3><p>Buat undangan baru untuk pembeli baru — judul &amp; slug, lalu isi detailnya di editor.</p><span class="meta">+ Undangan Baru</span></span>
+            </button>
+            <button class="dash-card" type="button" data-dash-go="template">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 10.5h8M8 13.5h5"/></svg></span>
+              <span><h3>Template Chat</h3><p>Formulir data awal, undangan jadi, revisi, pembayaran &amp; pengingat — siap salin atau kirim via WhatsApp ke pembeli.</p><span class="meta" id="dashCardChatMeta">Memuat template…</span></span>
+            </button>
+            <button class="dash-card" type="button" data-dash-go="harga">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6.5c-.7-1.2-2.6-2-5-2-3 0-5 1.3-5 3.2 0 4.6 10 2.4 10 6.6 0 1.9-2 3.2-5 3.2-2.4 0-4.3-.8-5-2"/></svg></span>
+              <span><h3>Atur Harga &amp; Produk</h3><p>Katalog tema, harga, harga coret, fitur, badge, dan urutan produk di website jualan.</p><span class="meta" id="dashCardProdMeta">Memuat produk…</span></span>
+            </button>
+            <button class="dash-card" type="button" data-dash-go="brand">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 16.5v-9h3.2a2.7 2.7 0 0 1 0 5.4H9"/></svg></span>
+              <span><h3>Pengaturan Brand</h3><p>Nama brand, WhatsApp, website &amp; media sosial bawaan — plus jalan pintas edit brand per undangan.</p><span class="meta" id="dashCardBrandMeta">Pakseh Invitation</span></span>
+            </button>
+            <button class="dash-card" type="button" data-dash-go="undangan">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <span><h3>Pengunjung, Ucapan &amp; RSVP</h3><p>Angka ringkasan di atas terisi otomatis dari semua undangan. Detail ucapan &amp; RSVP tiap undangan ada di editor → RSVP, Doa &amp; Ucapan.</p><span class="meta" id="dashCardStatsMeta">Lihat daftar undangan →</span></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Panel: Undangan -->
+        <section data-dash-panel="undangan" class="hidden" aria-label="Daftar undangan">
+          <div class="dash-section-head">
+            <div><h2>Edit Detail Undangan</h2><p>Pilih undangan untuk diedit — perubahan langsung tersinkron ke halaman undangan.</p></div>
+            <button class="btn primary" id="newInvBtn" type="button">+ Undangan Baru</button>
+          </div>
+          <div class="inv-grid" id="invGrid"></div>
+          <div id="listEmpty" class="empty-note hidden">Belum ada undangan. Buat undangan pertama dengan tombol “Undangan Baru”.</div>
+        </section>
+
+        <!-- Panel: Harga & Produk -->
+        <section data-dash-panel="harga" class="hidden" aria-label="Harga dan produk">
         <section class="panel pricing-panel" id="pricingPanel" aria-label="Produk jualan dan katalog tema">
           <div class="pricing-head">
             <div style="min-width:0;flex:1">
@@ -468,6 +569,10 @@
             <div class="sync-box"><b>Sinkron Supabase:</b> produk disimpan sebagai <code>data.products[]</code> di baris <code>pakseh-settings</code> (tabel invitations) dengan format <code>{id, name, template, price, oldPrice, desc, features[], badge, published, sort}</code>. Harga lama <code>data.pricing</code> ikut diperbarui dari produk bertemplate Elegant/Premium/Jawa/Noir/Floral/Crayon agar halaman lama tetap cocok. Baris pengaturan ini tidak tampil sebagai undangan pelanggan.</div>
           </div>
         </section>
+        </section>
+
+        <!-- Panel: Template Chat -->
+        <section data-dash-panel="template" class="hidden" aria-label="Template chat pembeli">
         <section class="panel chat-panel" id="chatPanel" aria-label="Template chat pembeli">
           <div class="pricing-head">
             <div style="min-width:0;flex:1">
@@ -490,13 +595,46 @@
           </div>
           <div class="sync-box"><b>Cara pakai:</b> isi nama &amp; nomor WA pembeli di atas, pilih template, ketuk <b>Kirim via WA</b> (teks otomatis terisi &amp; terbuka di WhatsApp pembeli) atau <b>Salin Teks</b> lalu tempel manual. Edit teksnya langsung di kotak tiap template bila perlu — perubahan belum tersimpan sampai menekan <b>Simpan Template ke Supabase</b>.</div>
         </section>
-        <div class="inv-grid" id="invGrid"></div>
-        <div id="listEmpty" class="empty-note hidden">Belum ada undangan. Buat undangan pertama dengan tombol “Undangan Baru”.</div>
+        </section>
+
+        <!-- Panel: Brand -->
+        <section data-dash-panel="brand" class="hidden" aria-label="Pengaturan brand">
+          <div class="dash-section-head">
+            <div><h2>Pengaturan Brand</h2><p>Brand bawaan untuk template chat &amp; undangan baru. Brand per undangan yang sudah ada tetap diubah dari editor masing-masing.</p></div>
+            <span class="badge on" id="brandBadge">Memuat brand…</span>
+          </div>
+          <div class="panel">
+            <div class="brand-preview">
+              <img id="brandLogoPreview" alt="Logo brand" class="hidden" />
+              <div id="brandLogoFallback" class="brand-mark" style="width:72px;height:72px;font-size:2rem">P</div>
+              <div style="min-width:0;flex:1"><div class="bp-name" id="brandPreviewName">Pakseh Invitation</div><div style="color:var(--muted);font-size:.9rem" id="brandPreviewMeta">—</div></div>
+            </div>
+            <div class="cols2">
+              <div class="field"><label class="flabel" for="brandName">Nama Brand</label><input id="brandName" placeholder="Pakseh Invitation" /></div>
+              <div class="field"><label class="flabel" for="brandWhatsapp">WhatsApp Admin (format 628…)</label><input id="brandWhatsapp" inputmode="tel" placeholder="6285156028912" /></div>
+              <div class="field"><label class="flabel" for="brandWebsite">Website</label><input id="brandWebsite" placeholder="https://pakseh.my.id" /></div>
+              <div class="field"><label class="flabel" for="brandLogo">URL Logo (opsional)</label><input id="brandLogo" placeholder="https://…/logo.png" /></div>
+              <div class="field"><label class="flabel" for="brandInstagram">Instagram</label><input id="brandInstagram" placeholder="@pakseh atau link" /></div>
+              <div class="field"><label class="flabel" for="brandFacebook">Facebook</label><input id="brandFacebook" placeholder="Nama halaman atau link" /></div>
+              <div class="field"><label class="flabel" for="brandTiktok">TikTok</label><input id="brandTiktok" placeholder="https://www.tiktok.com/@…" /></div>
+            </div>
+            <div id="brandMsg"></div>
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+              <button class="btn primary" id="brandSaveBtn" type="button">Simpan Brand ke Supabase</button>
+              <span class="save-status" id="brandStatus">Brand bawaan dari data awal.</span>
+            </div>
+            <div class="sync-box"><b>Tersimpan di:</b> baris <code>pakseh-settings → data.brand</code> — baris yang sama dengan produk &amp; template chat, jadi tidak saling menimpa. Nama brand &amp; website di sini dipakai kode <code>{{nama_brand}}</code> / <code>{{website}}</code> bila undangan yang dibuka belum punya brand sendiri.</div>
+            <hr class="sep" />
+            <h3 class="person-title">Brand per Undangan</h3>
+            <p class="hint">Footer tiap undangan memakai brand di dalam datanya sendiri (Editor → Custom Brand: logo, nama, WA, sosmed). Gunakan tombol ini untuk langsung membuka editor brand undangan tersebut.</p>
+            <div id="brandInvList"></div>
+          </div>
+        </section>
       </main>
 
       <!-- Editor view -->
       <main class="wrap hidden" id="editorView">
-        <button class="btn ghost small" id="backToList" type="button" style="padding-left:0">← Kembali ke Daftar</button>
+        <button class="btn ghost small" id="backToList" type="button" style="padding-left:0">← Kembali ke Dashboard</button>
         <div class="editor-head">
           <h1 id="edTitle">—</h1>
           <div class="inv-meta" id="edMeta"></div>
@@ -586,7 +724,7 @@
       }
 
       /* ================= Data bawaan (seed) ================= */
-      var SEED = {"audio":{"name":"","url":""},"brand":{"facebook":"","instagram":"","logo":"","name":"Pakseh Invitation","tiktok":"https://www.tiktok.com/@pakseh_10","website":"https://pakseh.my.id","whatsapp":"6285600327769"},"bride":{"address":"Dukuh Tempel RT 004/010 Trenten, Candimulyo, Magelang","father":"Bapak Aslam","instagram":"niinarw_","mother":"Ibu Marni","name":"Nia Rinawati","nick":"Nina","photo":"","photoPos":"center 6%"},"dressCode":{"colors":["#f4f2ef","#b7a68d","#5f574e","#ffffff"],"enabled":true,"note":"Mohon tidak mengenakan warna putih polos untuk busana wanita agar tidak menyerupai mempelai.","text":"Agar selaras dengan tema acara kami, Bapak/Ibu/Saudara/i disarankan mengenakan pakaian dengan nuansa warna berikut:","title":"Dress Code"},"events":[{"address":"Dukuh Tempel RT 004/010 Trenten, Candimulyo, Magelang","date":"28 November 2027","day":"Minggu","maps":"","name":"Akad Nikah","place":"Rumah Mempelai Wanita","time":"07.00 WIB – Selesai"},{"address":"Dukuh Tempel RT 004/010 Trenten, Candimulyo, Magelang","date":"28 November 2027","day":"Minggu","maps":"","name":"Resepsi","place":"Rumah Mempelai Wanita","time":"09.00 WIB – Selesai"},{"address":"Karen RT 004/003 Surojoyo, Candimulyo, Magelang","date":"28 November 2027","day":"Minggu","maps":"","name":"Ngunduh Mantu","place":"Rumah Mempelai Pria","time":"13.00 WIB – Selesai"}],"gifts":[{"holder":"Nia Rinawati","kind":"DEBIT","number":"1234567890","type":"BCA"},{"holder":"M Febri Bayu Setiawan","kind":"E-WALLET","number":"081234567890","type":"DANA"}],"greeting":{"closingText":"Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai. Atas kehadiran serta doa restunya, kami mengucapkan terima kasih.","openingText":"Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:","openingTitle":"Assalamu’alaikum Warahmatullahi Wabarakatuh","template":"islami-formal"},"groom":{"address":"Karen RT 004/003 Surojoyo, Candimulyo, Magelang","father":"Bapak Trubus","instagram":"febriistwn_","mother":"Ibu Sri Sumiati","name":"M Febri Bayu Setiawan","nick":"Febri","photo":"","photoPos":"center 6%"},"hosts":"","info":{"brideNick":"Nina","countdownAt":"","date":"2027-11-28","dateText":"28 November 2027","dayName":"Minggu","groomNick":"Febri"},"live":{"enabled":false,"text":"","url":""},"meta":{"description":"Undangan pernikahan Nina & Febri, Minggu 28 November 2027","image":"","title":"The Wedding of Nina & Febri"},"photos":{"closing":"","countdown":"","cover":"","fixedBg":"","gallery":[],"hero":[]},"story":[{"photo":"","text":"Tidak ada yang kebetulan dalam hidup. Awalnya kami hanya dua orang asing yang dipertemukan pada sebuah kesempatan sederhana. Sapaan singkat itu ternyata menjadi awal dari cerita panjang yang tak pernah kami bayangkan.","title":"Awal Pertemuan","year":""},{"photo":"","text":"Seiring berjalannya waktu, kami mulai mengenal satu sama lain lebih dalam. Obrolan kecil berubah menjadi tawa panjang, dan pertemuan singkat berubah menjadi kebersamaan yang selalu kami nantikan.","title":"Perjalanan Bersama","year":""},{"photo":"","text":"Dan kini, tibalah kami pada babak baru kehidupan. Dengan penuh syukur kami mengundang keluarga dan sahabat untuk menjadi saksi bersatunya dua hati dalam ikatan suci pernikahan, sebagaimana yang telah dikatakan oleh Sayyidina Ali bin Abi Thalib: “Apa yang menjadi takdirmu akan menemukan jalannya untuk menemukanmu.”","title":"Hari Bahagia","year":"28 November 2027"}],"theme":{"cardAlpha":0.72,"colorPreset":"greige","coverStyle":"kiri-bawah","dateSize":13,"fontSans":"Jost","fontScript":"Great Vibes","fontSerif":"Cormorant Garamond","glassAlpha":0.16,"glassBlur":12,"template":"elegant","veil":0.82}};
+      var SEED = {"audio":{"name":"","url":""},"brand":{"facebook":"","instagram":"","logo":"","name":"Pakseh Invitation","tiktok":"https://www.tiktok.com/@pakseh_10","website":"https://pakseh.my.id","whatsapp":"6285156028912"},"bride":{"address":"","father":"Bapak Contoh","instagram":"","mother":"Ibu Contoh","name":"Contoh Mempelai Wanita","nick":"Wanita","photo":"","photoPos":"center 6%"},"dressCode":{"colors":["#f4f2ef","#b7a68d","#5f574e","#ffffff"],"enabled":true,"note":"Mohon tidak mengenakan warna putih polos untuk busana wanita agar tidak menyerupai mempelai.","text":"Agar selaras dengan tema acara kami, Bapak/Ibu/Saudara/i disarankan mengenakan pakaian dengan nuansa warna berikut:","title":"Dress Code"},"events":[{"address":"","date":"","day":"","maps":"","name":"Akad Nikah","place":"Rumah Mempelai Wanita","time":""},{"address":"","date":"","day":"","maps":"","name":"Resepsi","place":"Rumah Mempelai Wanita","time":""}],"gifts":[{"holder":"Contoh Pemilik Rekening","kind":"DEBIT","number":"0000000000","type":"BCA"},{"holder":"Contoh Pemilik E-Wallet","kind":"E-WALLET","number":"080000000000","type":"DANA"}],"greeting":{"closingText":"Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai. Atas kehadiran serta doa restunya, kami mengucapkan terima kasih.","openingText":"Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:","openingTitle":"Assalamu’alaikum Warahmatullahi Wabarakatuh","template":"islami-formal"},"groom":{"address":"","father":"Bapak Contoh","instagram":"","mother":"Ibu Contoh","name":"Contoh Mempelai Pria","nick":"Pria","photo":"","photoPos":"center 6%"},"hosts":"","info":{"brideNick":"Wanita","countdownAt":"","date":"","dateText":"","dayName":"","groomNick":"Pria"},"live":{"enabled":false,"text":"","url":""},"meta":{"description":"Undangan pernikahan contoh","image":"","title":"The Wedding of Wanita & Pria"},"photos":{"closing":"","countdown":"","cover":"","fixedBg":"","gallery":[],"hero":[]},"story":[{"photo":"","text":"Tidak ada yang kebetulan dalam hidup. Awalnya kami hanya dua orang asing yang dipertemukan pada sebuah kesempatan sederhana. Sapaan singkat itu ternyata menjadi awal dari cerita panjang yang tak pernah kami bayangkan.","title":"Awal Pertemuan","year":""},{"photo":"","text":"Seiring berjalannya waktu, kami mulai mengenal satu sama lain lebih dalam. Obrolan kecil berubah menjadi tawa panjang, dan pertemuan singkat berubah menjadi kebersamaan yang selalu kami nantikan.","title":"Perjalanan Bersama","year":""},{"photo":"","text":"Dan kini, tibalah kami pada babak baru kehidupan. Dengan penuh syukur kami mengundang keluarga dan sahabat untuk menjadi saksi bersatunya dua hati dalam ikatan suci pernikahan, sebagaimana yang telah dikatakan oleh Sayyidina Ali bin Abi Thalib: “Apa yang menjadi takdirmu akan menemukan jalannya untuk menemukanmu.”","title":"Hari Bahagia","year":""}],"theme":{"cardAlpha":0.72,"colorPreset":"greige","coverStyle":"kiri-bawah","dateSize":13,"fontSans":"Jost","fontScript":"Great Vibes","fontSerif":"Cormorant Garamond","glassAlpha":0.16,"glassBlur":12,"template":"elegant","veil":0.82}};
 
       var TEMPLATES_OPEN = [
         {id:"pembuka-islami-formal",nama:"Islami Formal",salam:"Assalamu'alaikum Warahmatullahi Wabarakatuh",isi:"Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:"},
@@ -795,6 +933,8 @@
       var DEFAULT_PRICING = { elegant: 49000, premium: 79000, jawa: 99000, noir: 119000, floral: 89000, crayon: 79000, note: "" };
       var pricing = { elegant: 49000, premium: 79000, jawa: 99000, noir: 119000, floral: 89000, crayon: 79000, note: "" };
       var pricingRow = null;
+      var currentDashTab = "ringkasan";
+      var globalBrand = { name: "Pakseh Invitation", whatsapp: "6285156028912", website: "https://pakseh.my.id", logo: "", instagram: "", facebook: "", tiktok: "https://www.tiktok.com/@pakseh_10" };
       var CATALOG_THEMES = [
         { key: "elegant", priceKey: "elegant", label: "Elegant", desc: "Nuansa krem greige, aksen emas lembut, dan kartu kaca di atas foto latar. Pilihan aman untuk kesan hangat dan romantis." },
         { key: "premium", priceKey: "premium", label: "Premium", desc: "Terang, bersih, minimalis — latar putih, ruang lega, garis tipis, dan tipografi rapi. Terlihat modern dan mahal." },
@@ -911,7 +1051,7 @@
         return b + "nina-febri?template=" + encodeURIComponent(templateKey || "elegant");
       }
       function waOrderUrl(p){
-        var wa = (SEED.brand && SEED.brand.whatsapp) || "6285600327769";
+        var wa = (SEED.brand && SEED.brand.whatsapp) || "6285156028912";
         var msg = "Halo Pakseh Invitation, saya mau pesan undangan digital produk *" + p.name + "* (" + fmtRupiah(p.price) + "). Boleh info langkah selanjutnya?";
         return "https://wa.me/" + String(wa).replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
       }
@@ -1002,7 +1142,7 @@
           '</div>';
         }).join("");
       }
-      function renderProductsAll(){ renderPricing(); renderProductManager(); }
+      function renderProductsAll(){ renderPricing(); renderProductManager(); if (typeof updateDashboardSummary === "function") updateDashboardSummary(); }
       function loadPricing(){
         if (!sb) { renderProductsAll(); return; }
         sb.from("invitations").select("*").eq("slug", SETTINGS_SLUG).limit(1).then(function(res){
@@ -1030,6 +1170,9 @@
             syncPricingFromProducts();
             chatTemplates = normalizeChatTemplates(d.chatTemplates);
             chatDirty = false;
+            if (d.brand && typeof d.brand === "object"){
+              globalBrand = { name: String(d.brand.name || globalBrand.name || "Pakseh Invitation"), whatsapp: String(d.brand.whatsapp || ""), website: String(d.brand.website || ""), logo: String(d.brand.logo || ""), instagram: String(d.brand.instagram || ""), facebook: String(d.brand.facebook || ""), tiktok: String(d.brand.tiktok || "") };
+            }
           } else {
             pricingRow = null;
             pricing = { elegant: DEFAULT_PRICING.elegant, premium: DEFAULT_PRICING.premium, jawa: DEFAULT_PRICING.jawa, noir: DEFAULT_PRICING.noir, floral: DEFAULT_PRICING.floral, crayon: DEFAULT_PRICING.crayon, note: "" };
@@ -1037,6 +1180,8 @@
           }
           renderProductsAll();
           renderChatPanel();
+          if (typeof renderBrandPanel === "function") renderBrandPanel();
+          if (typeof updateDashboardSummary === "function") updateDashboardSummary();
         });
       }
       function savePricing(){
@@ -1325,9 +1470,10 @@
         var out = String(body || "");
         function rep(token, val){ out = out.split("{{" + token + "}}").join(val).split("{" + token + "}").join(val); }
         rep("nama_pembeli", chatBuyer.name ? chatBuyer.name.trim() : "kak");
-        var brandName = (typeof draft !== "undefined" && draft && draft.brand && draft.brand.name) ? draft.brand.name : SEED.brand.name;
+        var brandName = (typeof draft !== "undefined" && draft && draft.brand && draft.brand.name) ? draft.brand.name : ((typeof globalBrand !== "undefined" && globalBrand.name) ? globalBrand.name : SEED.brand.name);
         rep("nama_brand", brandName);
-        rep("website", normalizeBaseUrl(baseUrl).replace(/\/$/, ""));
+        var brandWeb = (typeof draft !== "undefined" && draft && draft.brand && draft.brand.website) ? draft.brand.website : ((typeof globalBrand !== "undefined" && globalBrand.website) ? globalBrand.website : normalizeBaseUrl(baseUrl).replace(/\/$/, ""));
+        rep("website", brandWeb);
         if (typeof current !== "undefined" && current && typeof draft !== "undefined" && draft){
           rep("nama_mempelai", (typeof coupleNames === "function") ? coupleNames() : (current.title || ""));
           rep("tema", (typeof themeTemplateLabel === "function") ? themeTemplateLabel(draft) : "");
@@ -1374,6 +1520,7 @@
         var badge = $("chatBadge");
         if (badge) badge.textContent = pricingRow ? "Template tersimpan di Supabase · sinkron semua perangkat" : "Template bawaan — simpan untuk mengaktifkan sinkron Supabase";
         if (!chatDirty) setChatStatus(chatTemplates.length + " template siap pakai · tersimpan di Supabase (pakseh-settings).");
+        if (typeof updateDashboardSummary === "function") updateDashboardSummary();
       }
       function renderChatAll(){
         renderChatPanel();
@@ -1611,7 +1758,136 @@
         $("listView").classList.remove("hidden");
         $("editorView").classList.add("hidden");
         current = null; draft = null; currentSection = null;
+        if (typeof showDashTab === "function") showDashTab(currentDashTab || "ringkasan", true);
       }
+      /* ================= Dashboard Khusus ================= */
+      function showDashTab(tab, keepScroll){
+        var valid = ["ringkasan","undangan","template","harga","brand"];
+        if (valid.indexOf(tab) < 0) tab = "ringkasan";
+        currentDashTab = tab;
+        Array.prototype.forEach.call(document.querySelectorAll("[data-dash-panel]"), function(el){
+          el.classList.toggle("hidden", el.getAttribute("data-dash-panel") !== tab);
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-dash-tab]"), function(el){
+          var on = el.getAttribute("data-dash-tab") === tab;
+          el.classList.toggle("active", on);
+          el.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        if (!keepScroll) window.scrollTo(0, 0);
+        if (tab === "brand" && typeof renderBrandPanel === "function") renderBrandPanel();
+        if (typeof updateDashboardSummary === "function") updateDashboardSummary();
+      }
+      function updateDashboardSummary(){
+        var totalViews = 0, pubCount = 0;
+        (typeof invitations !== "undefined" ? invitations : []).forEach(function(inv){ totalViews += Number(inv.view_count || 0); if (inv.published) pubCount++; });
+        var totalWishes = 0, totalRsvp = 0;
+        Object.keys(typeof wishStats !== "undefined" ? wishStats : {}).forEach(function(k){ totalWishes += Number(wishStats[k].total || 0); totalRsvp += Number(wishStats[k].hadir || 0); });
+        function set(id, v){ var el = $(id); if (el) el.textContent = v; }
+        set("dashTotalInv", fmtNum((typeof invitations !== "undefined" ? invitations.length : 0)));
+        set("dashTotalViews", fmtNum(totalViews));
+        set("dashTotalWishes", fmtNum(totalWishes));
+        set("dashTotalRsvp", fmtNum(totalRsvp));
+        set("dashTotalInvSub", pubCount + " terbit · " + Math.max(0, (typeof invitations !== "undefined" ? invitations.length : 0) - pubCount) + " draf");
+        set("dashTotalRsvpSub", totalWishes ? (totalRsvp + " dari " + totalWishes + " ucapan menyatakan hadir") : "Konfirmasi hadir dari tamu");
+        set("dashCntInv", String(typeof invitations !== "undefined" ? invitations.length : 0));
+        set("dashCntChat", String(typeof chatTemplates !== "undefined" ? chatTemplates.length : 0));
+        var prodPub = 0;
+        if (typeof products !== "undefined" && Array.isArray(products)) products.forEach(function(p){ if (p.published) prodPub++; });
+        set("dashCntProd", String(typeof products !== "undefined" ? products.length : 0));
+        set("dashCardInvMeta", (typeof invitations !== "undefined" ? invitations.length : 0) + " undangan · " + pubCount + " terbit");
+        set("dashCardChatMeta", (typeof chatTemplates !== "undefined" ? chatTemplates.length : 0) + " template siap pakai");
+        set("dashCardProdMeta", (typeof products !== "undefined" ? products.length : 0) + " produk · " + prodPub + " terbit di katalog");
+        set("dashCardBrandMeta", (typeof globalBrand !== "undefined" && globalBrand.name) ? globalBrand.name : "Pakseh Invitation");
+        set("dashCardStatsMeta", fmtNum(totalViews) + " pengunjung · " + fmtNum(totalWishes) + " ucapan · " + fmtNum(totalRsvp) + " RSVP hadir");
+        if (typeof renderBrandInvList === "function") renderBrandInvList();
+      }
+      function renderBrandPanel(){
+        function setVal(id, v){ var el = $(id); if (el && document.activeElement !== el) el.value = v || ""; }
+        setVal("brandName", globalBrand.name); setVal("brandWhatsapp", globalBrand.whatsapp); setVal("brandWebsite", globalBrand.website); setVal("brandLogo", globalBrand.logo); setVal("brandInstagram", globalBrand.instagram); setVal("brandFacebook", globalBrand.facebook); setVal("brandTiktok", globalBrand.tiktok);
+        var pn = $("brandPreviewName"); if (pn) pn.textContent = globalBrand.name || "Pakseh Invitation";
+        var pm = $("brandPreviewMeta"); if (pm) pm.textContent = [globalBrand.website, globalBrand.whatsapp ? "WA " + globalBrand.whatsapp : ""].filter(Boolean).join(" · ") || "—";
+        var img = $("brandLogoPreview"), fb = $("brandLogoFallback");
+        if (img && fb){
+          if (globalBrand.logo){ img.src = globalBrand.logo; img.classList.remove("hidden"); fb.classList.add("hidden"); }
+          else { img.classList.add("hidden"); fb.classList.remove("hidden"); fb.textContent = (globalBrand.name || "P").trim().charAt(0).toUpperCase() || "P"; }
+        }
+        var badge = $("brandBadge"); if (badge) badge.textContent = (typeof pricingRow !== "undefined" && pricingRow) ? "Brand tersimpan di Supabase · sinkron semua perangkat" : "Brand bawaan — simpan untuk mengaktifkan sinkron Supabase";
+        var st = $("brandStatus"); if (st && !st.dataset.dirty) st.textContent = (typeof pricingRow !== "undefined" && pricingRow) ? "Brand tersimpan di Supabase (pakseh-settings)." : "Brand bawaan dari data awal.";
+        renderBrandInvList();
+      }
+      function renderBrandInvList(){
+        var box = $("brandInvList"); if (!box) return;
+        if (!invitations || !invitations.length){ box.innerHTML = '<div class="empty-note">Belum ada undangan.</div>'; return; }
+        box.innerHTML = invitations.map(function(inv){
+          var b = (inv.data && inv.data.brand) || {};
+          return '<div class="brand-inv-row"><b>' + esc(inv.title) + '</b><span style="color:var(--muted);font-size:.88rem">' + esc(b.name || globalBrand.name || "Pakseh Invitation") + (b.whatsapp ? " · WA " + esc(b.whatsapp) : "") + '</span><span style="flex:1"></span><button class="btn small" type="button" data-brand-edit="' + inv.id + '">Edit Brand Undangan Ini</button></div>';
+        }).join("");
+      }
+      function saveGlobalBrand(){
+        if (!sb){ toast("Koneksi Supabase belum siap."); return; }
+        globalBrand = { name: ($("brandName") ? $("brandName").value.trim() : ""), whatsapp: ($("brandWhatsapp") ? $("brandWhatsapp").value.trim() : ""), website: ($("brandWebsite") ? $("brandWebsite").value.trim() : ""), logo: ($("brandLogo") ? $("brandLogo").value.trim() : ""), instagram: ($("brandInstagram") ? $("brandInstagram").value.trim() : ""), facebook: ($("brandFacebook") ? $("brandFacebook").value.trim() : ""), tiktok: ($("brandTiktok") ? $("brandTiktok").value.trim() : "") };
+        if (!globalBrand.name){ var m = $("brandMsg"); if (m) m.innerHTML = '<div class="form-error" role="alert">Nama brand wajib diisi.</div>'; return; }
+        globalBrand.website = normalizeBaseUrl(globalBrand.website || DEFAULT_BASE).replace(/\/$/, "");
+        var btn = $("brandSaveBtn"), st = $("brandStatus"), msg = $("brandMsg");
+        if (msg) msg.innerHTML = "";
+        if (btn){ btn.disabled = true; btn.textContent = "Menyimpan…"; }
+        if (st) st.textContent = "Menyimpan brand ke Supabase…";
+        var newData = {};
+        if (pricingRow && pricingRow.data && typeof pricingRow.data === "object") newData = JSON.parse(JSON.stringify(pricingRow.data));
+        if (!newData.pricing){ syncPricingFromProducts(); newData.pricing = { elegant: pricing.elegant, premium: pricing.premium, jawa: pricing.jawa, noir: pricing.noir, floral: pricing.floral, crayon: pricing.crayon, note: pricing.note || "" }; }
+        if (!newData.products) newData.products = sortedProducts(false).map(function(p, idx){ return { id: p.id, name: p.name, template: p.template, price: p.price, oldPrice: p.oldPrice, desc: p.desc, features: p.features, badge: p.badge, published: !!p.published, sort: idx }; });
+        if (!newData.chatTemplates) newData.chatTemplates = chatTemplates.map(function(t){ return { id: t.id, body: t.body }; });
+        newData.brand = JSON.parse(JSON.stringify(globalBrand));
+        var nowIso = new Date().toISOString();
+        var op = pricingRow ? sb.from("invitations").update({ data: newData, published: true, updated_at: nowIso }).eq("id", pricingRow.id).select().single() : sb.from("invitations").insert({ slug: SETTINGS_SLUG, title: "Pengaturan Pakseh Invitation", data: newData, published: true }).select().single();
+        op.then(function(res){
+          if (btn){ btn.disabled = false; btn.textContent = "Simpan Brand ke Supabase"; }
+          if (res.error){ if (msg) msg.innerHTML = '<div class="form-error" role="alert">Gagal menyimpan brand: ' + esc(res.error.message) + '</div>'; if (st) st.textContent = "Gagal menyimpan — coba lagi."; return; }
+          pricingRow = res.data;
+          if (st){ delete st.dataset.dirty; st.textContent = "Brand tersimpan ✓ — sinkron ke semua perangkat."; }
+          if (msg) msg.innerHTML = '<div class="form-ok" role="status">Brand tersimpan ✓ di Supabase.</div>';
+          renderBrandPanel(); updateDashboardSummary();
+          toast("Pengaturan brand tersimpan.");
+        });
+      }
+      /* Listener dashboard — navigasi tab, kartu menu, brand */
+      (function initDashboard(){
+        var nav = $("dashNav");
+        if (nav) nav.addEventListener("click", function(e){
+          var t = e.target.closest("[data-dash-tab]");
+          if (t) showDashTab(t.getAttribute("data-dash-tab"));
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-dash-go]"), function(el){
+          el.addEventListener("click", function(){ showDashTab(el.getAttribute("data-dash-go")); });
+        });
+        function triggerNewInv(){ var b = $("newInvBtn"); if (b) b.click(); }
+        var dn = $("dashNewInvBtn"); if (dn) dn.addEventListener("click", triggerNewInv);
+        var dc = $("dashCardNewInv"); if (dc) dc.addEventListener("click", triggerNewInv);
+        var bs = $("brandSaveBtn"); if (bs) bs.addEventListener("click", saveGlobalBrand);
+        ["brandName","brandWhatsapp","brandWebsite","brandLogo","brandInstagram","brandFacebook","brandTiktok"].forEach(function(id){
+          var el = $(id);
+          if (el) el.addEventListener("input", function(){
+            var st = $("brandStatus"); if (st){ st.dataset.dirty = "1"; st.textContent = "Ada perubahan brand belum disimpan."; }
+            var map = { brandName: "name", brandWhatsapp: "whatsapp", brandWebsite: "website", brandLogo: "logo", brandInstagram: "instagram", brandFacebook: "facebook", brandTiktok: "tiktok" };
+            if (map[id]) globalBrand[map[id]] = el.value;
+            var pn = $("brandPreviewName"); if (pn && id === "brandName") pn.textContent = el.value || "Pakseh Invitation";
+            if (id === "brandLogo"){
+              var img = $("brandLogoPreview"), fb = $("brandLogoFallback");
+              if (img && fb){ if (el.value.trim()){ img.src = el.value.trim(); img.classList.remove("hidden"); fb.classList.add("hidden"); } else { img.classList.add("hidden"); fb.classList.remove("hidden"); } }
+            }
+          });
+        });
+        var bl = $("brandInvList");
+        if (bl) bl.addEventListener("click", function(e){
+          var btn = e.target.closest("[data-brand-edit]");
+          if (!btn) return;
+          var inv = invitations.find(function(x){ return x.id === btn.getAttribute("data-brand-edit"); });
+          if (!inv) return;
+          openEditor(inv);
+          if (typeof openSection === "function") openSection("brand");
+        });
+        showDashTab("ringkasan", true);
+      })();
       function loadInvitations(){
         $("listError").innerHTML = "";
         sb.from("invitations").select("*").order("created_at", { ascending: false }).then(function(res){
@@ -1647,6 +1923,8 @@
       }
       function renderList(){
         var grid = $("invGrid");
+        if (!grid) return;
+        if (typeof updateDashboardSummary === "function") updateDashboardSummary();
         $("listEmpty").classList.toggle("hidden", invitations.length > 0);
         grid.innerHTML = invitations.map(function(inv){
           var st = wishStats[inv.id] || { total: 0, hadir: 0 };
@@ -1960,7 +2238,7 @@
         var brandFixed = fixLegacyBrandWebsite(draft);
         var healed = !isEmpty && healSeedGaps(draft);
         if (brandFixed) healed = true;
-        if (isEmpty){ setSaveStatus("Data awal Nina & Febri dimuat — tekan Simpan untuk menyinkronkan.", ""); }
+        if (isEmpty){ setSaveStatus("Data contoh dimuat — tekan Simpan untuk menyinkronkan.", ""); }
         else if (brandFixed){ setSaveStatus("Alamat website lama (inveet) diperbarui ke pakseh.my.id — tekan Simpan untuk menyimpan.", ""); }
         else if (healed){ setSaveStatus("Teks Kisah Kami & penutup dilengkapi otomatis dari data lengkap — tekan Simpan untuk menyimpan.", ""); }
         else setSaveStatus("Semua perubahan tersimpan.", "");
@@ -2347,14 +2625,14 @@
             fText(side + ".mother", "Nama Ibu") +
           "</div>" +
           fText(side + ".address", "Alamat") +
-          fText(side + ".instagram", "Instagram (tanpa @)", { ph: "cth: niinarw_" });
+          fText(side + ".instagram", "Instagram (tanpa @)", { ph: "cth: namaakun" });
       }
       function coupleNames(){
-        var b = (draft.info && draft.info.brideNick) || draft.bride.nick || "Nina";
-        var g = (draft.info && draft.info.groomNick) || draft.groom.nick || "Febri";
+        var b = (draft.info && draft.info.brideNick) || draft.bride.nick || "Wanita";
+        var g = (draft.info && draft.info.groomNick) || draft.groom.nick || "Pria";
         return b + " & " + g;
       }
-      function dateSample(){ return (draft.info && draft.info.dateText) || "28 November 2027"; }
+      function dateSample(){ return (draft.info && draft.info.dateText) || "14 Juni 2026"; }
       function parseEventStartTime(str){
         if (!str) return { h: 0, m: 0 };
         var mm = String(str).match(/(\d{1,2})[.:](\d{2})/);
@@ -2383,7 +2661,7 @@
         var dt = new Date(p.y, p.mo - 1, p.d);
         return isNaN(dt.getTime()) ? "" : DAYS_ID[dt.getDay()];
       }
-      /* "28 November 2027" (kapital bulan bebas) → "2027-11-28"; teks ISO lolos apa adanya. */
+      /* "14 Juni 2026" (kapital bulan bebas) → "2026-06-14"; teks ISO lolos apa adanya. */
       function parseIDDateText(text){
         if (!text) return "";
         var s = String(text).trim();
@@ -2511,7 +2789,7 @@
       var RENDER = {
         "meta": function(p){
           p.innerHTML = secHead("Meta Tag", "Judul, deskripsi, dan foto yang tampil saat link undangan dibagikan ke WhatsApp atau media sosial.") +
-            fText("meta.title", "Judul Meta", { ph: "The Wedding of Nina & Febri" }) +
+            fText("meta.title", "Judul Meta", { ph: "The Wedding of Wanita & Pria" }) +
             fArea("meta.description", "Deskripsi Meta") +
             slotHTML({ label: "Foto Pratinjau (Meta Image)", path: "meta.image", ratio: "r43" });
         },
@@ -2526,7 +2804,7 @@
               fText("info.date", "Tanggal Acara — Pilih dari Kalender", { type: "date" }) +
               fText("info.dayName", "Nama Hari (otomatis dari tanggal)", { ph: "cth: Minggu" }) +
             "</div>" +
-            fText("info.dateText", "Teks Tanggal (otomatis dari tanggal)", { ph: "cth: 28 November 2027" }) +
+            fText("info.dateText", "Teks Tanggal (otomatis dari tanggal)", { ph: "cth: 14 Juni 2026" }) +
             '<hr class="sep" />' +
             '<h3 class="person-title">Hitung Mundur (Countdown)</h3>' +
             '<p class="hint" style="margin-bottom:1rem">Atur target hitung mundur secara khusus, terpisah dari tanggal acara. Isi tanggal &amp; jam di bawah bila ingin countdown menuju momen lain (misalnya jam akad, resepsi, atau momen spesial).</p>' +
@@ -2573,7 +2851,7 @@
                 fText("events." + i + ".name", "Nama Acara", { ph: "Akad Nikah / Resepsi" }) +
                 '<div class="field"><label class="flabel">Pilih Tanggal (isi Hari &amp; Tanggal otomatis)</label><input type="date" data-ev-date="' + i + '" value="' + esc(eventISO(ev)) + '" /></div>' +
                 fText("events." + i + ".day", "Hari (otomatis)", { ph: "Minggu" }) +
-                fText("events." + i + ".date", "Tanggal (otomatis)", { ph: "28 November 2027" }) +
+                fText("events." + i + ".date", "Tanggal (otomatis)", { ph: "14 Juni 2026" }) +
                 fText("events." + i + ".time", "Jam", { ph: "07.00 WIB – Selesai" }) +
                 fText("events." + i + ".place", "Tempat", { ph: "Rumah Mempelai Wanita" }) +
                 fText("events." + i + ".maps", "Link Google Maps") +
@@ -2635,7 +2913,7 @@
             return '<div class="item-card"><div class="item-head"><b>Babak ' + (i + 1) + (s.title ? " — " + esc(s.title) : "") + '</b><button class="btn small danger" type="button" data-del-item="story" data-idx="' + i + '">Hapus</button></div>' +
               slotHTML({ label: "Foto Babak " + (i + 1), path: "story." + i + ".photo", ratio: "r43" }) +
               '<div class="cols2">' +
-                fText("story." + i + ".year", "Tahun / Tanggal", { ph: "cth: 2021 atau 28 November 2027" }) +
+                fText("story." + i + ".year", "Tahun / Tanggal", { ph: "cth: 2021 atau 14 Juni 2026" }) +
                 fText("story." + i + ".title", "Judul Babak", { ph: "Awal Pertemuan" }) +
               "</div>" +
               fArea("story." + i + ".text", "Cerita") +
@@ -2652,7 +2930,7 @@
         },
         "hosts": function(p){
           p.innerHTML = secHead("Turut Mengundang", "Daftar keluarga atau pihak yang turut mengundang, tampil di bagian penutup undangan. Satu nama per baris.") +
-            fArea("hosts", "Daftar Turut Mengundang", { style: "min-height:11rem", ph: "Keluarga Besar Bapak Aslam\nKeluarga Besar Bapak Trubus" });
+            fArea("hosts", "Daftar Turut Mengundang", { style: "min-height:11rem", ph: "Keluarga Besar Mempelai Wanita\nKeluarga Besar Mempelai Pria" });
         },
         "rsvp": function(p){
           p.innerHTML = secHead("RSVP, Doa & Ucapan", "Semua ucapan dan konfirmasi kehadiran tamu untuk undangan ini, tersimpan bersama di server.") +
@@ -2702,7 +2980,7 @@
             slotHTML({ label: "Logo", path: "brand.logo", ratio: "r11" }) +
             fText("brand.name", "Nama Brand") +
             '<div class="cols2">' +
-              fText("brand.whatsapp", "WhatsApp (format 628…)", { ph: "6285600327769" }) +
+              fText("brand.whatsapp", "WhatsApp (format 628…)", { ph: "6285156028912" }) +
               fText("brand.instagram", "Instagram", { ph: "@pakseh atau link" }) +
               fText("brand.facebook", "Facebook") +
               fText("brand.tiktok", "TikTok") +

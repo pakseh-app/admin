@@ -101,6 +101,8 @@
       .inv-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
       .btn.mempelai{border-color:var(--gold);color:var(--brown);background:var(--surface2)}
       .btn.mempelai:hover{border-color:var(--taupe-d);background:var(--bg2)}
+      .btn.ogfile{border-color:var(--teal);color:#0b6b6a;background:#e9f8f7}
+      .btn.ogfile:hover{border-color:var(--teal);background:#d7f0ef}
       .mempelai-note{font-size:.83rem;color:var(--muted);background:var(--surface2);border:1px dashed var(--line);border-radius:10px;padding:.6rem .75rem;margin-top:.75rem;line-height:1.55}
       .mempelai-note b{color:var(--brown);font-weight:600}
       .mempelai-note code{font-size:.8rem;background:var(--surface);border:1px solid var(--line2);border-radius:6px;padding:.05rem .35rem;word-break:break-all}
@@ -359,6 +361,62 @@
       .tpl-prev-luxury .tpl-open{display:inline-block;margin:.55rem auto 0;padding:.3rem .85rem;border-radius:999px;background:linear-gradient(160deg,#b08a68,#8a6a4e);color:#fff;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 2px 6px rgba(109,76,51,.3)}
       .tpl-prev-luxury .tpl-waves{height:14px;margin:.6rem -.6rem 0;background:radial-gradient(circle at 10px -4px,transparent 11px,#dcc6ac 12px 13px,transparent 14px) 0 0/26px 14px repeat-x}
       .tpl-prev-luxury .tpl-waves2{height:11px;margin:-5px -.6rem -.8rem;background:radial-gradient(circle at 10px -3px,transparent 8px,#a98a6d 9px 10px,transparent 11px) 13px 0/26px 11px repeat-x}
+      .tpl-prev-garden{background-color:#eef5e6;background-image:radial-gradient(circle at 12% 16%,rgba(246,168,193,.85) 0 4px,transparent 5px),radial-gradient(circle at 88% 14%,rgba(249,217,118,.9) 0 4px,transparent 5px),radial-gradient(circle at 20% 84%,rgba(246,168,193,.8) 0 5px,transparent 6px),radial-gradient(circle at 82% 86%,rgba(232,139,176,.8) 0 5px,transparent 6px),radial-gradient(circle at 50% 100%,rgba(94,138,74,.32) 0 46px,transparent 47px),linear-gradient(180deg,#fdfdf4 0%,#eef5e0 52%,#dcebc9 100%);border-color:#7ba05b;box-shadow:inset 0 0 0 3px rgba(255,255,255,.7),inset 0 0 0 5px rgba(94,138,74,.35)}
+      .tpl-prev-garden .tpl-gate{border:1.5px solid rgba(94,138,74,.85);border-bottom:none;border-radius:90px 90px 0 0;padding:.95rem .5rem 0;margin:.05rem .55rem 0;position:relative;background:radial-gradient(ellipse at 50% 0%,rgba(246,168,193,.28) 0,transparent 62%)}
+      .tpl-prev-garden .tpl-gate::before{content:"";position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#f6a8c1;box-shadow:0 0 0 2.5px rgba(246,168,193,.3)}
+      .tpl-prev-garden .tpl-name{font-family:"Great Vibes",cursive;font-size:1.8rem;line-height:1.1;color:#3f6128;text-shadow:0 1px 6px rgba(255,255,255,.85)}
+      .tpl-prev-garden .tpl-sub{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:#7ba05b;margin-top:.3rem}
+      .tpl-prev-garden .tpl-open{display:inline-block;margin:.5rem auto 0;padding:.3rem .85rem;border-radius:999px;background:linear-gradient(160deg,#7ba05b,#55703c);color:#fff;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 2px 6px rgba(63,97,40,.3)}
+      .tpl-prev-garden .tpl-flowers{display:flex;gap:6px;justify-content:center;align-items:flex-end;margin:.6rem auto -.8rem}
+      .tpl-prev-garden .tpl-flowers span{display:inline-block;flex:none;border-radius:50% 50% 50% 50%/62% 62% 38% 38%}
+      .tpl-prev-garden .tpl-flowers span:nth-child(1){width:9px;height:11px;background:#f6a8c1;transform:rotate(-16deg)}
+      .tpl-prev-garden .tpl-flowers span:nth-child(2){width:8px;height:10px;background:#f9d976;transform:rotate(10deg)}
+      .tpl-prev-garden .tpl-flowers span:nth-child(3){width:10px;height:13px;background:#e88bb0;transform:rotate(-4deg)}
+      .tpl-prev-garden .tpl-flowers span:nth-child(4){width:8px;height:10px;background:#f9d976;transform:rotate(-10deg)}
+      .tpl-prev-garden .tpl-flowers span:nth-child(5){width:9px;height:11px;background:#f6a8c1;transform:rotate(16deg)}
+      .tpl-prev-doodle{background-color:#fffef9;background-image:radial-gradient(circle,rgba(43,43,43,.13) 1.3px,transparent 1.7px);background-size:14px 14px;border:2.5px solid #2b2b2b;box-shadow:4px 4px 0 rgba(43,43,43,.9),inset 0 0 0 3px rgba(255,255,255,.7)}
+      .tpl-prev-doodle .tpl-name{font-family:"Gaegu","Comic Sans MS",cursive;font-weight:700;font-size:1.8rem;line-height:1.05;color:#2b2b2b;transform:rotate(-1.5deg)}
+      .tpl-prev-doodle .tpl-sub{font-family:"Gaegu",cursive;font-weight:700;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:#e75480;margin-top:.3rem}
+      .tpl-prev-doodle .tpl-squiggle{height:8px;width:96px;margin:.45rem auto 0;background:radial-gradient(circle at 6px 4px,transparent 5px,#f9c74f 5.5px 6.5px,transparent 7.5px) 0 0/18px 8px repeat-x}
+      .tpl-prev-doodle .tpl-stickers{display:flex;gap:9px;justify-content:center;align-items:center;margin:0 auto .5rem}
+      .tpl-prev-doodle .tpl-stickers span{display:inline-block;flex:none;position:relative}
+      .tpl-prev-doodle .tpl-stickers span:nth-child(1){width:12px;height:12px;background:#f78fb3;border:2px solid #2b2b2b;transform:rotate(45deg);border-radius:3px}
+      .tpl-prev-doodle .tpl-stickers span:nth-child(2){width:14px;height:14px;background:#ffd93d;border:2px solid #2b2b2b;border-radius:50%}
+      .tpl-prev-doodle .tpl-stickers span:nth-child(3){width:12px;height:12px;background:#7ec8e3;border:2px solid #2b2b2b;transform:rotate(45deg);border-radius:3px}
+      .tpl-prev-doodle .tpl-stickers span:nth-child(4){width:14px;height:14px;background:#95d5b2;border:2px solid #2b2b2b;border-radius:50% 50% 50% 4px;transform:rotate(-8deg)}
+      .tpl-prev-doodle .tpl-stickers span:nth-child(5){width:12px;height:12px;background:#f78fb3;border:2px solid #2b2b2b;border-radius:50%}
+      .tpl-prev-doodle .tpl-open{display:inline-block;margin:.55rem auto 0;padding:.3rem .85rem;border-radius:999px;background:#ffd93d;border:2px solid #2b2b2b;color:#2b2b2b;font-family:"Gaegu",cursive;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;box-shadow:2.5px 2.5px 0 rgba(43,43,43,.9)}
+      .tpl-prev-doodle .tpl-arrow{width:52px;height:18px;margin:.5rem auto -.2rem;border-bottom:6px solid #f06292;border-radius:0 0 60% 60%;position:relative;transform:rotate(-3deg)}
+            .tpl-prev-doodle .tpl-arrow::after{content:"";position:absolute;right:-3px;bottom:-8px;border-left:11px solid #f06292;border-top:6px solid transparent;border-bottom:6px solid transparent;transform:rotate(38deg)}
+      .tpl-prev-lake{background-color:#dcefe6;background-image:radial-gradient(circle at 14% 16%,rgba(255,255,255,.9) 0 4px,transparent 5px),radial-gradient(circle at 86% 14%,rgba(255,255,255,.75) 0 3px,transparent 4px),radial-gradient(ellipse at 50% 108%,rgba(47,120,110,.28) 0 52px,transparent 53px),linear-gradient(180deg,#f4faf2 0%,#e2f1e4 42%,#bfe0d2 78%,#9fd0bf 100%);border-color:#5fa393;box-shadow:inset 0 0 0 3px rgba(255,255,255,.65),inset 0 0 0 5px rgba(47,120,110,.28)}
+      .tpl-prev-lake .tpl-name{font-family:"Great Vibes",cursive;font-size:1.85rem;line-height:1.1;color:#1f5c52;text-shadow:0 1px 6px rgba(255,255,255,.9)}
+      .tpl-prev-lake .tpl-sub{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:#2f786e;margin-top:.3rem}
+      .tpl-prev-lake .tpl-lotus{display:flex;gap:5px;justify-content:center;align-items:flex-end;margin:0 auto .45rem}
+      .tpl-prev-lake .tpl-lotus span{display:inline-block;flex:none;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:#e8a7bf}
+      .tpl-prev-lake .tpl-lotus span:nth-child(1){width:8px;height:10px;transform:rotate(-24deg);opacity:.75}
+      .tpl-prev-lake .tpl-lotus span:nth-child(2){width:9px;height:12px;background:#f2b8c6}
+      .tpl-prev-lake .tpl-lotus span:nth-child(3){width:10px;height:14px;background:#e88bb0}
+      .tpl-prev-lake .tpl-lotus span:nth-child(4){width:9px;height:12px;background:#f2b8c6}
+      .tpl-prev-lake .tpl-lotus span:nth-child(5){width:8px;height:10px;transform:rotate(24deg);opacity:.75}
+      .tpl-prev-lake .tpl-open{display:inline-block;margin:.55rem auto 0;padding:.3rem .85rem;border-radius:999px;background:linear-gradient(160deg,#3d8a7d,#25685c);color:#fff;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 2px 6px rgba(31,92,82,.3)}
+      .tpl-prev-lake .tpl-mirror{height:12px;margin:.6rem -.6rem 0;background:linear-gradient(180deg,rgba(255,255,255,.0),rgba(255,255,255,.55) 45%,rgba(47,120,110,.18));border-top:1px solid rgba(255,255,255,.85)}
+      .tpl-prev-lake .tpl-ripples{height:12px;margin:0 -.6rem -.8rem;background:radial-gradient(circle at 10px -4px,transparent 10px,rgba(255,255,255,.9) 11px 12px,transparent 13px) 0 0/28px 12px repeat-x,radial-gradient(circle at 10px -3px,transparent 7px,rgba(47,120,110,.35) 8px 9px,transparent 10px) 14px 3px/28px 10px repeat-x}
+      .tpl-prev-sepanjang{background-color:#f7ecd2;background-image:radial-gradient(ellipse at 50% -18%,rgba(255,255,255,.85) 0 46%,transparent 72%),radial-gradient(ellipse at 18% 34%,rgba(122,155,94,.4) 0 20px,transparent 21px),radial-gradient(ellipse at 84% 30%,rgba(84,120,140,.32) 0 22px,transparent 23px),radial-gradient(ellipse at 50% 46%,rgba(217,164,65,.16) 0 30px,transparent 31px),linear-gradient(180deg,#fdf8ec 0%,#f7ecd2 52%,#eee0bd 78%,#e2d0a4 100%);border-color:#c9a86a;box-shadow:inset 0 0 0 3px rgba(255,252,240,.7),inset 0 0 0 5px rgba(160,124,58,.35)}
+      .tpl-prev-sepanjang .tpl-janur{width:40px;height:42px;margin:0 auto .35rem;border:3px solid #d9a441;border-bottom:none;border-left-color:#c1912f;border-radius:60px 60px 0 0;position:relative}
+      .tpl-prev-sepanjang .tpl-janur::before{content:"";position:absolute;left:50%;top:-4px;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:#e8b93c;box-shadow:0 0 0 2.5px rgba(217,164,65,.3)}
+      .tpl-prev-sepanjang .tpl-janur::after{content:"";position:absolute;right:-7px;top:12px;width:10px;height:16px;background:repeating-linear-gradient(180deg,#e8b93c 0 3px,#c1912f 3px 6px);border-radius:0 0 6px 6px;transform:rotate(10deg)}
+      .tpl-prev-sepanjang .tpl-name{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.6rem;line-height:1.1;color:#2f3a44;text-shadow:0 1px 6px rgba(255,255,255,.85)}
+      .tpl-prev-sepanjang .tpl-sub{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:#a07c3a;margin-top:.3rem}
+      .tpl-prev-sepanjang .tpl-open{display:inline-block;margin:.5rem auto 0;padding:.3rem .85rem;border-radius:999px;background:linear-gradient(160deg,#e8a91c,#cf8a0e);color:#fff;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 2px 6px rgba(160,110,10,.35)}
+      .tpl-prev-sepanjang .tpl-route{height:10px;margin:.55rem -.6rem 0;border-top:3px dashed #c9a86a;opacity:.85}
+      .tpl-prev-sepanjang .tpl-road{height:24px;margin:0 -.6rem -.8rem;background:linear-gradient(180deg,#5a5a58,#434341);position:relative;overflow:visible}
+      .tpl-prev-sepanjang .tpl-road::before{content:"";position:absolute;left:0;right:0;top:11px;height:2.5px;background:repeating-linear-gradient(90deg,#fff 0 12px,transparent 12px 22px);opacity:.85}
+      .tpl-prev-sepanjang .tpl-car{position:absolute;left:16%;top:-9px;width:46px;height:15px;background:linear-gradient(180deg,#f2b41e,#dd9710);border-radius:7px 11px 4px 4px;box-shadow:0 2px 4px rgba(40,30,5,.35)}
+      .tpl-prev-sepanjang .tpl-car::before{content:"";position:absolute;left:9px;top:-7px;width:26px;height:8px;background:linear-gradient(180deg,#f6c445,#e8a91c);border-radius:8px 10px 2px 2px}
+      .tpl-prev-sepanjang .tpl-car::after{content:"";position:absolute;left:12px;top:-5.5px;width:20px;height:5.5px;background:#bcd6ea;border-radius:5px 7px 1px 1px}
+      .tpl-prev-sepanjang .tpl-car span{position:absolute;bottom:-4px;width:9px;height:9px;border-radius:50%;background:#2b2b2b;box-shadow:inset 0 0 0 2.5px #8d8d93}
+      .tpl-prev-sepanjang .tpl-car span:nth-child(1){left:6px}
+      .tpl-prev-sepanjang .tpl-car span:nth-child(2){right:6px}
       .tpl-desc{font-size:.84rem;color:var(--muted);line-height:1.5}
       .dc-palette{display:flex;flex-wrap:wrap;gap:.55rem}
       .dc-swatch{width:42px;height:42px;min-height:42px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;flex:none}
@@ -650,12 +708,16 @@
             <input type="hidden" id="pricingBuku" value="49000" />
             <input type="hidden" id="pricingLavender" value="49000" />
             <input type="hidden" id="pricingLuxury" value="49000" />
+            <input type="hidden" id="pricingGarden" value="49000" />
+            <input type="hidden" id="pricingDoodle" value="49000" />
+            <input type="hidden" id="pricingLake" value="49000" />
+            <input type="hidden" id="pricingSepanjang" value="49000" />
             <div id="pricingMsg"></div>
             <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
               <button class="btn primary" id="pricingSaveBtn" type="button">Simpan Produk ke Supabase</button>
               <span class="save-status" id="pricingStatus">Memuat produk…</span>
             </div>
-            <div class="sync-box"><b>Sinkron Supabase:</b> produk disimpan sebagai <code>data.products[]</code> di baris <code>pakseh-settings</code> (tabel invitations) dengan format <code>{id, name, template, price, oldPrice, desc, features[], badge, published, sort}</code>. Harga lama <code>data.pricing</code> ikut diperbarui dari produk bertemplate Elegant/Premium/Jawa/Noir/Floral/Crayon/Rustic/Ocean/Vintage/Emerald/Buku/Lavender/Luxury agar halaman lama tetap cocok. Baris pengaturan ini tidak tampil sebagai undangan pelanggan.</div>
+            <div class="sync-box"><b>Sinkron Supabase:</b> produk disimpan sebagai <code>data.products[]</code> di baris <code>pakseh-settings</code> (tabel invitations) dengan format <code>{id, name, template, price, oldPrice, desc, features[], badge, published, sort}</code>. Harga lama <code>data.pricing</code> ikut diperbarui dari produk bertemplate Elegant/Premium/Jawa/Noir/Floral/Crayon/Rustic/Ocean/Vintage/Emerald/Buku/Lavender/Luxury/Garden/Doodle agar halaman lama tetap cocok. Baris pengaturan ini tidak tampil sebagai undangan pelanggan.</div>
           </div>
         </section>
         </section>
@@ -890,7 +952,7 @@
          theme.template: "elegant" (tema sekarang), "premium" (terang,
          bersih, minimalis), "jawa" (adat Jawa klasik, sogan
          cokelat-emas motif batik), "noir" (gelap mewah
-         hitam-emas), "floral" (floral pastel romantis), "crayon" (cute coretan krayon warna-warni), atau "rustic" (kayu & daun alami), atau "ocean" (biru laut, ombak & kerang), atau "vintage" (retro film lama sepia), atau "emerald" (Islami hijau zamrud & emas, lengkung mihrab), atau "buku" (halaman buku — tanpa scroll, dibuka halaman demi halaman seperti membalik buku), atau "lavender" (Lavender Dream — ungu lavender lembut & dreamy), atau "luxury" (Luxury — putih bersih & cokelat taupe dengan pembatas gelombang).
+         hitam-emas), "floral" (floral pastel romantis), "crayon" (cute coretan krayon warna-warni), atau "rustic" (kayu & daun alami), atau "ocean" (biru laut, ombak & kerang), atau "vintage" (retro film lama sepia), atau "emerald" (Islami hijau zamrud & emas, lengkung mihrab), atau "buku" (halaman buku — tanpa scroll, dibuka halaman demi halaman seperti membalik buku), atau "lavender" (Lavender Dream — ungu lavender lembut & dreamy), atau "luxury" (Luxury — putih bersih & cokelat taupe dengan pembatas gelombang), atau "garden" (Taman Bunga 3D — taman bunga hijau-krem dengan gerbang bunga yang terbuka perlahan, foto berjalan 3D, dan Love Story jalan setapak berkelok), atau "doodle" (Doodle Lucu — coretan doodle lucu di atas kertas bertitik: stiker hati, bintang & bunga bergaris hitam tebal, kartu catatan pastel berpaku pin di hitung mundur, panah melengkung pink yang bergerak terus dari acara akad, dan foto berjalan gaya stiker melayang di halaman tengah bertajuk Kenangan Kami), atau "lake" (Danau Cermin — danau romantis yang tenang: permukaan air cermin dengan pantulan foto yang rapi di dalam area, bagian mempelai & hitung mundur mengalir luwes, Love Story bergaya Luxury, penutup berlatar foto transparan, dan animasi lembut yang ringan), atau "sepanjang" (Sepanjang Jalan — perjalanan cat air krem hangat: cover gunung, sawah & janur kuning dengan mobil kuning vintage yang bisa disentuh untuk menyalakan starter dan melaju membuka undangan, rute pemberhentian bernomor berjalur titik-titik emas, adegan laut berjanur dengan mobil yang maju mengikuti scroll sampai hilang, galeri tumpukan foto yang bisa diusap, dan penutup malam dengan mobil yang bisa diketuk — lampu menyala & klakson berbunyi).
          Undangan membaca nilai ini untuk
          memilih gaya tampilannya; data lama tanpa template dianggap
          "elegant". */
@@ -907,7 +969,11 @@
         emerald: { label: "Emerald", desc: "Emerald Islami — hijau zamrud pekat berpadu emas, bingkai lengkung mihrab, dan ornamen bintang geometris. Anggun, sakral, dan cocok untuk akad bernuansa Islami yang mewah namun tetap syahdu." },
         buku: { label: "Buku", desc: "Buku Halaman — undangan dibuka seperti membalik halaman buku, tanpa scroll. Sampul buku dibuka, lalu tiap bagian (mempelai, acara, galeri, RSVP) tampil satu halaman penuh dan berpindah dengan tombol Berikutnya / Sebelumnya serta nomor halaman. Klasik, intim, dan terasa seperti membaca kisah cinta kedua mempelai." },
         lavender: { label: "Lavender Dream", desc: "Lavender Dream — ungu lavender lembut dan dreamy, gradasi lilac pucat ke ungu muda dengan aksen bunga lavender dan cahaya putih halus. Romantis, tenang, dan terasa seperti taman lavender di sore hari untuk pasangan yang lembut dan elegan." },
-        luxury: { label: "Luxury", desc: "Luxury — putih bersih dan cokelat taupe yang mewah: foto cover penuh menyatu ke isi lewat pembatas gelombang (wave) lembut, tipografi serif anggun, aksen daun garis halus, dan tombol cokelat elegan. Bersih, mahal, dan timeless seperti undangan luxury modern." }
+        luxury: { label: "Luxury", desc: "Luxury — putih bersih dan cokelat taupe yang mewah: foto cover penuh menyatu ke isi lewat pembatas gelombang (wave) lembut, tipografi serif anggun, aksen daun garis halus, dan tombol cokelat elegan. Bersih, mahal, dan timeless seperti undangan luxury modern." },
+        garden: { label: "Taman Bunga 3D", desc: "Taman Bunga 3D — taman bunga hijau-krem yang hidup: cover gerbang bunga terbuka perlahan menyambut tamu, foto berjalan 3D yang terasa wah, Love Story menyusuri jalan setapak berkelok, dan kartu amplop digital hijau-krem berbunga yang serasi. Romantis, segar, dan terasa seperti berjalan masuk ke taman bunga sungguhan." },
+        doodle: { label: "Doodle Lucu", desc: "Doodle Lucu — coretan doodle lucu di atas kertas bertitik: stiker hati, bintang & bunga bergaris hitam tebal, kartu catatan pastel berpaku pin di hitung mundur, panah melengkung pink yang bergerak terus dari acara akad, dan foto berjalan gaya stiker melayang di halaman tengah bertajuk Kenangan Kami. Ceria, manis, playful — beda dari Crayon yang coretan krayonnya warna-warni bebas." },
+        lake: { label: "Danau Cermin", desc: "Danau Cermin — danau romantis yang tenang dan jernih: permukaan air cermin memantulkan foto mempelai dengan rapi di dalam area, bagian mempelai & hitung mundur mengalir luwes, Love Story bergaya Luxury yang bersih dan anggun, penutup berlatar foto transparan, dan animasi masuk lembut yang ringan. Syahdu, romantis, dan menenangkan." },
+        sepanjang: { label: "Sepanjang Jalan", desc: "Sepanjang Jalan — perjalanan cinta bergaya cat air krem hangat: cover pemandangan gunung, sawah & janur kuning dengan mobil kuning vintage di jalan; menyentuh mobil di cover menyalakan starter dan mobil melaju membuka undangan, sama seperti tombol Buka Undangan. Isi mengalir sebagai rute pemberhentian bernomor dengan jalur titik-titik emas, adegan tepi laut berjanur tempat mobil mulai dari belakang lalu maju ke kanan mengikuti scroll sampai hilang, galeri tumpukan foto yang bisa diusap, dan penutup malam berbintang — mobil di rumah tujuan bisa diketuk untuk menyalakan lampu & membunyikan klakson. Hangat, nostalgik, dan penuh rasa perjalanan pulang." }
       };
       function themeTemplateKey(d){
         var t = d && d.theme && d.theme.template;
@@ -1005,7 +1071,8 @@
           img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/>',
           x:'<path d="M18 6 6 18M6 6l12 12"/>',
           check:'<path d="M20 6 9 17l-5-5"/>',
-          ext:'<path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>'
+          ext:'<path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>',
+          download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>'
         }[name] || "";
         return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg>";
       }
@@ -1048,11 +1115,11 @@
       /* ---------- Produk Jualan & Katalog (pengaturan global, Supabase) ----------
          Sumber kebenaran: baris invitations slug "pakseh-settings",
          data.products[] = {id,name,template,price,oldPrice,desc,features[],badge,published,sort}
-         data.pricing {elegant,premium,jawa,noir,floral,crayon,rustic,ocean,vintage,emerald,buku,lavender,luxury,note} — harga bawaan semua tema Rp49.000 tetap ditulis dari produk
+         data.pricing {elegant,premium,jawa,noir,floral,crayon,rustic,ocean,vintage,emerald,buku,lavender,luxury,garden,doodle,lake,sepanjang,note} — harga bawaan semua tema Rp49.000 tetap ditulis dari produk
          bertemplate sama agar halaman jualan lama tetap terbaca. */
       var SETTINGS_SLUG = "pakseh-settings";
-      var DEFAULT_PRICING = { elegant: 49000, premium: 49000, jawa: 49000, noir: 49000, floral: 49000, crayon: 49000, rustic: 49000, ocean: 49000, vintage: 49000, emerald: 49000, buku: 49000, lavender: 49000, luxury: 49000, note: "" };
-      var pricing = { elegant: 49000, premium: 49000, jawa: 49000, noir: 49000, floral: 49000, crayon: 49000, rustic: 49000, ocean: 49000, vintage: 49000, emerald: 49000, buku: 49000, lavender: 49000, luxury: 49000, note: "" };
+      var DEFAULT_PRICING = { elegant: 49000, premium: 49000, jawa: 49000, noir: 49000, floral: 49000, crayon: 49000, rustic: 49000, ocean: 49000, vintage: 49000, emerald: 49000, buku: 49000, lavender: 49000, luxury: 49000, garden: 49000, doodle: 49000, lake: 49000, sepanjang: 49000, note: "" };
+      var pricing = { elegant: 49000, premium: 49000, jawa: 49000, noir: 49000, floral: 49000, crayon: 49000, rustic: 49000, ocean: 49000, vintage: 49000, emerald: 49000, buku: 49000, lavender: 49000, luxury: 49000, garden: 49000, doodle: 49000, lake: 49000, sepanjang: 49000, note: "" };
       var pricingRow = null;
       var currentDashTab = "ringkasan";
       var globalBrand = { name: "Pakseh Invitation", whatsapp: "6285156028912", website: "https://pakseh.my.id", logo: "", instagram: "", facebook: "", tiktok: "https://www.tiktok.com/@pakseh_10" };
@@ -1069,7 +1136,11 @@
         { key: "emerald", priceKey: "emerald", label: "Emerald", desc: "Emerald Islami — hijau zamrud pekat dan emas dengan bingkai lengkung mihrab serta ornamen bintang geometris. Sakral dan mewah untuk akad bernuansa Islami." },
         { key: "buku", priceKey: "buku", label: "Buku", desc: "Buku Halaman — undangan tanpa scroll yang dibuka seperti membalik halaman buku: sampul, mempelai, acara, galeri, hingga RSVP tampil satu halaman penuh, berpindah dengan tombol halaman dan nomor halaman. Klasik dan intim seperti membaca kisah cinta." },
         { key: "lavender", priceKey: "lavender", label: "Lavender Dream", desc: "Lavender Dream — ungu lavender lembut dan dreamy dengan gradasi lilac, aksen bunga lavender, dan cahaya putih halus. Romantis dan tenang seperti taman lavender di sore hari." },
-        { key: "luxury", priceKey: "luxury", label: "Luxury", desc: "Luxury — putih bersih dan cokelat taupe mewah dengan pembatas gelombang lembut antara foto cover dan isi, tipografi serif anggun, dan tombol cokelat elegan. Bersih, mahal, dan timeless." }
+        { key: "luxury", priceKey: "luxury", label: "Luxury", desc: "Luxury — putih bersih dan cokelat taupe mewah dengan pembatas gelombang lembut antara foto cover dan isi, tipografi serif anggun, dan tombol cokelat elegan. Bersih, mahal, dan timeless." },
+        { key: "garden", priceKey: "garden", label: "Taman Bunga 3D", desc: "Taman Bunga 3D — taman bunga hijau-krem yang hidup: gerbang bunga terbuka perlahan di cover, foto berjalan 3D, Love Story jalan setapak berkelok, dan kartu amplop digital hijau-krem berbunga. Romantis dan segar seperti masuk ke taman bunga sungguhan." },
+        { key: "doodle", priceKey: "doodle", label: "Doodle Lucu", desc: "Doodle Lucu — coretan doodle lucu di atas kertas bertitik dengan stiker hati, bintang & bunga bergaris hitam tebal, kartu catatan pastel berpaku pin, panah melengkung pink yang bergerak terus, dan foto berjalan gaya stiker melayang bertajuk Kenangan Kami. Ceria, manis, dan playful untuk pasangan yang anti kaku." },
+        { key: "lake", priceKey: "lake", label: "Danau Cermin", desc: "Danau Cermin — danau romantis yang tenang dan jernih dengan pantulan cermin yang rapi, alur mempelai & hitung mundur yang luwes mengalir, Love Story bergaya Luxury, dan penutup berlatar foto transparan. Syahdu dan menenangkan." },
+        { key: "sepanjang", priceKey: "sepanjang", label: "Sepanjang Jalan", desc: "Sepanjang Jalan — perjalanan cinta bergaya cat air krem hangat: cover gunung, sawah & janur kuning dengan mobil kuning vintage yang bisa disentuh untuk membuka undangan, rute pemberhentian bernomor berjalur titik-titik emas, adegan laut berjanur dengan mobil yang maju mengikuti scroll, galeri tumpukan foto yang bisa diusap, dan penutup malam dengan mobil yang bisa diketuk — lampu menyala & klakson berbunyi. Hangat dan nostalgik seperti perjalanan pulang." }
       ];
       var TEMPLATE_OPTIONS = [
         { v: "elegant", l: "Elegant — demo template Elegant" },
@@ -1084,7 +1155,11 @@
         { v: "emerald", l: "Emerald — demo template Emerald" },
         { v: "buku", l: "Buku — demo template Buku Halaman" },
         { v: "lavender", l: "Lavender Dream — demo template Lavender" },
-        { v: "luxury", l: "Luxury — demo template Luxury" }
+        { v: "luxury", l: "Luxury — demo template Luxury" },
+        { v: "garden", l: "Taman Bunga 3D — demo template Taman Bunga 3D" },
+        { v: "doodle", l: "Doodle Lucu — demo template Doodle Lucu" },
+        { v: "lake", l: "Danau Cermin — demo template Danau Cermin" },
+        { v: "sepanjang", l: "Sepanjang Jalan — demo template Sepanjang Jalan" }
       ];
       function defaultProducts(pr){
         pr = pr || DEFAULT_PRICING;
@@ -1101,7 +1176,11 @@
           { id: "prod-emerald", name: "Emerald", template: "emerald", price: pricingNum(pr.emerald, 49000), oldPrice: 0, desc: CATALOG_THEMES[9].desc, features: ["Semua fitur Elegant", "Tema emerald Islami hijau zamrud & emas", "Bingkai lengkung mihrab & ornamen bintang geometris", "Dress code untuk tamu", "RSVP & buku tamu online", "Musik latar & amplop digital"], badge: "Baru", published: false, sort: 9 },
           { id: "prod-buku", name: "Buku", template: "buku", price: pricingNum(pr.buku, 49000), oldPrice: 0, desc: CATALOG_THEMES[10].desc, features: ["Semua fitur Elegant", "Tema buku halaman — tanpa scroll, dibuka seperti membalik buku", "Sampul buku + navigasi halaman Berikutnya / Sebelumnya", "Nomor halaman di setiap bagian", "Dress code untuk tamu", "RSVP & buku tamu online", "Musik latar & amplop digital"], badge: "Baru", published: false, sort: 10 },
           { id: "prod-lavender", name: "Lavender Dream", template: "lavender", price: pricingNum(pr.lavender, 49000), oldPrice: 0, desc: CATALOG_THEMES[11].desc, features: ["Semua fitur Elegant", "Tema lavender dream ungu lembut & dreamy", "Gradasi lilac dengan aksen bunga lavender", "Dress code untuk tamu", "RSVP & buku tamu online", "Musik latar & amplop digital"], badge: "Baru", published: false, sort: 11 },
-          { id: "prod-luxury", name: "Minimalist Luxury 03", template: "luxury", price: pricingNum(pr.luxury, 49000), oldPrice: 0, desc: CATALOG_THEMES[12].desc, features: ["Semua fitur Elegant", "Tema luxury putih bersih & cokelat taupe", "Pembatas gelombang lembut dari cover ke isi", "Tipografi serif anggun & tombol cokelat elegan", "Dress code untuk tamu", "RSVP & buku tamu online", "Musik latar & amplop digital"], badge: "Baru", published: true, sort: 12 }
+          { id: "prod-luxury", name: "Minimalist Luxury 03", template: "luxury", price: pricingNum(pr.luxury, 49000), oldPrice: 0, desc: CATALOG_THEMES[12].desc, features: ["Semua fitur Elegant", "Tema luxury putih bersih & cokelat taupe", "Pembatas gelombang lembut dari cover ke isi", "Tipografi serif anggun & tombol cokelat elegan", "Dress code untuk tamu", "RSVP & buku tamu online", "Musik latar & amplop digital"], badge: "Baru", published: true, sort: 12 },
+          { id: "prod-garden", name: "Taman Bunga 3D", template: "garden", price: pricingNum(pr.garden, 49000), oldPrice: 0, desc: CATALOG_THEMES[13].desc, features: ["Semua fitur Elegant", "Tema taman bunga 3D hijau-krem berbunga", "Cover gerbang bunga terbuka perlahan", "Foto berjalan 3D & Love Story jalan setapak berkelok", "Kartu amplop digital hijau-krem berbunga", "Dress code untuk tamu", "RSVP & buku tamu online", "Musik latar & amplop digital"], badge: "Baru", published: true, sort: 13 },
+          { id: "prod-doodle", name: "Doodle Lucu", template: "doodle", price: pricingNum(pr.doodle, 49000), oldPrice: 0, desc: CATALOG_THEMES[14].desc, features: ["Semua fitur Elegant", "Tema doodle lucu — kertas bertitik & stiker hati, bintang, bunga bergaris hitam tebal", "Hitung mundur kartu catatan pastel berpaku pin", "Panah melengkung pink bergerak terus dari acara akad", "Foto berjalan stiker melayang di halaman tengah — Kenangan Kami", "Animasi teks & foto masuk lembut khas doodle (pop-in stiker)", "Dress code untuk tamu", "RSVP & buku tamu online", "Musik latar & amplop digital"], badge: "Baru", published: true, sort: 14 },
+          { id: "prod-lake", name: "Danau Cermin", template: "lake", price: pricingNum(pr.lake, 49000), oldPrice: 0, desc: CATALOG_THEMES[15].desc, features: ["Semua fitur Elegant", "Tema danau cermin romantis — air tenang hijau mint & pantulan foto rapi di dalam area", "Bagian mempelai & hitung mundur mengalir luwes", "Love Story bergaya Luxury — bersih, anggun, tanpa goyang", "Penutup berlatar foto transparan", "Animasi teks & foto masuk lembut dan ringan", "Dress code untuk tamu", "RSVP & buku tamu online", "Musik latar & amplop digital"], badge: "Baru", published: true, sort: 15 },
+          { id: "prod-sepanjang", name: "Sepanjang Jalan", template: "sepanjang", price: pricingNum(pr.sepanjang, 49000), oldPrice: 0, desc: CATALOG_THEMES[16].desc, features: ["Semua fitur Elegant", "Tema sepanjang jalan — perjalanan cat air krem hangat, gunung, sawah & janur kuning", "Cover interaktif: sentuh mobil kuning untuk starter & melaju membuka undangan", "Rute pemberhentian bernomor dengan jalur titik-titik emas", "Adegan tepi laut berjanur — mobil maju mengikuti scroll sampai hilang", "Galeri tumpukan foto yang bisa diusap", "Penutup malam: ketuk mobil untuk lampu menyala & klakson", "Animasi teks & foto masuk lembut khas perjalanan", "Dress code untuk tamu", "RSVP & buku tamu online", "Musik latar & amplop digital"], badge: "Baru", published: true, sort: 16 }
         ];
       }
       var products = defaultProducts(DEFAULT_PRICING);
@@ -1235,6 +1314,41 @@
           var luxuryDef = defaultProducts(pr || pricing).filter(function(p){ return p.template === "luxury"; })[0];
           if (luxuryDef){ luxuryDef.sort = out.length; out.push(luxuryDef); }
         }
+        /* Produk bawaan Taman Bunga 3D: bila katalog tersimpan belum punya
+           produk bertemplate "garden", tambahkan otomatis agar tema keempat
+           belas tampil di katalog/harga. Harga bawaan Rp49.000, badge Baru. */
+        var hasGarden = out.some(function(p){ return p.template === "garden" || p.id === "prod-garden"; });
+        if (!hasGarden){
+          var gardenDef = defaultProducts(pr || pricing).filter(function(p){ return p.template === "garden"; })[0];
+          if (gardenDef){ gardenDef.sort = out.length; out.push(gardenDef); }
+        }
+        /* Produk bawaan Doodle Lucu: bila katalog tersimpan belum punya
+           produk bertemplate "doodle", tambahkan otomatis agar tema kelima
+           belas langsung tampil di katalog website. Harga bawaan Rp49.000,
+           badge Baru, published. */
+        var hasDoodle = out.some(function(p){ return p.template === "doodle" || p.id === "prod-doodle"; });
+        if (!hasDoodle){
+          var doodleDef = defaultProducts(pr || pricing).filter(function(p){ return p.template === "doodle"; })[0];
+          if (doodleDef){ doodleDef.sort = out.length; out.push(doodleDef); }
+        }
+        /* Produk bawaan Danau Cermin: bila katalog tersimpan belum punya
+           produk bertemplate "lake", tambahkan otomatis agar tema keenam
+           belas langsung tampil di katalog website. Harga bawaan Rp49.000,
+           badge Baru, published. Tema Luar Angkasa sengaja tidak didaftarkan. */
+        var hasLake = out.some(function(p){ return p.template === "lake" || p.id === "prod-lake"; });
+        if (!hasLake){
+          var lakeDef = defaultProducts(pr || pricing).filter(function(p){ return p.template === "lake"; })[0];
+          if (lakeDef){ lakeDef.sort = out.length; out.push(lakeDef); }
+        }
+        /* Produk bawaan Sepanjang Jalan: bila katalog tersimpan belum punya
+           produk bertemplate "sepanjang", tambahkan otomatis agar tema
+           ketujuh belas langsung tampil di katalog website. Harga bawaan
+           Rp49.000, badge Baru, published. */
+        var hasSepanjang = out.some(function(p){ return p.template === "sepanjang" || p.id === "prod-sepanjang"; });
+        if (!hasSepanjang){
+          var sepanjangDef = defaultProducts(pr || pricing).filter(function(p){ return p.template === "sepanjang"; })[0];
+          if (sepanjangDef){ sepanjangDef.sort = out.length; out.push(sepanjangDef); }
+        }
         out.forEach(function(p, i){ p.sort = i; });
         return out;
       }
@@ -1245,7 +1359,7 @@
         return out;
       }
       function syncPricingFromProducts(){
-        var next = { elegant: pricing.elegant, premium: pricing.premium, jawa: pricing.jawa, noir: pricingNum(pricing.noir, 49000), floral: pricingNum(pricing.floral, 49000), crayon: pricingNum(pricing.crayon, 49000), rustic: pricingNum(pricing.rustic, 49000), ocean: pricingNum(pricing.ocean, 49000), vintage: pricingNum(pricing.vintage, 49000), emerald: pricingNum(pricing.emerald, 49000), buku: pricingNum(pricing.buku, 49000), lavender: pricingNum(pricing.lavender, 49000), luxury: pricingNum(pricing.luxury, 49000), note: pricing.note || "" };
+        var next = { elegant: pricing.elegant, premium: pricing.premium, jawa: pricing.jawa, noir: pricingNum(pricing.noir, 49000), floral: pricingNum(pricing.floral, 49000), crayon: pricingNum(pricing.crayon, 49000), rustic: pricingNum(pricing.rustic, 49000), ocean: pricingNum(pricing.ocean, 49000), vintage: pricingNum(pricing.vintage, 49000), emerald: pricingNum(pricing.emerald, 49000), buku: pricingNum(pricing.buku, 49000), lavender: pricingNum(pricing.lavender, 49000), luxury: pricingNum(pricing.luxury, 49000), garden: pricingNum(pricing.garden, 49000), doodle: pricingNum(pricing.doodle, 49000), lake: pricingNum(pricing.lake, 49000), sepanjang: pricingNum(pricing.sepanjang, 49000), note: pricing.note || "" };
         sortedProducts(false).forEach(function(p){
           if (p.template === "elegant" && next._e !== 1){ next.elegant = p.price; next._e = 1; }
           if (p.template === "premium" && next._p !== 1){ next.premium = p.price; next._p = 1; }
@@ -1260,8 +1374,12 @@
           if (p.template === "buku" && next._bk !== 1){ next.buku = p.price; next._bk = 1; }
           if (p.template === "lavender" && next._lv !== 1){ next.lavender = p.price; next._lv = 1; }
           if (p.template === "luxury" && next._lx !== 1){ next.luxury = p.price; next._lx = 1; }
+          if (p.template === "garden" && next._gd !== 1){ next.garden = p.price; next._gd = 1; }
+          if (p.template === "doodle" && next._dd !== 1){ next.doodle = p.price; next._dd = 1; }
+          if (p.template === "lake" && next._lk !== 1){ next.lake = p.price; next._lk = 1; }
+          if (p.template === "sepanjang" && next._sj !== 1){ next.sepanjang = p.price; next._sj = 1; }
         });
-        delete next._e; delete next._p; delete next._j; delete next._n; delete next._f; delete next._c; delete next._r; delete next._o; delete next._vt; delete next._em; delete next._bk; delete next._lv; delete next._lx;
+        delete next._e; delete next._p; delete next._j; delete next._n; delete next._f; delete next._c; delete next._r; delete next._o; delete next._vt; delete next._em; delete next._bk; delete next._lv; delete next._lx; delete next._gd; delete next._dd; delete next._lk; delete next._sj;
         pricing = next;
       }
       function demoUrl(templateKey){
@@ -1284,6 +1402,10 @@
         if (key === "emerald") return '<div class="tpl-prev tpl-prev-emerald"><div class="tpl-arch"><div class="tpl-name">Nina &amp; Febri</div><div class="tpl-rule"></div><div class="tpl-sub">The Wedding</div></div><div class="tpl-stars"><span></span><span></span><span></span><span></span><span></span></div></div>';
         if (key === "lavender") return '<div class="tpl-prev tpl-prev-lavender"><div class="tpl-name">Nina &amp; Febri</div><div class="tpl-rule"></div><div class="tpl-sub">The Wedding</div><div class="tpl-petals"><span></span><span></span><span></span><span></span><span></span></div></div>';
         if (key === "luxury") return '<div class="tpl-prev tpl-prev-luxury"><div class="tpl-name">Nina &amp; Febri</div><div class="tpl-sub">The Wedding Of</div><div class="tpl-open">Buka Undangan</div><div class="tpl-waves"></div><div class="tpl-waves2"></div></div>';
+        if (key === "garden") return '<div class="tpl-prev tpl-prev-garden"><div class="tpl-gate"><div class="tpl-name">Nina &amp; Febri</div><div class="tpl-sub">The Wedding Of</div><div class="tpl-open">Buka Undangan</div></div><div class="tpl-flowers"><span></span><span></span><span></span><span></span><span></span></div></div>';
+        if (key === "doodle") return '<div class="tpl-prev tpl-prev-doodle"><div class="tpl-stickers"><span></span><span></span><span></span><span></span><span></span></div><div class="tpl-name">Nina &amp; Febri</div><div class="tpl-squiggle"></div><div class="tpl-sub">The Wedding</div><div class="tpl-open">Buka Undangan</div><div class="tpl-arrow"></div></div>';
+        if (key === "lake") return '<div class="tpl-prev tpl-prev-lake"><div class="tpl-lotus"><span></span><span></span><span></span><span></span><span></span></div><div class="tpl-name">Nina &amp; Febri</div><div class="tpl-sub">The Wedding Of</div><div class="tpl-open">Buka Undangan</div><div class="tpl-mirror"></div><div class="tpl-ripples"></div></div>';
+        if (key === "sepanjang") return '<div class="tpl-prev tpl-prev-sepanjang"><div class="tpl-janur"></div><div class="tpl-name">Nina &amp; Febri</div><div class="tpl-sub">Sepanjang Jalan</div><div class="tpl-open">Buka Undangan</div><div class="tpl-route"></div><div class="tpl-road"><span class="tpl-car"><span></span><span></span></span></div></div>';
         if (key === "buku") return '<div class="tpl-prev tpl-prev-buku"><div class="tpl-book"><div class="tpl-name">Nina &amp; Febri</div><div class="tpl-rule"></div><div class="tpl-sub">The Wedding</div><div class="tpl-pageno"><span>&lsaquo; Sebelumnya</span><b>Hal. 1</b><span>Berikutnya &rsaquo;</span></div></div></div>';
         if (key === "ocean") return '<div class="tpl-prev tpl-prev-ocean"><div class="tpl-name">Nina &amp; Febri</div><div class="tpl-sub">The Wedding</div><div class="tpl-shells"><span></span><span></span><span></span><span></span><span></span></div><div class="tpl-waves"></div><div class="tpl-waves2"></div></div>';
         return '<div class="tpl-prev tpl-prev-elegant"><div class="tpl-name">Nina &amp; Febri</div><div class="tpl-sub">The Wedding</div></div>';
@@ -1329,7 +1451,7 @@
         if (badge) badge.textContent = pricingRow ? "Produk tersimpan di Supabase · sinkron semua perangkat" : "Produk bawaan — simpan untuk mengaktifkan sinkron Supabase";
         var nI = $("pricingNote");
         if (nI && document.activeElement !== nI) nI.value = pricing.note || "";
-        var eI = $("pricingElegant"), pI = $("pricingPremium"), jI = $("pricingJawa"), nI2 = $("pricingNoir"), fI = $("pricingFloral"), cI = $("pricingCrayon"), rI = $("pricingRustic"), oI = $("pricingOcean"), vI = $("pricingVintage"), emI = $("pricingEmerald"), bkI = $("pricingBuku"), lvI = $("pricingLavender"), lxI = $("pricingLuxury");
+        var eI = $("pricingElegant"), pI = $("pricingPremium"), jI = $("pricingJawa"), nI2 = $("pricingNoir"), fI = $("pricingFloral"), cI = $("pricingCrayon"), rI = $("pricingRustic"), oI = $("pricingOcean"), vI = $("pricingVintage"), emI = $("pricingEmerald"), bkI = $("pricingBuku"), lvI = $("pricingLavender"), lxI = $("pricingLuxury"), gdI = $("pricingGarden"), ddI = $("pricingDoodle"), lkI = $("pricingLake"), sjI = $("pricingSepanjang");
         if (eI) eI.value = pricing.elegant;
         if (pI) pI.value = pricing.premium;
         if (jI) jI.value = pricing.jawa;
@@ -1343,8 +1465,12 @@
         if (bkI) bkI.value = pricingNum(pricing.buku, 49000);
         if (lvI) lvI.value = pricingNum(pricing.lavender, 49000);
         if (lxI) lxI.value = pricingNum(pricing.luxury, 49000);
+        if (gdI) gdI.value = pricingNum(pricing.garden, 49000);
+        if (ddI) ddI.value = pricingNum(pricing.doodle, 49000);
+        if (lkI) lkI.value = pricingNum(pricing.lake, 49000);
+        if (sjI) sjI.value = pricingNum(pricing.sepanjang, 49000);
         var st = $("pricingStatus");
-        if (st && !st.dataset.dirty) st.textContent = products.length + " produk · " + sortedProducts(true).length + " terbit · Elegant " + fmtRupiah(pricing.elegant) + " · Premium " + fmtRupiah(pricing.premium) + " · Jawa " + fmtRupiah(pricing.jawa) + " · Noir " + fmtRupiah(pricing.noir) + " · Floral " + fmtRupiah(pricing.floral) + " · Crayon " + fmtRupiah(pricing.crayon) + " · Rustic " + fmtRupiah(pricing.rustic) + " · Ocean " + fmtRupiah(pricingNum(pricing.ocean, 49000)) + " · Vintage " + fmtRupiah(pricingNum(pricing.vintage, 49000)) + " · Emerald " + fmtRupiah(pricingNum(pricing.emerald, 49000)) + " · Buku " + fmtRupiah(pricingNum(pricing.buku, 49000)) + " · Lavender " + fmtRupiah(pricingNum(pricing.lavender, 49000)) + " · Luxury " + fmtRupiah(pricingNum(pricing.luxury, 49000));
+        if (st && !st.dataset.dirty) st.textContent = products.length + " produk · " + sortedProducts(true).length + " terbit · Elegant " + fmtRupiah(pricing.elegant) + " · Premium " + fmtRupiah(pricing.premium) + " · Jawa " + fmtRupiah(pricing.jawa) + " · Noir " + fmtRupiah(pricing.noir) + " · Floral " + fmtRupiah(pricing.floral) + " · Crayon " + fmtRupiah(pricing.crayon) + " · Rustic " + fmtRupiah(pricing.rustic) + " · Ocean " + fmtRupiah(pricingNum(pricing.ocean, 49000)) + " · Vintage " + fmtRupiah(pricingNum(pricing.vintage, 49000)) + " · Emerald " + fmtRupiah(pricingNum(pricing.emerald, 49000)) + " · Buku " + fmtRupiah(pricingNum(pricing.buku, 49000)) + " · Lavender " + fmtRupiah(pricingNum(pricing.lavender, 49000)) + " · Luxury " + fmtRupiah(pricingNum(pricing.luxury, 49000)) + " · Taman Bunga 3D " + fmtRupiah(pricingNum(pricing.garden, 49000)) + " · Doodle Lucu " + fmtRupiah(pricingNum(pricing.doodle, 49000)) + " · Danau Cermin " + fmtRupiah(pricingNum(pricing.lake, 49000)) + " · Sepanjang Jalan " + fmtRupiah(pricingNum(pricing.sepanjang, 49000));
       }
       function renderProductManager(){
         var list = $("productList");
@@ -1403,6 +1529,10 @@
               buku: pricingNum(p.buku, DEFAULT_PRICING.buku),
               lavender: pricingNum(p.lavender, DEFAULT_PRICING.lavender),
               luxury: pricingNum(p.luxury, DEFAULT_PRICING.luxury),
+              garden: pricingNum(p.garden, DEFAULT_PRICING.garden),
+              doodle: pricingNum(p.doodle, DEFAULT_PRICING.doodle),
+              lake: pricingNum(p.lake, DEFAULT_PRICING.lake),
+              sepanjang: pricingNum(p.sepanjang, DEFAULT_PRICING.sepanjang),
               note: typeof p.note === "string" ? p.note : ""
             };
             products = normalizeProducts(d.products, pricing);
@@ -1414,7 +1544,7 @@
             }
           } else {
             pricingRow = null;
-            pricing = { elegant: DEFAULT_PRICING.elegant, premium: DEFAULT_PRICING.premium, jawa: DEFAULT_PRICING.jawa, noir: DEFAULT_PRICING.noir, floral: DEFAULT_PRICING.floral, crayon: DEFAULT_PRICING.crayon, rustic: DEFAULT_PRICING.rustic, ocean: DEFAULT_PRICING.ocean, vintage: DEFAULT_PRICING.vintage, emerald: DEFAULT_PRICING.emerald, buku: DEFAULT_PRICING.buku, lavender: DEFAULT_PRICING.lavender, luxury: DEFAULT_PRICING.luxury, note: "" };
+            pricing = { elegant: DEFAULT_PRICING.elegant, premium: DEFAULT_PRICING.premium, jawa: DEFAULT_PRICING.jawa, noir: DEFAULT_PRICING.noir, floral: DEFAULT_PRICING.floral, crayon: DEFAULT_PRICING.crayon, rustic: DEFAULT_PRICING.rustic, ocean: DEFAULT_PRICING.ocean, vintage: DEFAULT_PRICING.vintage, emerald: DEFAULT_PRICING.emerald, buku: DEFAULT_PRICING.buku, lavender: DEFAULT_PRICING.lavender, luxury: DEFAULT_PRICING.luxury, garden: DEFAULT_PRICING.garden, doodle: DEFAULT_PRICING.doodle, lake: DEFAULT_PRICING.lake, sepanjang: DEFAULT_PRICING.sepanjang, note: "" };
             products = defaultProducts(pricing);
           }
           renderProductsAll();
@@ -1439,7 +1569,7 @@
         syncPricingFromProducts();
         var noteVal = $("pricingNote") ? $("pricingNote").value.trim() : (pricing.note || "");
         pricing.note = noteVal;
-        var nextPricing = { elegant: pricing.elegant, premium: pricing.premium, jawa: pricing.jawa, noir: pricingNum(pricing.noir, DEFAULT_PRICING.noir), floral: pricingNum(pricing.floral, DEFAULT_PRICING.floral), crayon: pricingNum(pricing.crayon, DEFAULT_PRICING.crayon), rustic: pricingNum(pricing.rustic, DEFAULT_PRICING.rustic), ocean: pricingNum(pricing.ocean, DEFAULT_PRICING.ocean), vintage: pricingNum(pricing.vintage, DEFAULT_PRICING.vintage), emerald: pricingNum(pricing.emerald, DEFAULT_PRICING.emerald), buku: pricingNum(pricing.buku, DEFAULT_PRICING.buku), lavender: pricingNum(pricing.lavender, DEFAULT_PRICING.lavender), luxury: pricingNum(pricing.luxury, DEFAULT_PRICING.luxury), note: noteVal };
+        var nextPricing = { elegant: pricing.elegant, premium: pricing.premium, jawa: pricing.jawa, noir: pricingNum(pricing.noir, DEFAULT_PRICING.noir), floral: pricingNum(pricing.floral, DEFAULT_PRICING.floral), crayon: pricingNum(pricing.crayon, DEFAULT_PRICING.crayon), rustic: pricingNum(pricing.rustic, DEFAULT_PRICING.rustic), ocean: pricingNum(pricing.ocean, DEFAULT_PRICING.ocean), vintage: pricingNum(pricing.vintage, DEFAULT_PRICING.vintage), emerald: pricingNum(pricing.emerald, DEFAULT_PRICING.emerald), buku: pricingNum(pricing.buku, DEFAULT_PRICING.buku), lavender: pricingNum(pricing.lavender, DEFAULT_PRICING.lavender), luxury: pricingNum(pricing.luxury, DEFAULT_PRICING.luxury), garden: pricingNum(pricing.garden, DEFAULT_PRICING.garden), doodle: pricingNum(pricing.doodle, DEFAULT_PRICING.doodle), lake: pricingNum(pricing.lake, DEFAULT_PRICING.lake), sepanjang: pricingNum(pricing.sepanjang, DEFAULT_PRICING.sepanjang), note: noteVal };
         var cleanProducts = ordered.map(function(p, idx){
           return { id: p.id, name: String(p.name).trim(), template: p.template, price: p.price, oldPrice: p.oldPrice, desc: String(p.desc || ""), features: (p.features || []).map(function(x){ return String(x).trim(); }).filter(Boolean), badge: String(p.badge || "").trim(), published: !!p.published, sort: idx };
         });
@@ -1493,7 +1623,7 @@
             "*— FORMULIR DATA UNDANGAN —*",
             "",
             "*A. TEMA UNDANGAN*",
-            "Tema pilihan : (Elegant / Premium / Jawa Klasik / Noir / Floral / Crayon / Rustic)",
+            "Tema pilihan : (Elegant / Premium / Jawa Klasik / Noir / Floral / Crayon / Rustic / Ocean / Vintage / Luxury / Taman Bunga 3D / Doodle Lucu)",
             "Warna tema : (bila ada pilihan warna khusus)",
             "",
             "*B. MEMPELAI WANITA*",
@@ -1773,7 +1903,7 @@
         var msg = $("chatMsg"); if (msg) msg.innerHTML = "";
         var newData = {};
         if (pricingRow && pricingRow.data && typeof pricingRow.data === "object") newData = JSON.parse(JSON.stringify(pricingRow.data));
-        if (!newData.pricing) { syncPricingFromProducts(); newData.pricing = { elegant: pricing.elegant, premium: pricing.premium, jawa: pricing.jawa, noir: pricing.noir, floral: pricing.floral, crayon: pricing.crayon, rustic: pricing.rustic, ocean: pricingNum(pricing.ocean, 49000), vintage: pricingNum(pricing.vintage, 49000), emerald: pricingNum(pricing.emerald, 49000), buku: pricingNum(pricing.buku, 49000), lavender: pricingNum(pricing.lavender, 49000), luxury: pricingNum(pricing.luxury, 49000), note: pricing.note || "" }; }
+        if (!newData.pricing) { syncPricingFromProducts(); newData.pricing = { elegant: pricing.elegant, premium: pricing.premium, jawa: pricing.jawa, noir: pricing.noir, floral: pricing.floral, crayon: pricing.crayon, rustic: pricing.rustic, ocean: pricingNum(pricing.ocean, 49000), vintage: pricingNum(pricing.vintage, 49000), emerald: pricingNum(pricing.emerald, 49000), buku: pricingNum(pricing.buku, 49000), lavender: pricingNum(pricing.lavender, 49000), luxury: pricingNum(pricing.luxury, 49000), garden: pricingNum(pricing.garden, 49000), doodle: pricingNum(pricing.doodle, 49000), lake: pricingNum(pricing.lake, 49000), sepanjang: pricingNum(pricing.sepanjang, 49000), note: pricing.note || "" }; }
         if (!newData.products) newData.products = sortedProducts(false).map(function(p, idx){ return { id: p.id, name: p.name, template: p.template, price: p.price, oldPrice: p.oldPrice, desc: p.desc, features: p.features, badge: p.badge, published: !!p.published, sort: idx }; });
         newData.chatTemplates = chatTemplates.map(function(t){ return { id: t.id, body: t.body }; });
         var nowIso = new Date().toISOString();
@@ -2073,7 +2203,7 @@
         if (st) st.textContent = "Menyimpan brand ke Supabase…";
         var newData = {};
         if (pricingRow && pricingRow.data && typeof pricingRow.data === "object") newData = JSON.parse(JSON.stringify(pricingRow.data));
-        if (!newData.pricing){ syncPricingFromProducts(); newData.pricing = { elegant: pricing.elegant, premium: pricing.premium, jawa: pricing.jawa, noir: pricing.noir, floral: pricing.floral, crayon: pricing.crayon, rustic: pricing.rustic, ocean: pricingNum(pricing.ocean, 49000), vintage: pricingNum(pricing.vintage, 49000), emerald: pricingNum(pricing.emerald, 49000), buku: pricingNum(pricing.buku, 49000), lavender: pricingNum(pricing.lavender, 49000), luxury: pricingNum(pricing.luxury, 49000), note: pricing.note || "" }; }
+        if (!newData.pricing){ syncPricingFromProducts(); newData.pricing = { elegant: pricing.elegant, premium: pricing.premium, jawa: pricing.jawa, noir: pricing.noir, floral: pricing.floral, crayon: pricing.crayon, rustic: pricing.rustic, ocean: pricingNum(pricing.ocean, 49000), vintage: pricingNum(pricing.vintage, 49000), emerald: pricingNum(pricing.emerald, 49000), buku: pricingNum(pricing.buku, 49000), lavender: pricingNum(pricing.lavender, 49000), luxury: pricingNum(pricing.luxury, 49000), garden: pricingNum(pricing.garden, 49000), doodle: pricingNum(pricing.doodle, 49000), lake: pricingNum(pricing.lake, 49000), sepanjang: pricingNum(pricing.sepanjang, 49000), note: pricing.note || "" }; }
         if (!newData.products) newData.products = sortedProducts(false).map(function(p, idx){ return { id: p.id, name: p.name, template: p.template, price: p.price, oldPrice: p.oldPrice, desc: p.desc, features: p.features, badge: p.badge, published: !!p.published, sort: idx }; });
         if (!newData.chatTemplates) newData.chatTemplates = chatTemplates.map(function(t){ return { id: t.id, body: t.body }; });
         newData.brand = JSON.parse(JSON.stringify(globalBrand));
@@ -2160,6 +2290,81 @@
       function copyMempelaiLink(inv){
         copyText(mempelaiUrl(inv), "Link Mempelai tersalin — kirim ke mempelai ya.");
       }
+      /* ---------- File pratinjau per pengantin (Open Graph) ----------
+         Menghasilkan index.html kecil berisi og:title/description/image
+         milik pengantin ini. File di-upload manual ke repo UNDANGANWEB
+         di dalam folder bernama slug (mis. nina-febri/index.html) supaya
+         pratinjau link WhatsApp/Meta menampilkan foto cover pengantin
+         ini. Isi file memuat aplikasi utama dari root domain lewat
+         fetch + document.write, jadi alamat /<slug> dan query ?to=
+         tidak berubah dan undangan tetap terbuka seperti biasa. */
+      function previewMeta(inv){
+        var d = inv.data || {};
+        var meta = d.meta || {};
+        var info = d.info || {};
+        var brideNick = (d.bride && d.bride.nick) || info.brideNick || "";
+        var groomNick = (d.groom && d.groom.nick) || info.groomNick || "";
+        var title = meta.title || (brideNick && groomNick ? "The Wedding of " + brideNick + " & " + groomNick : inv.title);
+        var desc = meta.description || "";
+        if (!desc){
+          desc = "Undangan pernikahan digital" + (brideNick && groomNick ? " " + brideNick + " & " + groomNick : "") + (info.dateText ? " — " + info.dateText : "") + ". Buka undangan untuk melihat detail acara & RSVP.";
+        }
+        var img = (d.photos && d.photos.cover) || meta.image || ((d.photos && d.photos.hero && d.photos.hero[0]) || "");
+        if (img && String(img).indexOf("http") !== 0) img = normalizeBaseUrl(baseUrl).replace(/\/?$/, "/") + String(img).replace(/^\//, "");
+        return { title: String(title || ""), desc: String(desc || ""), img: String(img || ""), url: invUrl(inv) };
+      }
+      function previewFileHTML(inv){
+        var m = previewMeta(inv);
+        var appRoot = normalizeBaseUrl(baseUrl).replace(/\/?$/, "/");
+        var lines = [
+          "<!doctype html>",
+          '<html lang="id">',
+          "<head>",
+          '<meta charset="utf-8" />',
+          '<meta name="viewport" content="width=device-width, initial-scale=1" />',
+          "<title>" + esc(m.title) + "</title>",
+          '<meta name="description" content="' + esc(m.desc) + '" />',
+          '<meta property="og:type" content="website" />',
+          '<meta property="og:site_name" content="Pakseh Invitation" />',
+          '<meta property="og:title" content="' + esc(m.title) + '" />',
+          '<meta property="og:description" content="' + esc(m.desc) + '" />',
+          '<meta property="og:url" content="' + esc(m.url) + '" />'
+        ];
+        if (m.img) lines.push('<meta property="og:image" content="' + esc(m.img) + '" />');
+        lines.push('<meta name="twitter:card" content="summary_large_image" />');
+        lines.push('<meta name="twitter:title" content="' + esc(m.title) + '" />');
+        lines.push('<meta name="twitter:description" content="' + esc(m.desc) + '" />');
+        if (m.img) lines.push('<meta name="twitter:image" content="' + esc(m.img) + '" />');
+        lines.push("</head>");
+        lines.push("<body>");
+        lines.push('<p style="font-family:system-ui,sans-serif;text-align:center;padding:2.5rem 1rem;color:#666">Memuat undangan…</p>');
+        lines.push("<script>");
+        lines.push("(function(){");
+        lines.push('  var appUrl = "' + appRoot + '";');
+        lines.push("  fetch(appUrl).then(function(r){ return r.text(); }).then(function(html){");
+        lines.push("    document.open(); document.write(html); document.close();");
+        lines.push("  }).catch(function(){");
+        lines.push('    document.body.innerHTML = \'<p style="font-family:system-ui,sans-serif;text-align:center;padding:2.5rem 1rem;color:#666">Gagal memuat undangan. <a href="#" onclick="location.reload();return false;">Coba lagi</a></p>\';');
+        lines.push("  });");
+        lines.push("})();");
+        lines.push("<\/script>");
+        lines.push("</body>");
+        lines.push("</html>");
+        return lines.join("\n");
+      }
+      function downloadPreviewFile(inv){
+        var m = previewMeta(inv);
+        if (!m.img) toast("Undangan ini belum punya foto cover — file tetap dibuat tanpa foto pratinjau. Isi Foto Cover dulu agar pratinjau tampil.");
+        var blob = new Blob([previewFileHTML(inv)], { type: "text/html;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "index.html";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+        toast("File pratinjau terunduh — upload sebagai " + inv.slug + "/index.html di repo UNDANGANWEB.");
+      }
       function renderList(){
         var grid = $("invGrid");
         if (!grid) return;
@@ -2189,10 +2394,12 @@
               '<button class="btn small" data-act="open" data-id="' + inv.id + '">' + icon("ext") + "Buka</button>" +
               '<button class="btn small" data-act="share" data-id="' + inv.id + '">' + icon("share") + "Bagikan</button>" +
               '<button class="btn small mempelai" data-act="mempelai" data-id="' + inv.id + '" title="Salin link halaman Bagikan Undangan untuk mempelai">' + icon("link") + "Link Mempelai</button>" +
+              '<button class="btn small ogfile" data-act="ogfile" data-id="' + inv.id + '" title="Download file index.html pratinjau (foto cover pengantin ini) untuk di-upload ke folder slug di repo UNDANGANWEB">' + icon("download") + "File Pratinjau</button>" +
               '<button class="btn small danger" data-act="del" data-id="' + inv.id + '">' + icon("trash") + "Hapus</button>" +
               '<label class="switch-row"><span>' + (inv.published ? "Terbit" : "Draf") + '</span><span class="switch"><input type="checkbox" data-act="pub" data-id="' + inv.id + '"' + (inv.published ? " checked" : "") + ' /><span class="track"></span></span></label>' +
             "</div>" +
             '<div class="mempelai-note"><b>Untuk mempelai:</b> klik <b>Link Mempelai</b> untuk menyalin <code>' + esc(mempelaiUrl(inv)) + '</code> — berikan ke pembeli agar bisa generate link tamu &amp; melihat RSVP/ucapan tanpa login admin.</div>' +
+            '<div class="mempelai-note"><b>Pratinjau link per pengantin (gratis):</b> klik <b>File Pratinjau</b> untuk mengunduh <code>index.html</code> kecil berisi judul, deskripsi &amp; foto cover pengantin ini. Upload file itu ke repo <b>UNDANGANWEB</b>, di dalam folder bernama <code>' + esc(inv.slug) + '</code> — sehingga tersimpan sebagai <code>' + esc(inv.slug) + '/index.html</code>. Setelah ter-upload, pratinjau link undangan ini di WhatsApp/Meta akan menampilkan foto cover pengantin ini, bukan foto umum. Catatan: WhatsApp menyimpan cache pratinjau beberapa saat, jadi perubahan bisa tidak langsung terlihat.</div>' +
           "</article>";
         }).join("");
       }
@@ -2206,6 +2413,7 @@
         else if (act === "open") window.open(invUrl(inv), "_blank");
         else if (act === "share") openGenerator(inv);
         else if (act === "mempelai") copyMempelaiLink(inv);
+        else if (act === "ogfile") downloadPreviewFile(inv);
         else if (act === "del") confirmDeleteInvitation(inv);
       });
       $("invGrid").addEventListener("change", function(e){
@@ -2987,6 +3195,10 @@
           emerald: '<div class="tpl-prev tpl-prev-emerald"><div class="tpl-arch"><div class="tpl-name">' + esc(coupleNames()) + '</div><div class="tpl-rule"></div><div class="tpl-sub">The Wedding</div></div><div class="tpl-stars"><span></span><span></span><span></span><span></span><span></span></div></div>',
           lavender: '<div class="tpl-prev tpl-prev-lavender"><div class="tpl-name">' + esc(coupleNames()) + '</div><div class="tpl-rule"></div><div class="tpl-sub">The Wedding</div><div class="tpl-petals"><span></span><span></span><span></span><span></span><span></span></div></div>',
           luxury: '<div class="tpl-prev tpl-prev-luxury"><div class="tpl-name">' + esc(coupleNames()) + '</div><div class="tpl-sub">The Wedding Of</div><div class="tpl-open">Buka Undangan</div><div class="tpl-waves"></div><div class="tpl-waves2"></div></div>',
+          garden: '<div class="tpl-prev tpl-prev-garden"><div class="tpl-gate"><div class="tpl-name">' + esc(coupleNames()) + '</div><div class="tpl-sub">The Wedding Of</div><div class="tpl-open">Buka Undangan</div></div><div class="tpl-flowers"><span></span><span></span><span></span><span></span><span></span></div></div>',
+          doodle: '<div class="tpl-prev tpl-prev-doodle"><div class="tpl-stickers"><span></span><span></span><span></span><span></span><span></span></div><div class="tpl-name">' + esc(coupleNames()) + '</div><div class="tpl-squiggle"></div><div class="tpl-sub">The Wedding</div><div class="tpl-open">Buka Undangan</div><div class="tpl-arrow"></div></div>',
+          lake: '<div class="tpl-prev tpl-prev-lake"><div class="tpl-lotus"><span></span><span></span><span></span><span></span><span></span></div><div class="tpl-name">' + esc(coupleNames()) + '</div><div class="tpl-sub">The Wedding Of</div><div class="tpl-open">Buka Undangan</div><div class="tpl-mirror"></div><div class="tpl-ripples"></div></div>',
+          sepanjang: '<div class="tpl-prev tpl-prev-sepanjang"><div class="tpl-janur"></div><div class="tpl-name">' + esc(coupleNames()) + '</div><div class="tpl-sub">Sepanjang Jalan</div><div class="tpl-open">Buka Undangan</div><div class="tpl-route"></div><div class="tpl-road"><span class="tpl-car"><span></span><span></span></span></div></div>',
           buku: '<div class="tpl-prev tpl-prev-buku"><div class="tpl-book"><div class="tpl-name">' + esc(coupleNames()) + '</div><div class="tpl-rule"></div><div class="tpl-sub">The Wedding</div><div class="tpl-pageno"><span>&lsaquo; Sebelumnya</span><b>Hal. 1</b><span>Berikutnya &rsaquo;</span></div></div></div>',
           ocean: '<div class="tpl-prev tpl-prev-ocean"><div class="tpl-name">' + esc(coupleNames()) + '</div><div class="tpl-sub">The Wedding</div><div class="tpl-shells"><span></span><span></span><span></span><span></span><span></span></div><div class="tpl-waves"></div><div class="tpl-waves2"></div></div>'
         };
@@ -3200,7 +3412,7 @@
           loadWishes();
         },
         "tema": function(p){
-          p.innerHTML = secHead("Tema Undangan", "Pilih template dulu — Elegant (tema sekarang), Premium (terang, bersih, minimalis), Jawa Klasik (adat Jawa, sogan cokelat-emas motif batik), Noir (gelap mewah hitam-emas), Floral (pastel romantis blush, peach & sage dengan ornamen bunga), Crayon (cute coretan krayon warna-warni, doodle playful), Ocean (biru laut, ombak & kerang), Rustic (kayu & daun — tekstur papan kayu cokelat hangat dengan aksen daun hijau alami), Vintage (retro film lama sepia cokelat krem, strip film & tipografi mesin tik), Emerald (Islami hijau zamrud & emas, lengkung mihrab — tetap tersedia di admin), Buku (halaman buku — tanpa scroll, dibuka halaman demi halaman seperti membalik buku — tetap tersedia di admin), Lavender Dream (ungu lavender lembut & dreamy dengan aksen bunga lavender — tetap tersedia di admin), atau Luxury (putih bersih & cokelat taupe dengan pembatas gelombang). Lalu warna tema, font, transparansi lapisan, dan gaya cover. Pratinjau langsung di bawah berubah sebelum disimpan.") +
+          p.innerHTML = secHead("Tema Undangan", "Pilih template dulu — Elegant (tema sekarang), Premium (terang, bersih, minimalis), Jawa Klasik (adat Jawa, sogan cokelat-emas motif batik), Noir (gelap mewah hitam-emas), Floral (pastel romantis blush, peach & sage dengan ornamen bunga), Crayon (cute coretan krayon warna-warni, doodle playful), Ocean (biru laut, ombak & kerang), Rustic (kayu & daun — tekstur papan kayu cokelat hangat dengan aksen daun hijau alami), Vintage (retro film lama sepia cokelat krem, strip film & tipografi mesin tik), Emerald (Islami hijau zamrud & emas, lengkung mihrab — tetap tersedia di admin), Buku (halaman buku — tanpa scroll, dibuka halaman demi halaman seperti membalik buku — tetap tersedia di admin), Lavender Dream (ungu lavender lembut & dreamy dengan aksen bunga lavender — tetap tersedia di admin), Luxury (putih bersih & cokelat taupe dengan pembatas gelombang), Taman Bunga 3D (taman bunga hijau-krem — gerbang bunga terbuka perlahan, foto berjalan 3D, Love Story jalan setapak berkelok), Doodle Lucu (coretan doodle lucu — kertas bertitik, stiker hati/bintang/bunga, kartu catatan pastel berpaku pin, panah pink bergerak terus, foto berjalan stiker melayang bertajuk Kenangan Kami), Danau Cermin (danau romantis yang tenang — pantulan cermin rapi, mempelai & hitung mundur luwes mengalir, Love Story bergaya Luxury, penutup berlatar foto transparan, animasi ringan), atau Sepanjang Jalan (perjalanan cat air krem hangat — cover gunung, sawah & janur kuning, mobil kuning bisa disentuh untuk starter & melaju membuka undangan, rute pemberhentian bernomor berjalur titik-titik emas, adegan laut berjanur dengan mobil maju mengikuti scroll, galeri tumpukan foto bisa diusap, penutup malam dengan mobil bisa diketuk — lampu & klakson). Lalu warna tema, font, transparansi lapisan, dan gaya cover. Pratinjau langsung di bawah berubah sebelum disimpan.") +
             templatePickHTML() +
             presetPickHTML() +
             '<div class="theme-preview" id="tpBox"><div class="tp-cap" id="tpCap">Pratinjau Langsung</div>' +
